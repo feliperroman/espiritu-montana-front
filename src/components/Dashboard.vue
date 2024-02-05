@@ -2,15 +2,19 @@
     <main>
         <div class="container">
             <div class="mt-0 container card mb-0 "
-                :style="$vuetify.display.xs ? 'background-color: black;padding: 0.6rem;' : 'background-color: black;'">
+                :style="$vuetify.display.xs ? 'background-color: #EEE9D7;padding: 0.6rem;border: 0px; box-shadow: none !important;' : 'background-color: #EEE9D7; border: 0px; box-shadow: none !important;'">
                 <div>
-                    <h3 class="mb-8 mt-0" style="text-align: center; text-transform: uppercase; color: white">Descubre la
-                        libertad sobre ruedas </h3>
+                    <div class="background">
+
+                    </div>
+                    <h3 class="mb-8 mt-0"
+                        style="text-align: center; text-transform: uppercase; color: #1F140F; font-family: 'acumin-pro', sans-serif;font-style: normal; font-weight: bold;">
+                        Descubre la libertad sobre ruedas </h3>
                     <v-row class="mt-10 mb-5">
                         <v-col cols="12" xl="3" lg="4" md="4" sm="12" xs="12">
                             <div class="mt-0 container card mb-0 cards-dash " style="">
                                 <!-- <h4>Construyendo Momentos Inolvidables Juntos</h4> -->
-                                <p class="mb-5">
+                                <p class="mb-5" style="font-family: 'acumin-pro', sans-serif;font-style: normal;">
                                     Somos un equipo que trabaja al máximo para brindarte una experiencia que recordaras por
                                     siempre.
                                 </p>
@@ -21,7 +25,7 @@
                         <v-col cols="12" xl="3" lg="4" md="4" sm="12" xs="12">
                             <div class="mt-0 container card mb-0 cards-dash2">
                                 <!-- <h4>Viaje de Experiencias, Aventura y Naturaleza en Cada Ruta</h4> -->
-                                <p>
+                                <p style="font-family: 'acumin-pro', sans-serif;font-style: normal;">
                                     Te invitamos a explorar las regiones de una manera diferente, brindándote una
                                     experiencia más profunda e íntima con la montaña. La felicidad traducida en movimiento y
                                     bicicleta
@@ -32,7 +36,7 @@
                         <v-col cols="12" xl="3" lg="4" md="4" sm="12" xs="12">
                             <div class="mt-0 container card mb-0 cards-dash1">
                                 <!-- <h4>Ciclomontañismo y Desarrollo Económico Local Responsable</h4> -->
-                                <p class="mb-0">
+                                <p class="mb-0" style="font-family: 'acumin-pro', sans-serif;font-style: normal;">
                                     Te invitamos a explorar las regiones de una manera diferente, brindándote una
                                     experiencia más profunda e íntima con la montaña. La felicidad traducida en movimiento y
                                     bicicleta.
@@ -45,14 +49,14 @@
                 </div>
             </div>
             <div class="mt-0 container card mb-0 "
-                :style="$vuetify.display.xs ? 'background-color: black;padding: 0.6rem;' : 'background-color: black;'">
+                :style="$vuetify.display.xs ? 'background-color: #EEE9D7;padding: 0.6rem;border: 0px; box-shadow: none !important;' : 'background-color: #EEE9D7; border: 0px; box-shadow: none !important;'">
                 <div>
-                    <h3 class="mb-8 mt-0" style="text-align: left; text-transform: uppercase; color: white">Encuentra tu
+                    <h3 class="mb-2 mt-0" style="text-align: left; text-transform: uppercase; color: #1F140F; font-family: 'acumin-pro', sans-serif;font-style: normal; font-weight: bold;">Encuentra tu
                         ruta ideal</h3>
-                    <v-row class="mt-10 mb-5">
+                    <v-row class="mt-0 mb-0">
                         <v-col cols="12" xl="3" lg="3" md="3" sm="12" xs="12">
                             <div class="ml-2 mr-2">
-                                <v-select v-model="filterMonth" variant="underlined" color="white" style="color: white"
+                                <v-select v-model="filterMonth" variant="underlined" color="#1F140F" style="color: #1F140F"
                                     label="Selecciona un mes" item-title="name" item-value="value"
                                     :items="months"></v-select>
 
@@ -61,14 +65,14 @@
                         <v-col v-if="filterMonth && categoriesSelect?.length > 0" cols="12" xl="3" lg="3" md="3" sm="12"
                             xs="12">
                             <div class="ml-2 mr-2">
-                                <v-select v-model="filterCategories" variant="underlined" color="white" style="color: white"
-                                    label="Categoría" :items="categoriesSelect"></v-select>
+                                <v-select v-model="filterCategories" variant="underlined" color="#1F140F"
+                                    style="color: #1F140F" label="Categoría" :items="categoriesSelect"></v-select>
                             </div>
                         </v-col>
                         <v-col v-if="filterCategories && locationsSelect?.length > 0" cols="12" xl="3" lg="3" md="3" sm="12"
                             xs="12">
                             <div class="ml-2 mr-2">
-                                <v-select v-model="filterPlace" variant="underlined" color="white" style="color: white"
+                                <v-select v-model="filterPlace" variant="underlined" color="#1F140F" style="color: #1F140F"
                                     label="Locación" :items="locationsSelect" item-title="location"
                                     item-value="_id"></v-select>
                             </div>
@@ -86,19 +90,19 @@
                     </v-row>
                 </div>
             </div>
-            <CarouselRutas></CarouselRutas>
+            <CarouselRutas class="mt-0 mb-0"></CarouselRutas>
             <div class="mt-5 container card mb-0 "
-                :style="$vuetify.display.xs ? 'background-color: black;padding: 0.6rem;' : 'background-color: black;'">
+                :style="$vuetify.display.xs ? 'background-color: #EEE9D7;padding: 0.6rem;border: 0px; box-shadow: none !important;' : 'background-color: #EEE9D7;border: 0px; box-shadow: none !important;'">
 
                 <div class=""
                     :style="$vuetify.display.xs ? 'padding: 1rem; ' : 'display: flex; justify-content: space-between;'">
                     <div>
-                        <h3 class="mb-2" style="text-align: left; text-transform: uppercase; color: white">¡Toda aventura
+                        <h3 class="mb-2" style="text-align: left; text-transform: uppercase; color: #1F140F;  font-family: 'acumin-pro', sans-serif;font-style: normal; font-weight: bold;">¡Toda aventura
                             comienza con un SI!
                         </h3>
                     </div>
-                    <div style="color: white; display: flex;">
-                        <h5 class="mr-2 mt-0">síguenos en: </h5>
+                    <div style="color: #1F140F; display: flex; ">
+                        <h5 class="mr-2 mt-0" style=" font-family: 'acumin-pro', sans-serif;font-style: normal; font-weight: 400;">síguenos en: </h5>
                         <v-icon @click="openWindow('https://www.instagram.com/espiritu.montana')" class="ml-1 mr-1 mt-1"
                             style="float: right;">pi pi-instagram</v-icon>
 
@@ -106,7 +110,7 @@
                             style="float: right;">pi pi-youtube</v-icon>
                     </div>
                 </div>
-                <div class="line-1  mb-9" style=" height: 1px; background: white;"></div>
+                <div class="line-1  mb-9" style=" height: 1px; background: #1F140F;"></div>
                 <v-row no-gutters class="mt-5">
                     <v-col cols="12" xl="6" lg="6" md="6" sm="12" xs="12">
                         <Carousel :circular="true" :autoplayInterval="3000" class="mt-5" :value="imagesIg" :numVisible="2"
@@ -121,10 +125,8 @@
                         </Carousel>
                     </v-col>
                     <v-col cols="12" xl="6" lg="6" md="6" sm="12" xs="12">
-                        <Carousel  class="mt-5"
-                            :value="videos"
-                            :numVisible="1" :numScroll="1" :responsiveOptions="responsiveOptions"
-                            style="margin-bottom: 20px; padding: 0;">
+                        <Carousel class="mt-5" :value="videos" :numVisible="1" :numScroll="1"
+                            :responsiveOptions="responsiveOptions" style="margin-bottom: 20px; padding: 0;">
                             <template #item="slotProps" class="mb-0 ml-1 mr-1" style="margin-bottom: 20px;">
                                 <div class="">
                                     <iframe :src="slotProps.data.link"
@@ -137,28 +139,25 @@
                         </Carousel>
                     </v-col>
                 </v-row>
-                <div class="line-1 mt-8" style=" height: 1px; background: white;"></div>
+                <div class="line-1 mt-8" style=" height: 1px; background: #1F140F;"></div>
             </div>
             <div class="mt-6" id="carousel_setion">
                 <CarouselComentarios></CarouselComentarios>
             </div>
-            <h3 style="text-align: center; color:white; text-transform: uppercase;">Experiencias</h3>
-            <v-row class="mt-4  mb-0 " no-gutters>
+            <h3 style="text-align: center;  color: #1F140F;  font-family: 'acumin-pro', sans-serif;font-style: normal; font-weight: bold; text-transform: uppercase;">Experiencias</h3>
+            <v-row class="mt-4  mb-0 " no-gutters >
                 <v-col cols="12">
-                    <div class="card " style="background-color: black; ">
+                    <div class="card " style="background-color:  #EEE9D7;border: 0px; box-shadow: none !important; ">
                         <v-row>
                             <v-col cols="12" xl="6" lg="6" md="12" sm="12" xs="12">
-                                <div class="mt-2 " style="color: white">
+                                <div class="mt-2 " style=" color: #1F140F;">
                                     <div class="py-4" style="padding: 1rem;">
-                                        <h3 style="text-transform: uppercase">Grupales</h3>
-                                        <div>
-
-                                        </div>
-                                        <h5>La magia de nuestras montañas en Bicicleta: Aventuras Grupales Inolvidables</h5>
+                                        <h3 style="text-transform: uppercase; color: #1F140F;  font-family: 'acumin-pro', sans-serif;font-style: normal; font-weight: bold;" >Grupales</h3>
+                                        <h5 style=" color: #1F140F;  font-family: 'acumin-pro', sans-serif;font-style: normal; ">La magia de nuestras montañas en Bicicleta: Aventuras Grupales Inolvidables</h5>
                                         <img v-if="$vuetify.display.xs || $vuetify.display.sm"
                                             :class="$vuetify.display.lg ? 'mt-1' : 'mb-4'" alt="user header" :src="grupales"
                                             style="object-fit: cover; width: 100%; height: auto; border-radius: 20px;" />
-                                        <p>
+                                        <p style=" color: #1F140F;  font-family: 'acumin-pro', sans-serif;font-style: normal; ">
                                             En Espíritu de Montaña, ofrecemos experiencias grupales únicas para todos
                                             aquellos que deseen explorar y disfrutar de las majestuosas montañas de
                                             Antioquia, Colombia y destinos internacionales en bicicleta de Montaña. Nuestras
@@ -182,7 +181,7 @@
                     </div>
                 </v-col>
                 <v-col cols="12">
-                    <div class="card" style="background-color: black; ">
+                    <div class="card" style="background-color:  #EEE9D7;border: 0px; box-shadow: none !important; ">
                         <v-row>
                             <v-col v-if="!$vuetify.display.xs && !$vuetify.display.sm" cols="12" xl="6" lg="6" md="12"
                                 sm="12" xs="12">
@@ -194,13 +193,13 @@
                             <v-col cols="12" xl="6" lg="6" md="12" sm="12" xs="12">
                                 <div class="mt-2 text-right" style="color: white">
                                     <div class="py-4" style="padding: 1rem;">
-                                        <h3 style="text-transform: uppercase">Empresariales</h3>
-                                        <h5>Team Building y Aventuras Corporativas: Ciclomontañismo para Empresas</h5>
+                                        <h3 style="text-transform: uppercase; color: #1F140F;  font-family: 'acumin-pro', sans-serif;font-style: normal; font-weight: bold;">Empresariales</h3>
+                                        <h5 style=" color: #1F140F;  font-family: 'acumin-pro', sans-serif;font-style: normal; ">Team Building y Aventuras Corporativas: Ciclomontañismo para Empresas</h5>
                                         <img v-if="$vuetify.display.xs || $vuetify.display.sm"
                                             :class="$vuetify.display.lg ? 'mt-1' : 'mb-4'" alt="user header"
                                             :src="corporativos"
                                             style="object-fit: cover; width: 100%; height: auto; border-radius: 20px;" />
-                                        <p>
+                                        <p style=" color: #1F140F;  font-family: 'acumin-pro', sans-serif;font-style: normal; ">
                                             En Espíritu de Montaña, entendemos la importancia de fortalecer los lazos de
                                             equipo y ofrecemos experiencias empresariales a través del ciclomontañismo.
                                             Nuestras actividades están especialmente diseñadas para empresas que buscan
@@ -218,19 +217,19 @@
                     </div>
                 </v-col>
                 <v-col cols="12">
-                    <div class="card " style="background-color: black; ">
+                    <div class="card " style="background-color:  #EEE9D7;border: 0px; box-shadow: none !important; ">
                         <v-row>
                             <v-col cols="12" xl="6" lg="6" md="12" sm="12" xs="12">
                                 <div class="mt-2" style="color: white">
                                     <div class="py-4" style="padding: 1rem;">
-                                        <h3 style="text-transform: uppercase">Público Extranjero</h3>
-                                        <h5>Explora Medellín y Colombia: Tours de Ciclomontañismo para Viajeros
+                                        <h3 style="text-transform: uppercase; color: #1F140F;  font-family: 'acumin-pro', sans-serif;font-style: normal; font-weight: bold;">Público Extranjero</h3>
+                                        <h5  style=" color: #1F140F;  font-family: 'acumin-pro', sans-serif;font-style: normal; ">Explora Medellín y Colombia: Tours de Ciclomontañismo para Viajeros
                                             Internacionales</h5>
                                         <img v-if="$vuetify.display.xs || $vuetify.display.sm"
                                             :class="$vuetify.display.lg ? 'mt-1' : 'mb-4'" alt="user header"
                                             :src="extranjeros"
                                             style="object-fit: cover; width: 100%; height: auto; border-radius: 20px;" />
-                                        <p>
+                                        <p  style=" color: #1F140F;  font-family: 'acumin-pro', sans-serif;font-style: normal; ">
                                             Para los viajeros internacionales en Medellín que buscan una experiencia
                                             extraordinaria, Espíritu de Montaña ofrece tours de ciclomontañismo por las
                                             espectaculares montañas de Antioquia y Colombia. Estas aventuras están diseñadas
@@ -442,6 +441,7 @@ export default {
             try {
                 let url = this.url_ig + this.url_fields + this.tkn_ig
                 let result = await this.httpService.getRequest(url)
+                console.log("🚀 ~ getFeedIg ~ result:", result)
                 let new_img = (result.data).filter(img => img.media_type !== 'VIDEO')
                 this.imagesIg = new_img
             } catch (error) {
@@ -455,14 +455,14 @@ export default {
                 console.log("🚀 ~ file: Dashboard.vue:190 ~ openWindow ~ error:", error)
             }
         },
-        async getVideos(){
+        async getVideos() {
             try {
                 const get_videos = await this.httpService.getRequest('api/v1/dashboard/videos')
-                if(get_videos.error){
+                if (get_videos.error) {
                     this.$toast.add({ severity: 'error', summary: 'Error', detail: get_videos.message, life: 4000 });
-                }else if(!get_videos.data && !get_videos.error){
+                } else if (!get_videos.data && !get_videos.error) {
                     this.$toast.add({ severity: 'info', summary: 'Info', detail: get_videos.message, life: 4000 });
-                }else{
+                } else {
                     // this.$toast.add({ severity: 'success', summary: 'Exitoso', detail: get_videos.message, life: 4000 });
                     this.videos = get_videos.data
                 }
@@ -477,22 +477,23 @@ export default {
 
 <style>
 .cards-dash {
-    background: rgb(0, 86, 147);
-    background: linear-gradient(302deg, rgba(0, 86, 147, 1) 23%, rgba(33, 171, 84, 1) 78%);
-    ;
-    color: white;
+    background: rgb(32, 58, 51);
+    background: linear-gradient(177deg, rgba(32, 58, 51, 1) 15%, rgba(191, 94, 64, 1) 85%);
+    color: #EEE9D7;
 }
 
 .cards-dash1 {
-    background: rgb(0, 86, 147);
-    background: linear-gradient(302deg, rgba(0, 86, 147, 1) 23%, rgba(33, 171, 84, 1) 78%);
-    color: white;
+    background: rgb(32, 58, 51);
+    background: linear-gradient(177deg, rgba(32, 58, 51, 1) 15%, rgba(191, 94, 64, 1) 85%);
+    color: #EEE9D7;
+
 }
 
 .cards-dash2 {
-    background: rgb(0, 86, 147);
-    background: linear-gradient(302deg, rgba(0, 86, 147, 1) 23%, rgba(33, 171, 84, 1) 78%);
-    color: white;
+    background: rgb(32, 58, 51);
+    background: linear-gradient(177deg, rgba(32, 58, 51, 1) 15%, rgba(191, 94, 64, 1) 85%);
+    color: #EEE9D7;
+
 }
 
 .feed {
@@ -557,4 +558,5 @@ export default {
     display: flex;
     flex-wrap: wrap;
     justify-content: center;
-}</style>
+}
+</style>

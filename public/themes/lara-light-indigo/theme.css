@@ -88,6 +88,13 @@
   box-shadow: 0 0 0 0.2rem #C7D2FE; */
 }
 
+@font-face {
+  font-family: 'selfie'; /* Puedes cambiar 'NombreDeTuFuente' según tu preferencia */
+  src: url('../../../src/assets/fonts/Selfie_Printed.otf') format('opentype');
+  font-weight: normal;
+  font-style: normal;
+}
+
 .p-component-overlay-enter {
   animation: p-component-overlay-enter-animation 150ms forwards;
 }
@@ -1903,6 +1910,8 @@
 }
 
 .p-button {
+  font-family: 'acumin-pro', sans-serif;
+  font-style: normal;
   color: #ffffff;
   background: #005693;
   border: 1px solid #005693;
@@ -2997,7 +3006,7 @@
 .p-carousel .p-carousel-content .p-carousel-prev  {
   width: 2rem;
   height: 2rem;
-  color: #5d7800 !important;
+  color: #BF5E40 !important;
   border: 0 none;
   background: transparent;
   border-radius: 50%;
@@ -3008,7 +3017,7 @@
 .p-carousel .p-carousel-content .p-carousel-next{
   width: 2rem;
   height: 2rem;
-  color: #5d7800 !important;
+  color: #BF5E40 !important;
   border: 0 none;
   background: transparent;
   border-radius: 50%;
@@ -3064,8 +3073,8 @@
 }
 
 .p-carousel .p-carousel-indicators .p-carousel-indicator.p-highlight button {
-  background: #5d7800;
-  color: #5d7800;
+  background: #BF5E40;
+  color: #BF5E40;
 }
 
 .p-datatable .p-paginator-top {
@@ -6865,7 +6874,7 @@
 }
 
 .p-carousel .p-carousel-indicators .p-carousel-indicator.p-highlight button {
-  background-color: #5d7800;
+  background-color: #BF5E40;
 }
 
 .p-galleria .p-galleria-indicators .p-galleria-indicator.p-highlight button {

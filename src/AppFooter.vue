@@ -1,5 +1,5 @@
 <template>
-	<div class="footer" :style="$vuetify.display.xs ? 'background-color: #232323;  padding: 2rem 2rem;' : $vuetify.display.sm ? 'background-color: #232323;  padding: 2rem 2rem;' : 'background-color: #232323;  padding: 2rem 10rem;'">
+	<div class="footer bg" :style="$vuetify.display.xs ? '  padding: 2rem 2rem;' : $vuetify.display.sm ? '  padding: 2rem 2rem;' : '  padding: 2rem 10rem;'">
 		<v-row>
 			<v-col cols="6" xl="3" lg="3" md="3" sm="4" xs="6">
 				<span style="color: white;  font-weight: bold; ">RUTAS</span>
@@ -83,6 +83,14 @@ export default {
 }
 </script>
 <style>
+.bg {
+	margin: 0;
+  padding: 0;
+  background-image: url('./assets/imgs/bg_footer1.png'); /* Ajusta la ruta según la ubicación de tu imagen */
+  background-size: cover;
+  background-position: center;
+  background-repeat: no-repeat;
+}
 ul {
 	list-style: none;
 }

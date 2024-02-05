@@ -11,8 +11,6 @@ import 'primeicons/primeicons.css';
 import 'prismjs/themes/prism-coy.css';
 import './styles/layout.scss';
 
-
-
 import { createApp, reactive } from 'vue';
 
 

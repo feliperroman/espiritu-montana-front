@@ -1,8 +1,8 @@
 <template>
     <div>
-        <div  class="container" v-if="route">
+        <div class="container" v-if="route">
             <div id="seccion1"></div>
-            <div  class="card mt-0" style="margin: 0.5rem">
+            <div class="card mt-0" style="margin: 0.5rem">
                 <Button v-if="!$vuetify.display.xs && !$vuetify.display.sm" icon="pi pi-arrow-circle-left"
                     class="p-button-rounded  p-button-text" v-tooltip.top="'Regresar'" @click="$router.push('/rutas')"
                     style="color: red; float: right;" />
@@ -27,6 +27,10 @@
                     <v-col cols="12" sm="12" md="12" lg="6" xl="6" style="position: relative;">
                         <h2 class="text-center" :style="$vuetify.display.xs ? 'margin-top: 1rem' : ''">{{ route.title ?
                             route.title.toUpperCase() : 'Sin título' }}</h2>
+                            <div v-if="route.finalizada">
+                        <h3 style="text-align: center; text-transform: uppercase; color: red; font-family: 'acumin-pro', sans-serif;font-style: normal; font-weight: bold;">Ruta finalizada</h3>
+                     
+                    </div>
                         <!-- <v-row class="mt-3 mb-0">
                             <v-col cols="12" xl="4" lg="4" md="4" sm="4" style="display: flex;">
                                 <p><strong>Nivel: </strong>{{ route.level }}</p>
@@ -40,7 +44,7 @@
                                 <p><strong>Kilómetros: </strong>{{ route.km }}</p>
                             </v-col>
                         </v-row> -->
-                        <div  class="mt-0 mb-4">
+                        <div class="mt-0 mb-4">
                             <p class="text-center mt-2 mb-4"><strong>Cupos</strong></p>
 
                             <v-progress-linear
@@ -79,22 +83,22 @@
                             </v-col>
                             <v-col cols="2" style="display: flex;">
                                 <div class="d-flex">
-                                <p class="mt-0 mr-2"><strong>Categoría: </strong></p>
-                                <Tag class="mr-1 mb-1  " :value="route.category ? route.category : 'Sin categoría'"
-                                    :severity="'success'" style="" />
-                            </div>
+                                    <p class="mt-0 mr-2"><strong>Categoría: </strong></p>
+                                    <Tag class="mr-1 mb-1  " :value="route.category ? route.category : 'Sin categoría'"
+                                        :severity="'success'" style="" />
+                                </div>
 
                             </v-col>
-                        </v-row> 
+                        </v-row>
 
-                        <div v-if="!$vuetify.display.xs && !$vuetify.display.sm"
-                            class="d-flex mt-3 justify-content-between" style="position: absolute; bottom: 1%;">
+                        <div v-if="!$vuetify.display.xs && !$vuetify.display.sm" class="d-flex mt-3 justify-content-between"
+                            style="position: absolute; bottom: 1%;">
                             <div class="d-flex">
                                 <p class="mt-1 mr-2"><strong>Fechas </strong>(dd/mm/yyyy)<strong>:</strong></p>
                                 <Tag class="mr-1 mb-1 " v-for="(date, index) in route.dates" :value="date"
                                     severity="success" />
                             </div>
-                            
+
                         </div>
 
                         <div v-else class="mt-3 ">
@@ -137,12 +141,12 @@
                         :style="$vuetify.display.xs ? 'text-align: center; margin-bottom: 3%; margin-top: 2%' : 'display: flex; justify-content: space-between;'">
                         <h4 class="mt-0 "><strong>{{ selectedPackage.title ? selectedPackage.title.toUpperCase() : 'Sin título' }}</strong> </h4>
                         <Tag v-if="!$vuetify.display.xs" class="ml-2  " :value="selectedPackage.price ? 'INVERSIÓN COP $' +
-                                selectedPackage.price.toLocaleString() : ''" :severity="'success'"
+                            selectedPackage.price.toLocaleString() : ''" :severity="'success'"
                             style="height: 5vh;  width: 43vh;font-size: 3vh;" />
                     </div>
                     <div v-if="$vuetify.display.xs" style="text-align: center; margin-bottom: 8%;">
-                        <Tag  class="ml-2  " :value="selectedPackage.price ? ' COP $' +
-                                selectedPackage.price.toLocaleString() : ''" :severity="'success'"
+                        <Tag class="ml-2  " :value="selectedPackage.price ? ' COP $' +
+                            selectedPackage.price.toLocaleString() : ''" :severity="'success'"
                             style="height: 5vh;  font-size: 3vh;" />
                     </div>
                     <div v-if="route.prebook"
@@ -153,18 +157,21 @@
                             style="height: 3vh;width: 43vh;font-size: 2vh;" />
                     </div>
 
-                    <p class="ml-1 mr-1 mt-0 mb-3 " :style="$vuetify.display.xs ? 'text-aling:center; display: flex; justify-content: center;' : 'text-aling: left;'">
+                    <p class="ml-1 mr-1 mt-0 mb-3 "
+                        :style="$vuetify.display.xs ? 'text-aling:center; display: flex; justify-content: center;' : 'text-aling: left;'">
                         {{ selectedPackage.description ? selectedPackage.description : 'Sin descripción' }}
                     </p>
                     <div class="ml-1 mr-1 mb-3 ">
-                        <p class="text-left font-bold mt-0 mb-0" :style="$vuetify.display.xs ? 'text-aling:center; display: flex; justify-content: center; margin-bottom: 2% !important' : ''">El paquete incluye:</p>
+                        <p class="text-left font-bold mt-0 mb-0"
+                            :style="$vuetify.display.xs ? 'text-aling:center; display: flex; justify-content: center; margin-bottom: 2% !important' : ''">
+                            El paquete incluye:</p>
                         <span v-for="(item, index) of selectedPackage.includes" class="">{{ item ? (index + 1) !==
                             selectedPackage.includes?.length ? item + ' - ' : item : '' }}</span>
                     </div>
 
 
 
-                    <div class="mt-7 mb-2" style="display: flex; justify-content: space-around;">
+                    <div v-if="!route.finalizada" class="mt-7 mb-2" style="display: flex; justify-content: space-around;">
                         <Button v-if="route.prebook" label="Pre-reserva" class=""
                             @click="reservarRuta(route, selectedPackage, true)"
                             style="background-color: #1a773c; color: white;height: 50%; border: 1px solid #1a773c" />
@@ -173,6 +180,11 @@
                         <Button label="Regresar" class="" @click="showPaquete = false"
                             style="background-color: white; color: rgb(34, 197, 94);height: 50%; border: 1px solid rgb(34, 197, 94)" />
 
+                    </div>
+                    <div v-else>
+                        <h3 style="text-align: center; text-transform: uppercase; color: red; font-family: 'acumin-pro', sans-serif;font-style: normal; font-weight: bold;">Ruta finalizada</h3>
+                        <Button label="Regresar" class="" @click="showPaquete = false"
+                            style="background-color: white; color: rgb(34, 197, 94);height: 50%; border: 1px solid rgb(34, 197, 94)" />
                     </div>
                 </div>
             </Dialog>
@@ -399,8 +411,9 @@ export default {
     mounted() {
         try {
             this.scrollToSection('seccion1')
+            this.route = this.marcarEventosFinalizados(this.route)
         } catch (error) {
-            
+
         }
 
     },
@@ -411,6 +424,23 @@ export default {
             if (element) {
                 element.scrollIntoView({ behavior: 'smooth' });
             }
+        },
+        marcarEventosFinalizados(evento) {
+            const fechaActual = new Date();
+
+            const obtenerFechaProxima = fechas => {
+                return fechas
+                    .map(fecha => new Date(fecha.split("/").reverse().join("-")))
+                    .sort((a, b) => a - b)[0];
+            };
+                const fechaProxima = obtenerFechaProxima(evento.dates); // Utiliza tu lógica para obtener la fecha más próxima
+
+                if (fechaProxima < fechaActual) {
+                    evento.finalizada = true;
+                }
+         
+
+            return evento;
         },
         calculatePrebook() {
             try {

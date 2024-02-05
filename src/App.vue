@@ -9,9 +9,9 @@
     <div class="layout-sidebar" @click="onSidebarClick" :style="$vuetify.display.xs ? 'left: -9px;' : ''">
       <AppMenu :model="menu" @menuitem-click="onMenuItemClick" />
     </div>
-    <div v-if="$route.path == '/'">
+    <div v-if="$route.path == '/'" >
       
-      <v-carousel class="carousel-image"   cycle interval="4000"  src="../../public/images/es.jpg" hide-delimiters :show-arrows="false"
+      <v-carousel   class="carousel-image"  cycle interval="4000"  hide-delimiters :show-arrows="false"
         height="100vh">
         <!-- <template v-slot:prev="{ props }">
           <v-btn variant="elevated" @click="props.onClick" icon="pi pi-angle-left"></v-btn>
@@ -19,23 +19,24 @@
         <template v-slot:next="{ props }">
           <v-btn variant="elevated" icon="pi pi-angle-right" @click="props.onClick"></v-btn>
         </template> -->
-        <v-carousel-item :show-arrows="false" class="carousel-image" :src="carousel1" cover>
+        <v-carousel-item :show-arrows="false"  :src="carousel1" cover>
         
          </v-carousel-item>
-        <v-carousel-item :show-arrows="false" class="carousel-image" :src="carousel2" cover></v-carousel-item>
-        <v-carousel-item :show-arrows="false" class="carousel-image" :src="carousel3" cover></v-carousel-item> 
-        <v-carousel-item :show-arrows="false" class="carousel-image" :src="carousel4" cover></v-carousel-item> 
+        <v-carousel-item :show-arrows="false"  :src="carousel2" cover></v-carousel-item>
+        <v-carousel-item :show-arrows="false"  :src="carousel3" cover></v-carousel-item> 
+        <v-carousel-item :show-arrows="false"  :src="carousel4" cover></v-carousel-item> 
       </v-carousel>
       <div style="position: absolute;
+      z-index: 2;
       width: 90%;
   top: 60%; /* Posiciona el elemento en la mitad vertical */
   left: 50%; /* Posiciona el elemento en la mitad horizontal */
   transform: translate(-50%, -50%); /* Centra el elemento */
-  color: white; /* Color del texto */
+  color: #EEE9D7; /* Color del texto */
   text-align: center;
-  text-transform: uppercase; /* Centra el texto horizontalmente */">
-  <h1 >ESPÍRITU DE MONTAÑA</h1>
-            <h3 class="mt-0 mb-0" >Descubre y muévete con la montaña</h3>
+   font-family: 'acumin-pro', sans-serif;font-style: normal; font-weight: bold; /* Centra el texto horizontalmente */">
+  <h1 class="mt-0 mb-0" >ESPÍRITU DE MONTAÑA</h1>
+            <h2 class="mt-0 mb-0" style="font-family: 'selfie', sans-serif !important; font-weight: bold;   letter-spacing: 2px;" >Descubre y muévete con la  montaña</h2>
        
 
           </div>
@@ -60,7 +61,6 @@ import carousel4 from '../public/images/Slider1.jpg';
 import carousel2 from '../public/images/Slider2.jpg';
 import carousel3 from '../public/images/Slider3.jpg';
 import carousel1 from '../public/images/Slider4.jpg';
-
 import AppTopBar from './components/Header.vue';
 import AppMenu from './AppMenu.vue';
 import AppFooter from './AppFooter.vue';
@@ -259,8 +259,15 @@ export default {
 
 <style lang="scss">
 
-.carousel-image {
-  opacity: 0.5; /* Cambia este valor para ajustar la opacidad */
+.carousel-image::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: rgba(0, 0, 0, 0.6); /* Ajusta el valor alpha según la opacidad deseada */
+  z-index: 1; /* Asegura que el fondo oscuro esté sobre la imagen */
 }
 
 .im {
@@ -290,7 +297,8 @@ export default {
 }
 
 body {
-  background-color: black // background-repeat: repeat;
+  background-color: #EEE9D7
+  //background-color: black // background-repeat: repeat;
     // background-image: linear-gradient(180deg, rgba(0, 0, 0, 0.663) 0%, rgba(0, 0, 0, 0.664) 35%, rgba(0, 0, 0, 0.666) 100%), url(/public/images/Rutas/ruta_jardin.jpg) !important;
 
 }

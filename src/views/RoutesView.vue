@@ -1,40 +1,16 @@
 <template>
     <div>
         <div class="container">
-            <div id="seccion1" class="card mt-0" style="background-color: black;">
-                <h2 class="text-center mt-0" style="color: white;">TODAS LAS RUTAS</h2>
-                <!-- <div class="filters">
-                    <v-row no-gutters>
-                        <v-col cols="6">
-                            <div class="ml-2 mr-2">
-                                <v-select v-model="filterPlace" @change="filterRoutes()" variant="underlined" color="white"
-                                    style="color: white" label="Localidad"
-                                    :items="['La union', 'Sopretan', 'San Rafael', 'Santa Helena', 'Desierto Tatacoa' , 'Rionegro']"
-                                   ></v-select>
-                            </div>
-                        </v-col>
-                        <v-col cols="6">
-                            <div class="ml-2 mr-2">
-                              
-                                <v-select v-model="filterCategory" variant="underlined" color="white"
-                                    style="color: white" label="Categoría"
-                                    :items="['Local', 'Nacional', 'Internacional']"
-                                   ></v-select>
-                            </div>
-                        </v-col>
-                     
-                    </v-row>
-
-                </div> -->
+            <div id="seccion1" class="card mt-0" style="background-color: #EEE9D7; border: 0px; box-shadow: none !important;">
+                <h2 class="text-center mt-0" style="text-align: center; text-transform: uppercase; color: #1F140F; font-family: 'acumin-pro', sans-serif;font-style: normal; font-weight: bold;">TODAS LAS RUTAS</h2>
                 <v-row no-gutters>
                     <v-col cols="12" xl="3" lg="3" md="4" sm="12" xs="12" v-for="(route, index) of routes"
                         class=" d-flex justify-content-around">
                         <Card class=" ml-2 mr-2 mb-5 mt-3"
-                            style="border-radius: 20px !important; color: black; position: relative; padding-bottom: 30px;">
+                            style="border-radius: 20px !important; color: #EEE9D7; position: relative; padding-bottom: 30px; background-color: #1F140F;">
                             <template #header>
-                                <!-- <img alt="user header"  :src="displayedImage(route.images[0])" style="object-fit: cover; height: auto;" class="card__img" /> -->
-                                <v-img :src="displayedImage(route.images[0])" cover
-                                    style="object-fit: cover; border-top-right-radius: 20px !important; border-top-left-radius: 20px !important;"></v-img>
+                                <v-img height="290px"  :src="displayedImage(route.images[0])" cover
+                                style="object-fit: cover; border-top-left-radius: 20px !important; border-top-right-radius: 20px !important;"></v-img>
                             </template>
                             <template #title>
                                 <div class="mt-0 mb-0  d-flex justify-content-start text-left">
@@ -44,23 +20,22 @@
                                         route?.km ? route.km + 'K' : 'Sin km' }} </h6>
                                 </div>
                             </template>
-                            <template #subtitle class="mb-0">
-                                <h7 class="text-center">{{ route?.location ? route.location : 'Sin ubicación' }} </h7>
+                            <template #subtitle class="mb-0" style="color:#EEE9D7">
+                                <h7 style="color:#EEE9D7" class="text-center">{{ route?.location ? route.location : 'Sin ubicación' }} </h7>
                                 <br>
-                                <h7 class="text-center">{{ route?.price
-                                    ? 'Desde $' + route.price.toLocaleString('es-CO') : 'Sin precio' }}</h7>
-
+                                <h7 style="color:#EEE9D7" class="text-center">{{ route?.price
+                                    ? 'Desde $' + route.price.toLocaleString('es-CO') : route.packages?.length ? 'Desde $' + route.packages[0].price.toLocaleString('es-CO') : 'Sin precio' }}</h7>
                             </template>
                             <template #content class="mt-0">
                                 <v-progress-linear
                                     :model-value="valueProgress(route.quantity_persons, route.assistants?.length)"
-                                    color="light-green-darken-4" height="15" striped class="mt-0">
+                                    color="#203a33" height="15" striped class="mt-0">
                                     <template v-slot:default="{ value }">
                                         <strong>{{ Math.ceil(value) }}%</strong>
                                     </template>
                                 </v-progress-linear>
                                 <Tag class="mr-1 mb-1 mt-2" v-for="(date, index) in route.dates" :value="date"
-                                    severity="success" />
+                                    severity="success" style="background-color: #203a33" />
                                 <div class="mt-4">
                                     <h6 class="text-left bold mt-0 mb-1">{{ route?.price
                                         ? 'Nivel de ruta ' + route.level : 'Sin nivel' }}</h6>
@@ -74,49 +49,14 @@
                                 <div class="flex align-items-center justify-content-center ">
                                     <Button rounded @click="viewRoute(route, index)" class="mb-3" icon="pi pi-eye"
                                         label="Ver más"
-                                        style="color:#5d7800; background-color: white;position: absolute; bottom: 0; border: 1px solid #5d7800;" />
+                                        style="color:#1F140F; background-color: white;position: absolute; bottom: 0; border: 1px solid #1F140F;" />
                                 </div>
                             </template>
-
                         </Card>
                     </v-col>
                 </v-row>
-                <!-- <div class="grid">
-                    <div class="col-4" v-for="(route, index) of routes">
-                        <Card>
-                            <template #header>
-                                <v-img :src="displayedImage(route.images[0])" cover style="object-fit: cover;"></v-img>
-                            </template>
-                            <template #title> {{ route?.title ? route.title : 'Sin título' }}</template>
-                            <template #subtitle> {{ route?.location ? route.location : 'Sin ubicación' }} </template>
-                            <template #content>
-                                <Tag class="mr-3" :value="route.quota_status" :severity="getSeverity(route.quota_status)" />
-                                <Tag class="ml-1 mr-1" v-for="(date, index) in route.dates" :value="date"
-                                    :severity="getSeverity(route.quota_status)" />
-                                <div class="mt-4 mb-4">
-                                    <p>
-                                        {{ route?.description ? route.description : 'Sin descripción' }}
-                                    </p>
-                                    <ul>
-                                        <li>Transporte</li>
-                                        <li>Alimetación</li>
-                                        <li>Seguro</li>
-                                    </ul>
-                                </div>
-
-                                <div class="flex align-items-center justify-content-center">
-                                    <Button @click="viewRoute(route, index)" icon="pi pi-eye" label="Ver"
-                                        style="color: white" />
-                                </div>
-                            </template>
-
-                        </Card>
-                    </div>
-                </div> -->
             </div>
-
         </div>
-
     </div>
 </template>
 
@@ -141,6 +81,25 @@ export default {
         this.scrollToSection('seccion1')
     },
     methods: {
+        ordenarEventosPorFechaProxima(eventos) {
+            const fechaActual = new Date(); // Obtenemos la fecha actual
+            // Función para obtener la fecha más próxima dentro del array de fechas de un evento
+            const obtenerFechaProxima = fechas => {
+                return fechas
+                    .map(fecha => new Date(fecha.split("/").reverse().join("-")))
+                    .sort((a, b) => a - b)[0];
+            };
+
+            return eventos.sort((eventoA, eventoB) => {
+                const fechaProximaA = obtenerFechaProxima(eventoA.dates);
+                const fechaProximaB = obtenerFechaProxima(eventoB.dates);
+
+                const diferenciaA = Math.abs(fechaProximaA - fechaActual);
+                const diferenciaB = Math.abs(fechaProximaB - fechaActual);
+
+                return diferenciaA - diferenciaB;
+            });
+        },
         scrollToSection(sectionId) {
             const element = document.getElementById(sectionId);
             console.log(element)
@@ -151,7 +110,6 @@ export default {
         filterRoutes() {
             try {
                 let result = this.routes.filter(r => r.location.toLowerCase() === this.filterPlace.toLowerCase())
-                console.log("🚀 ~ file: RoutesView.vue:164 ~ filterRoutes ~ result:", result)
             } catch (error) {
                 console.log("RoutesView.vue:165 error:", error);
             }
@@ -211,9 +169,10 @@ export default {
                 } else if (!get_routes.error && !get_routes.data) {
                     this.$toast.add({ severity: 'info', summary: 'Info', detail: get_routes.message, life: 4000 });
                 } else {
-                    this.routes = get_routes.data
+                    let sort = this.ordenarEventosPorFechaProxima(get_routes.data)
+                    this.routes = sort
                 }
-                console.log("get_routes:", get_routes)
+        
             } catch (error) {
                 console.log("getAllRoutes ~ error:", error);
             }

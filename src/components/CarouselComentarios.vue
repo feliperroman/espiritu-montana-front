@@ -1,8 +1,8 @@
 <template>
     <div class="card mt-0"
         :style="$vuetify.display.xs ? 'padding: 0.2rem !important; background-color: #EEE9D7;border: 0px; box-shadow: none !important;' : 'background-color: #EEE9D7;border: 0px; box-shadow: none !important;'">
-        <h3 style="text-align: center; color: #1F140F; text-transform: uppercase;  font-family: 'acumin-pro', sans-serif;font-style: normal; font-weight: bold;">Comentarios</h3>
-        <Carousel :value="comments" :numVisible="4" :numScroll="4" :responsiveOptions="responsiveOptions">
+        <h3 style="text-align: center; color: #1F140F; text-transform: uppercase;  font-family: 'acumin', sans-serif;font-style: normal; font-weight: bold;">Comentarios</h3>
+        <Carousel :value="comments" :numVisible="4" :numScroll="4" :responsiveOptions="responsiveOptions" style=" overflow: hidden;pointer-events: none !important;">
             <template #item="slotProps">
                 <div class="border-1 surface-border border-round m-2 text-center py-5 px-3 h-100"
                     style="position: relative; color: white;border-radius: 20px !important;background-color: #203a33;border: 0px solid #203a33 !important;">
@@ -14,10 +14,10 @@
                         <div style="text-align: center; display: flex; justify-content: space-around; color: #EEE9D7" class="mt-3 mb-0">
                             <Rating v-model="slotProps.data.rating" :cancel="false"  readonly style="color: #EEE9D7"/>
                         </div>
-                        <h4 class="mb-5 mt-0" style="color: #EEE9D7; font-family: 'acumin-pro', sans-serif;font-style: normal;font-weight: bold;">{{ slotProps.data.name }} </h4>
+                        <h4 class="mb-5 mt-0" style="color: #EEE9D7; font-family: 'acumin', sans-serif;font-style: normal;font-weight: bold;">{{ slotProps.data.name }} </h4>
                     </div>
                     <div class=" d-flex align-items-center justify-content-center">
-                        <p class="mb-3" style="color: #EEE9D7; font-family: 'acumin-pro', sans-serif;font-style: normal;">
+                        <p class="mb-3" style="color: #EEE9D7; font-family: 'acumin', sans-serif;font-style: normal;">
                             {{ slotProps.data.comment }}
                         </p>
                     </div>

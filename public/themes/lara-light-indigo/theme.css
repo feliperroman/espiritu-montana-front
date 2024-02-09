@@ -91,8 +91,17 @@
 @font-face {
   font-family: 'selfie'; /* Puedes cambiar 'NombreDeTuFuente' según tu preferencia */
   src: url('../../../src/assets/fonts/Selfie_Printed.otf') format('opentype');
-  font-weight: normal;
-  font-style: normal;
+
+}
+
+@font-face {
+  font-family: 'acumin'; /* Puedes cambiar 'NombreDeTuFuente' según tu preferencia */
+  src: url('../../../src/assets/fonts/Acumin\ Pro\ Semibold\ Regular.ttf') format('truetype');
+}
+
+@font-face {
+  font-family: 'nexarust'; /* Puedes cambiar 'NombreDeTuFuente' según tu preferencia */
+  src: url('../../../src/assets/fonts/NexaRustSlab-Trial-BlackShadow3.ttf') format('truetype');
 }
 
 .p-component-overlay-enter {
@@ -1910,7 +1919,7 @@
 }
 
 .p-button {
-  font-family: 'acumin-pro', sans-serif;
+  font-family: 'acumin', sans-serif;
   font-style: normal;
   color: #ffffff;
   background: #005693;
@@ -3012,6 +3021,7 @@
   border-radius: 50%;
   transition: background-color 0.2s, color 0.2s, box-shadow 0.2s;
   margin: 0.5rem;
+  pointer-events: auto !important;
 }
 
 .p-carousel .p-carousel-content .p-carousel-next{
@@ -3035,6 +3045,7 @@
   border-radius: 50%;
   transition: background-color 0.2s, color 0.2s, box-shadow 0.2s;
   margin: 0.5rem;
+  pointer-events: auto !important;
 }
 
 .p-carousel .p-carousel-content .p-carousel-prev:enabled:hover,
@@ -3042,6 +3053,7 @@
   color: #343a40;
   border-color: transparent;
   background: #e9ecef;
+  pointer-events: auto !important;
 }
 
 .p-carousel .p-carousel-content .p-carousel-prev:focus,
@@ -3049,6 +3061,7 @@
   outline: 0 none;
   outline-offset: 0;
   box-shadow: 0 0 0 0.2rem #C7D2FE;
+  pointer-events: auto !important;
 }
 
 .p-carousel .p-carousel-indicators {

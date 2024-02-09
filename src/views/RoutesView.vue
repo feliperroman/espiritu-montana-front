@@ -2,7 +2,7 @@
     <div>
         <div class="container">
             <div id="seccion1" class="card mt-0" style="background-color: #EEE9D7; border: 0px; box-shadow: none !important;">
-                <h2 class="text-center mt-0" style="text-align: center; text-transform: uppercase; color: #1F140F; font-family: 'acumin-pro', sans-serif;font-style: normal; font-weight: bold;">TODAS LAS RUTAS</h2>
+                <h2 class="text-center mt-0" style="text-align: center; text-transform: uppercase; color: #1F140F; font-family: 'acumin', sans-serif;font-style: normal; font-weight: bold;">TODAS LAS RUTAS</h2>
                 <v-row no-gutters>
                     <v-col cols="12" xl="3" lg="3" md="4" sm="12" xs="12" v-for="(route, index) of routes"
                         class=" d-flex justify-content-around">

@@ -1,35 +1,37 @@
 <template>
     <div class="card mt-0"
         :style="$vuetify.display.xs ? 'padding: 0; background-color: #EEE9D7;border: 0px; box-shadow: none !important;' : 'background-color: #EEE9D7;border: 0px; box-shadow: none !important;'">
-        <h3 style="text-align: center; text-transform: uppercase; color: #1F140F; font-family: 'acumin-pro', sans-serif;font-style: normal; font-weight: bold;">Próximas rutas</h3>
+        <h3
+            style="text-align: center; text-transform: uppercase; color: #1F140F; font-family: 'acumin', sans-serif;font-style: normal; font-weight: bold;">
+            Próximas rutas</h3>
         <Carousel :value="recent_routes" :numVisible="4" :numScroll="3" :responsiveOptions="responsiveOptions"
-            style="margin-bottom: 20px;">
-            <template #item="slotProps" class="mb-0" style="margin-bottom: 20px;">
+            style="margin-bottom: 20px;   overflow: hidden;pointer-events: none !important;" >
+            <template #item="slotProps" class="mb-0" style="margin-bottom: 20px;"  >
                 <div class="border-1 surface-border border-round m-2 text-center  h-100"
-                    style="position: relative; border-radius: 20px !important; background-color: #1F140F; border: 0px solid #5d7800 !important; padding-bottom: 30px; color: #EEE9D7;">
+                    style="position: relative; border-radius: 20px !important; background-color: #1F140F; border: 0px solid #5d7800 !important; padding-bottom: 30px; color: #EEE9D7; |">
                     <v-img :src="displayedImage(slotProps.data.images[0])" height="250px" cover
                         style="object-fit: cover; border-top-left-radius: 20px !important; border-top-right-radius: 20px !important;"></v-img>
                     <!-- <div class="mb-0" style="background-color: #c5c5c5;">
                         <img :src="displayedImage(slotProps.data.images[0])" :alt="slotProps.data.title"
-                            class=" mb-0 mt-1" style="width: auto; height: 250px;" /> font-family: 'acumin-pro', sans-serif;font-style: normal; font-weight: bold;
+                            class=" mb-0 mt-1" style="width: auto; height: 250px;" /> font-family: 'acumin', sans-serif;font-style: normal; font-weight: bold;
                     </div> -->
                     <div class="ml-2 mt-3 mb-0 px-2 d-flex justify-content-start">
                         <Tag class="mr-2 ml-0" :value="slotProps.data.quota_status"
                             :severity="getSeverity(slotProps.data.quota_status)" style="height: 50%;" />
                         <h6 class="mb-1 mt-0"
-                            style=" font-family: 'acumin-pro', sans-serif;font-style: normal; font-weight: bold;">{{
+                            style=" font-family: 'nexarust', sans-serif;font-style: normal; font-weight: bold;">{{
                                 slotProps.data.title ? slotProps.data.title.toUpperCase() : 'Sin título' }}
                             {{
-                               slotProps.data.test ? '' :  slotProps.data.km ? slotProps.data.km + 'KM' : 'Sin km' }}</h6>
+                                slotProps.data.test ? '' : slotProps.data.km ? slotProps.data.km + 'KM' : 'Sin km' }}</h6>
                     </div>
-                    <div v-if=" slotProps.data.dates" class="mt-2 mb-0 px-4">
-                        <h6 class="text-left ml-1" style="font-family: 'acumin-pro', sans-serif;font-style: normal;">
+                    <div v-if="slotProps.data.dates" class="mt-2 mb-0 px-4">
+                        <h6 class="text-left ml-1" style="font-family: 'acumin', sans-serif;font-style: normal;">
                             Duración: {{ slotProps.data.dates ? slotProps.data.dates.length + ' días'
                                 : 0 }}</h6>
 
                     </div>
                     <div class="py-1 px-4 text-left ml-1 mt-0 mb-5">
-                        <p class="mb-4" style="font-family: 'acumin-pro', sans-serif;font-style: normal;">{{
+                        <p class="mb-4" style="font-family: 'acumin', sans-serif;font-style: normal;">{{
                             slotProps.data.preview_description ? slotProps.data.preview_description : 'Sin descripción' }}
                         </p>
                     </div>
@@ -43,12 +45,58 @@
                                     d="M312 32c-13.3 0-24 10.7-24 24s10.7 24 24 24h25.7l34.6 64H222.9l-27.4-38C191 99.7 183.7 96 176 96H120c-13.3 0-24 10.7-24 24s10.7 24 24 24h43.7l22.1 30.7-26.6 53.1c-10-2.5-20.5-3.8-31.2-3.8C57.3 224 0 281.3 0 352s57.3 128 128 128c65.3 0 119.1-48.9 127-112h49c8.5 0 16.3-4.5 20.7-11.8l84.8-143.5 21.7 40.1C402.4 276.3 384 312 384 352c0 70.7 57.3 128 128 128s128-57.3 128-128s-57.3-128-128-128c-13.5 0-26.5 2.1-38.7 6L375.4 48.8C369.8 38.4 359 32 347.2 32H312zM458.6 303.7l32.3 59.7c6.3 11.7 20.9 16 32.5 9.7s16-20.9 9.7-32.5l-32.3-59.7c3.6-.6 7.4-.9 11.2-.9c39.8 0 72 32.2 72 72s-32.2 72-72 72s-72-32.2-72-72c0-18.6 7-35.5 18.6-48.3zM133.2 368h65c-7.3 32.1-36 56-70.2 56c-39.8 0-72-32.2-72-72s32.2-72 72-72c1.7 0 3.4 .1 5.1 .2l-24.2 48.5c-9 18.1 4.1 39.4 24.3 39.4zm33.7-48l50.7-101.3 72.9 101.2-.1 .1H166.8zm90.6-128H365.9L317 274.8 257.4 192z" />
                             </svg>
                         </v-icon>
-                        <Button v-tooltip.top="'Reservar Cupo'" rounded class="p-button-outlined ml-0" link label="Rodemos"
-                            @click="viewRoute(slotProps.data)" style=" color:#BF5E40; background-color: #1F140F; " />
+                        <Button  v-tooltip.top="'Reservar Cupo'" rounded class="p-button-outlined ml-0 p-btn" link label="Rodemos"
+                            @click="viewRoute(slotProps.data)" style=" color:#BF5E40; background-color: #1F140F;" />
                     </div>
                 </div>
             </template>
         </Carousel>
+
+        <!-- <v-slide-group style="margin-bottom: 20px;" v-model="model">
+            <v-slide-group-item v-for="(route, index) in recent_routes" :key="index">
+                <div class="border-1 surface-border border-round m-2 text-center  h-100"
+                    style="position: relative; border-radius: 20px !important; background-color: #1F140F; border: 0px solid #5d7800 !important; padding-bottom: 30px; color: #EEE9D7; max-width: 250px;">
+                    <v-img :src="displayedImage(route.images[0])" height="250px" cover
+                        style="object-fit: cover; border-top-left-radius: 20px !important; border-top-right-radius: 20px !important;"></v-img>
+
+                    <div class="ml-2 mt-3 mb-0 px-2 d-flex justify-content-start">
+                        <Tag class="mr-2 ml-0" :value="route.quota_status" :severity="getSeverity(route.quota_status)"
+                            style="height: 50%;" />
+                        <h6 class="mb-1 mt-0"
+                            style=" font-family: 'nexarust', sans-serif;font-style: normal; font-weight: bold;">{{
+                                route.title ? route.title.toUpperCase() : 'Sin título' }}
+                            {{
+                                route.test ? '' : route.km ? route.km + 'KM' : 'Sin km' }}</h6>
+                    </div>
+                    <div v-if="route.dates" class="mt-2 mb-0 px-4">
+                        <h6 class="text-left ml-1" style="font-family: 'acumin', sans-serif;font-style: normal;">
+                            Duración: {{ route.dates ? route.dates.length + ' días'
+                                : 0 }}</h6>
+
+                    </div>
+                    <div class="py-1 px-4 text-left ml-1 mt-0 mb-5">
+                        <p class="mb-4" style="font-family: 'acumin', sans-serif;font-style: normal;">{{
+                            route.preview_description ? route.preview_description : 'Sin descripción' }}
+                        </p>
+                    </div>
+
+                    <div v-if="!route.test" class=" d-flex align-items-center justify-content-center"
+                        style="position: absolute;bottom: 10px;left: 50%;transform: translate(-50%);">
+                        <v-icon>
+                            <svg class="mr-0" style="fill: #BF5E40; " xmlns="http://www.w3.org/2000/svg" height="1em"
+                                viewBox="0 0 640 512">
+                                <path
+                                    d="M312 32c-13.3 0-24 10.7-24 24s10.7 24 24 24h25.7l34.6 64H222.9l-27.4-38C191 99.7 183.7 96 176 96H120c-13.3 0-24 10.7-24 24s10.7 24 24 24h43.7l22.1 30.7-26.6 53.1c-10-2.5-20.5-3.8-31.2-3.8C57.3 224 0 281.3 0 352s57.3 128 128 128c65.3 0 119.1-48.9 127-112h49c8.5 0 16.3-4.5 20.7-11.8l84.8-143.5 21.7 40.1C402.4 276.3 384 312 384 352c0 70.7 57.3 128 128 128s128-57.3 128-128s-57.3-128-128-128c-13.5 0-26.5 2.1-38.7 6L375.4 48.8C369.8 38.4 359 32 347.2 32H312zM458.6 303.7l32.3 59.7c6.3 11.7 20.9 16 32.5 9.7s16-20.9 9.7-32.5l-32.3-59.7c3.6-.6 7.4-.9 11.2-.9c39.8 0 72 32.2 72 72s-32.2 72-72 72s-72-32.2-72-72c0-18.6 7-35.5 18.6-48.3zM133.2 368h65c-7.3 32.1-36 56-70.2 56c-39.8 0-72-32.2-72-72s32.2-72 72-72c1.7 0 3.4 .1 5.1 .2l-24.2 48.5c-9 18.1 4.1 39.4 24.3 39.4zm33.7-48l50.7-101.3 72.9 101.2-.1 .1H166.8zm90.6-128H365.9L317 274.8 257.4 192z" />
+                            </svg>
+                        </v-icon>
+                        <Button v-tooltip.top="'Reservar Cupo'" rounded class="p-button-outlined ml-0" link label="Rodemos"
+                            @click="viewRoute(route)" style=" color:#BF5E40; background-color: #1F140F; " />
+                    </div>
+                </div>
+            </v-slide-group-item>
+        </v-slide-group> -->
+
+
         <div class="mt-0" style="text-align: center;">
             <Button class="p-button-outlined" label="Ver todas las rutas" @click="$router.push('/rutas')"
                 style="background-color: #BF5E40; color: #EEE9D7;border: 1px solid #BF5E40 !important;" />
@@ -485,11 +533,11 @@ export default {
                 } else {
                     // this.recent_routes = get_routes.data
                     let result = this.ordenarEventosPorFechaProxima(get_routes.data)
-                    if(result.length < 4){
+                    if (result.length < 4) {
                         let add = this.completarArrayConObjetos(result)
                         this.recent_routes = add
 
-                    }else{
+                    } else {
                         this.recent_routes = result
 
                     }
@@ -514,7 +562,7 @@ export default {
                         km: '0',
                         test: true,
                         preview_description: 'Por el momento no tenemos más Rutas, pero pronto publicaremos nuevos destinos'
-                    } );
+                    });
                 }
             } else if (objetosFaltantes < 0) {
                 // Reducir la longitud del array eliminando objetos adicionales
@@ -783,8 +831,19 @@ export default {
 </script>
 
 <style scoped >
+
+
+.p-carousel .p-carousel-content .p-carousel-container .p-carousel-items-content .p-carousel-items-container .p-carousel-item-active .p-btn{
+    touch-action: auto;
+    pointer-events: auto;
+
+}
+
+.p-carousel .p-carousel-content .p-carousel-prev, .p-carousel .p-carousel-content .p-carousel-next {
+    pointer-events: auto !important;
+}
 .p-button {
-    font-family: 'acumin-pro', sans-serif;
+    font-family: 'acumin', sans-serif;
     font-style: normal;
 }
 

@@ -29,14 +29,14 @@
       <div style="position: absolute;
       z-index: 2;
       width: 90%;
-  top: 60%; /* Posiciona el elemento en la mitad vertical */
+  top: 55%; /* Posiciona el elemento en la mitad vertical */
   left: 50%; /* Posiciona el elemento en la mitad horizontal */
   transform: translate(-50%, -50%); /* Centra el elemento */
   color: #EEE9D7; /* Color del texto */
   text-align: center;
-   font-family: 'acumin-pro', sans-serif;font-style: normal; font-weight: bold; /* Centra el texto horizontalmente */">
-  <h1 class="mt-0 mb-0" >ESPÍRITU DE MONTAÑA</h1>
-            <h2 class="mt-0 mb-0" style="font-family: 'selfie', sans-serif !important; font-weight: bold;   letter-spacing: 2px;" >Descubre y muévete con la  montaña</h2>
+  /* Centra el texto horizontalmente */">
+  <h1 class="mt-0 mb-0"  :style="$vuetify.display.xl ? 'font-size: 14vh;' : $vuetify.display.lg ? 'font-size: 12vh;' :  $vuetify.display.md ? 'font-size: 10vh;' : $vuetify.display.sm ? 'font-size: 8vh;' :  $vuetify.display.xs ? 'font-size: 6vh;' : ''" style=" font-family: 'acumin', sans-serif;font-style: normal; font-weight: bold; ">ESPÍRITU DE MONTAÑA</h1>
+            <h2 class="mt-0 mb-0" :style="$vuetify.display.xl ? 'font-size: 14vh;' : $vuetify.display.lg ? 'font-size: 14vh;' : $vuetify.display.md ? 'font-size: 12vh;' : $vuetify.display.sm ? 'font-size: 10vh;' : $vuetify.display.xs ? 'font-size: 8vh;' : ''" style="font-family: 'selfie', sans-serif !important; font-weight: bold;   letter-spacing: 3px;" >Descubre y muévete con la  montaña</h2>
        
 
           </div>

@@ -1,13 +1,13 @@
 <template>
     <div>
-        <div class="container card" style="background-color: black;">
+        <div class="container card" style="background-color: #EEE9D7;">
             <div v-if="loader" style="text-align:center; padding-top: 20%;" class="loader">
                 <h3>Cargando...</h3>
                 <ProgressSpinner style="width:50px;height:50px" strokeWidth="8" animationDuration=".5s"
                     aria-label="Cargando" />
                 <br>
             </div>
-            <h3 class="mb-9" style="text-align: center; color: rgb(255, 255, 255); text-transform: uppercase;">Galería
+            <h3 class="mb-9" style="text-align: center; color: #1F140F; text-transform: uppercase;font-family: 'acumin', sans-serif;">Galería
                 Espirítu de Montaña</h3>
             <v-row>
                 <v-col cols="12" lg="3" xl="4" md="4" sm="6" xs="12" v-for="(image, index) of all_images" :index="index">

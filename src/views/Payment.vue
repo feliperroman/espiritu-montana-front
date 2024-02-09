@@ -2,22 +2,19 @@
     <!-- <div class="mt-0" v-if="$store.state.route_to_buy !== null"> -->
     <div class="mt-0">
         <div class="mx-auto" :style="$vuetify.display.xs ? 'margin: 1vh !important; margin-top: 0px !important;' : 'margin: 6vh !important; margin-top: 0px !important;'">
-            <div>
-                <v-row no-gutters :style="$vuetify.display.xs ? 'background-color: black;' : 'border-radius: 20px; background-color: black;'">
-                    <v-col cols="12" xl="6" lg="6" md="6" sm="12" style="background-color: black;">
-                        <div class="px-8 py-8 h-100" :style="$vuetify.display.xs ? 'border-radius: 20px;  background: rgb(10,188,10); background: linear-gradient(176deg, rgba(10,188,10,1) 19%, rgba(19,100,19,1) 55%, rgba(4,68,0,1) 100%); color: white;' : 'border-bottom-left-radius: 20px; border-top-left-radius: 20px;background: rgb(10,188,10); background: linear-gradient(176deg, rgba(10,188,10,1) 19%, rgba(19,100,19,1) 55%, rgba(4,68,0,1) 100%); color: white;'">
-                            <div class="d-flex justify-content-between">
-                                <Button link icon="pi pi-arrow-circle-left" class="p-button-rounded  p-button-text"
-                                    v-tooltip.top="'Regresar'" label="Resumen de reserva" @click="$router.push('/rutas')"
-                                    style="color: white;font-size: 3.5vh; " />
-
+            <div> 
+                <v-row no-gutters :style="$vuetify.display.xs ? 'background-color: #EEE9D7;' : 'border-radius: 20px; background-color: #EEE9D7;'">
+                    <v-col cols="12" xl="6" lg="6" md="6" sm="12" style="background-color: #EEE9D7;">
+                        <div class="px-8 py-8 h-100" :style="$vuetify.display.xs ? 'border-radius: 20px;  background: rgb(10,188,10); background: linear-gradient(176deg, rgba(10,188,10,1) 19%, rgba(19,100,19,1) 55%, rgba(4,68,0,1) 100%); color: white;' : 'border-bottom-left-radius: 20px; border-top-left-radius: 20px;background: #203A33; color: white;'">
+                            <div class="d-flex justify-content-between" style=" float: right;">
+                            
                                 <img src="../../public/images/logoblanco.png" alt="Image" height="100" class=""
                                     style="float: right; opacity: 0.7">
                             </div>
-                            <div class="container px-5">
+                            <div class="container px-5" style="font-family: 'acumin', sans-serif;font-style: normal; font-weight: normal;">
 
-                                <p class="mb-0" style="font-size: 3vh;">{{ route?.title ? route.title : 'Sin título' }}</p>
-                                <h1 class="mt-0 mb-0">{{ paquete?.price ? 'COP $' + paquete.price.toLocaleString('es-CO') :
+                                <p  class="mb-0" style="font-size: 3vh; font-family: 'acumin', sans-serif;font-style: normal; font-weight: bold;">{{ route?.title ? route.title : 'Sin título' }}</p>
+                                <h1 class="mt-0 mb-0" style="font-family: 'acumin', sans-serif;font-style: normal; font-weight: bold;">{{ paquete?.price ? 'COP $' + paquete.price.toLocaleString('es-CO') :
                                     'Sin precio' }}</h1>
                                 <p class="mb-0" style="font-size: 3.2vh;">{{ route?.dates ? 'Fecha inicio: ' +
                                     route.dates[0] : 'Sin fecha' }}</p>
@@ -37,8 +34,8 @@
                                             {{ paquete?.description ? paquete.description : 'Sin description' }}
 
                                         </p>
-                                        <div v-if="paquete?.includes?.length > 0" class="ml-1 mr-1 mb-3 ">
-                                            <p class="text-left  mt-0 mb-0">El paquete incluye:</p>
+                                        <div v-if="paquete?.includes?.length > 0" class="ml-1 mr-1 mb-3 mt-2">
+                                            <p  style="font-size: 3vh;" class="text-left  mt-2 mb-0">El paquete incluye:</p>
                                             <span v-for="(item, index) of paquete.includes" class="">{{ item ? (index + 1) !==
                                                 paquete.includes?.length ? item + ' - ' : item : '' }}</span>
 
@@ -89,13 +86,13 @@
                         </div>
                     </v-col>
                     <v-col cols="12" xl="6" lg="6" md="6" sm="12"
-                    :style="$vuetify.display.xs ? 'background-color: black; margin-top: 4%' : 'background-color: black; border-top-right-radius: 20px;'">
-                        <div class="h-100 px-8 py-8"
+                    :style="$vuetify.display.xs ? 'background-color: #EEE9D7; margin-top: 4%' : 'background-color: #EEE9D7; border-top-right-radius: 20px;'">
+                        <div class="h-100 px-8 py-3" style="font-family: 'acumin', sans-serif;font-style: normal; font-weight: normal; color: #1F140F"
                         :style="$vuetify.display.xs ? 'background-color: white; border-top-right-radius: 20px; border-top-left-radius: 20px;' : 'background-color: white; border-top-right-radius: 20px; border-bottom-right-radius: 20px;'">
-                            <div class="container px-5">
-                                <p v-if="!route.is_prebook" class="mb-0 font-bold" style="color: black;font-size: 3.5vh; ">
+                            <div class="container px-5 py-0" style="font-family: 'acumin', sans-serif;font-style: normal; font-weight: normal;">
+                                <p v-if="!route.is_prebook" class="mb-0 font-bold" style="color: #1F140F;font-size: 3.5vh; ">
                                     Pagar con PSE</p>
-                                <p v-else class="mb-0 font-bold" style="color: black;font-size: 3.5vh; ">Ingresa tus datos
+                                <p v-else class="mb-0 font-bold" style="color: #1F140F;font-size: 3.5vh; ">Ingresa tus datos
                                 </p>
 
                             </div>
@@ -148,9 +145,11 @@
                                         </div>
                                     </v-col>
                                 </v-row>
-                                <div class="mx-auto mt-7">
-                                    <Button label="Pagar" class="" @click="validarCampos(reserva, route)"
-                                        style="color: white; background-color: rgb(34, 197, 94) ; border: 1px solid rgb(34, 197, 94);" />
+                                <div class="mx-auto mt-7 d-flex justify-center">
+                                    <Button label="Pagar" class="m-1" @click="validarCampos(reserva, route)"
+                                        style="color: white; background-color: #BF5E40 ; border: 1px solid #BF5E40" />
+                                        <Button class="m-1" label="Regresar"  @click="$router.go(-1)"
+                                        style="color: #203A33; background-color: white ; border: 1px solid #203A33" />
                                 </div>
                             </div>
                         </div>

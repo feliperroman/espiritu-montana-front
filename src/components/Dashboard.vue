@@ -8,13 +8,13 @@
 
                     </div>
                     <h3 class="mb-8 mt-0"
-                        style="text-align: center; text-transform: uppercase; color: #1F140F; font-family: 'acumin-pro', sans-serif;font-style: normal; font-weight: bold;">
+                        style="text-align: center; text-transform: uppercase; color: #1F140F; font-family: 'acumin', sans-serif;font-style: normal; font-weight: bold;">
                         Descubre la libertad sobre ruedas </h3>
                     <v-row class="mt-10 mb-5">
                         <v-col cols="12" xl="3" lg="4" md="4" sm="12" xs="12">
                             <div class="mt-0 container card mb-0 cards-dash " style="">
                                 <!-- <h4>Construyendo Momentos Inolvidables Juntos</h4> -->
-                                <p class="mb-5" style="font-family: 'acumin-pro', sans-serif;font-style: normal;">
+                                <p class="mb-5" style="font-family: 'acumin', sans-serif;font-style: normal;">
                                     Somos un equipo que trabaja al máximo para brindarte una experiencia que recordaras por
                                     siempre.
                                 </p>
@@ -25,7 +25,7 @@
                         <v-col cols="12" xl="3" lg="4" md="4" sm="12" xs="12">
                             <div class="mt-0 container card mb-0 cards-dash2">
                                 <!-- <h4>Viaje de Experiencias, Aventura y Naturaleza en Cada Ruta</h4> -->
-                                <p style="font-family: 'acumin-pro', sans-serif;font-style: normal;">
+                                <p style="font-family: 'acumin', sans-serif;font-style: normal;">
                                     Te invitamos a explorar las regiones de una manera diferente, brindándote una
                                     experiencia más profunda e íntima con la montaña. La felicidad traducida en movimiento y
                                     bicicleta
@@ -36,7 +36,7 @@
                         <v-col cols="12" xl="3" lg="4" md="4" sm="12" xs="12">
                             <div class="mt-0 container card mb-0 cards-dash1">
                                 <!-- <h4>Ciclomontañismo y Desarrollo Económico Local Responsable</h4> -->
-                                <p class="mb-0" style="font-family: 'acumin-pro', sans-serif;font-style: normal;">
+                                <p class="mb-0" style="font-family: 'acumin', sans-serif;font-style: normal;">
                                     Te invitamos a explorar las regiones de una manera diferente, brindándote una
                                     experiencia más profunda e íntima con la montaña. La felicidad traducida en movimiento y
                                     bicicleta.
@@ -51,7 +51,7 @@
             <div class="mt-0 container card mb-0 "
                 :style="$vuetify.display.xs ? 'background-color: #EEE9D7;padding: 0.6rem;border: 0px; box-shadow: none !important;' : 'background-color: #EEE9D7; border: 0px; box-shadow: none !important;'">
                 <div>
-                    <h3 class="mb-2 mt-0" style="text-align: left; text-transform: uppercase; color: #1F140F; font-family: 'acumin-pro', sans-serif;font-style: normal; font-weight: bold;">Encuentra tu
+                    <h3 class="mb-2 mt-0" style="text-align: left; text-transform: uppercase; color: #1F140F; font-family: 'acumin', sans-serif;font-style: normal; font-weight: bold;">Encuentra tu
                         ruta ideal</h3>
                     <v-row class="mt-0 mb-0">
                         <v-col cols="12" xl="3" lg="3" md="3" sm="12" xs="12">
@@ -82,7 +82,7 @@
                             <div class="ml-2 mr-2 text-center">
 
                                 <Button label="Buscar" class="mt-2 ml-2 mr-2" @click="viewRoute(filterPlace)"
-                                    style="    background-color: rgb(34 197 94); color: white; border: 1px solid rgb(34 197 94) !important;" />
+                                    style="    background-color: #BF5E40; color: white; border: 1px solid #BF5E40 !important;" />
                             </div>
                         </v-col>
 
@@ -97,12 +97,12 @@
                 <div class=""
                     :style="$vuetify.display.xs ? 'padding: 1rem; ' : 'display: flex; justify-content: space-between;'">
                     <div>
-                        <h3 class="mb-2" style="text-align: left; text-transform: uppercase; color: #1F140F;  font-family: 'acumin-pro', sans-serif;font-style: normal; font-weight: bold;">¡Toda aventura
+                        <h3 class="mb-2" style="text-align: left; text-transform: uppercase; color: #1F140F;  font-family: 'acumin', sans-serif;font-style: normal; font-weight: bold;">¡Toda aventura
                             comienza con un SI!
                         </h3>
                     </div>
                     <div style="color: #1F140F; display: flex; ">
-                        <h5 class="mr-2 mt-0" style=" font-family: 'acumin-pro', sans-serif;font-style: normal; font-weight: 400;">síguenos en: </h5>
+                        <h5 class="mr-2 mt-0" style=" font-family: 'acumin', sans-serif;font-style: normal; font-weight: 400;">síguenos en: </h5>
                         <v-icon @click="openWindow('https://www.instagram.com/espiritu.montana')" class="ml-1 mr-1 mt-1"
                             style="float: right;">pi pi-instagram</v-icon>
 
@@ -114,10 +114,10 @@
                 <v-row no-gutters class="mt-5">
                     <v-col cols="12" xl="6" lg="6" md="6" sm="12" xs="12">
                         <Carousel :circular="true" :autoplayInterval="3000" class="mt-5" :value="imagesIg" :numVisible="2"
-                            :numScroll="2" :responsiveOptions="responsiveOptions" style="margin-bottom: 20px; padding: 0;">
+                            :numScroll="2" :responsiveOptions="responsiveOptions" style="margin-bottom: 20px; padding: 0; overflow: hidden; pointer-events: none !important;">
                             <template #item="slotProps" class="mb-0 ml-1 mr-1" style="margin-bottom: 20px;">
-                                <div class="">
-                                    <img :src="slotProps.data.media_url" alt=""
+                                <div class="" >
+                                    <img  :src="slotProps.data.media_url" alt=""
                                         @click="openWindow(slotProps.data.permalink)"
                                         :style="$vuetify.display.md ? 'object-fit: cover;object-position: center center;width: 100%;height: 38.5vh;' : $vuetify.display.xs ? 'object-fit: cover;object-position: center center;width: 100%;height: 38.5vh;' : $vuetify.display.sm ? 'object-fit: cover;object-position: center center;width: 100%;height: 38.5vh;' : 'object-fit: cover;object-position: center center;width: 38.5vh;height: 38.5vh;'">
                                 </div>
@@ -126,10 +126,10 @@
                     </v-col>
                     <v-col cols="12" xl="6" lg="6" md="6" sm="12" xs="12">
                         <Carousel class="mt-5" :value="videos" :numVisible="1" :numScroll="1"
-                            :responsiveOptions="responsiveOptions" style="margin-bottom: 20px; padding: 0;">
+                            :responsiveOptions="responsiveOptions" style="margin-bottom: 20px; padding: 0; overflow: hidden; pointer-events: none;">
                             <template #item="slotProps" class="mb-0 ml-1 mr-1" style="margin-bottom: 20px;">
-                                <div class="">
-                                    <iframe :src="slotProps.data.link"
+                                <div class="p-btn">
+                                    <iframe class="p-btn"  :src="slotProps.data.link"
                                         :style="$vuetify.display.sm ? 'object-fit: cover;object-position: center center;width: 100%;height: 38.5vh;' : $vuetify.display.md ? 'object-fit: cover;object-position: center center;width: 100%;height: 38.5vh;' : $vuetify.display.xs ? 'object-fit: cover;object-position: center center;width: 100%;height: 38.5vh;' : 'object-fit: cover;object-position: center center;width: 80vh;height: 38.5vh;'"
                                         title="YouTube video player" frameborder="0"
                                         allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
@@ -144,7 +144,7 @@
             <div class="mt-6" id="carousel_setion">
                 <CarouselComentarios></CarouselComentarios>
             </div>
-            <h3 style="text-align: center;  color: #1F140F;  font-family: 'acumin-pro', sans-serif;font-style: normal; font-weight: bold; text-transform: uppercase;">Experiencias</h3>
+            <h3 style="text-align: center;  color: #1F140F;  font-family: 'acumin', sans-serif;font-style: normal; font-weight: bold; text-transform: uppercase;">Experiencias</h3>
             <v-row class="mt-4  mb-0 " no-gutters >
                 <v-col cols="12">
                     <div class="card " style="background-color:  #EEE9D7;border: 0px; box-shadow: none !important; ">
@@ -152,12 +152,12 @@
                             <v-col cols="12" xl="6" lg="6" md="12" sm="12" xs="12">
                                 <div class="mt-2 " style=" color: #1F140F;">
                                     <div class="py-4" style="padding: 1rem;">
-                                        <h3 style="text-transform: uppercase; color: #1F140F;  font-family: 'acumin-pro', sans-serif;font-style: normal; font-weight: bold;" >Grupales</h3>
-                                        <h5 style=" color: #1F140F;  font-family: 'acumin-pro', sans-serif;font-style: normal; ">La magia de nuestras montañas en Bicicleta: Aventuras Grupales Inolvidables</h5>
+                                        <h3 style="text-transform: uppercase; color: #1F140F;  font-family: 'acumin', sans-serif;font-style: normal; font-weight: bold;" >Grupales</h3>
+                                        <h5 style=" color: #1F140F;  font-family: 'acumin', sans-serif;font-style: normal; ">La magia de nuestras montañas en Bicicleta: Aventuras Grupales Inolvidables</h5>
                                         <img v-if="$vuetify.display.xs || $vuetify.display.sm"
                                             :class="$vuetify.display.lg ? 'mt-1' : 'mb-4'" alt="user header" :src="grupales"
                                             style="object-fit: cover; width: 100%; height: auto; border-radius: 20px;" />
-                                        <p style=" color: #1F140F;  font-family: 'acumin-pro', sans-serif;font-style: normal; ">
+                                        <p style=" color: #1F140F;  font-family: 'acumin', sans-serif;font-style: normal; ">
                                             En Espíritu de Montaña, ofrecemos experiencias grupales únicas para todos
                                             aquellos que deseen explorar y disfrutar de las majestuosas montañas de
                                             Antioquia, Colombia y destinos internacionales en bicicleta de Montaña. Nuestras
@@ -193,13 +193,13 @@
                             <v-col cols="12" xl="6" lg="6" md="12" sm="12" xs="12">
                                 <div class="mt-2 text-right" style="color: white">
                                     <div class="py-4" style="padding: 1rem;">
-                                        <h3 style="text-transform: uppercase; color: #1F140F;  font-family: 'acumin-pro', sans-serif;font-style: normal; font-weight: bold;">Empresariales</h3>
-                                        <h5 style=" color: #1F140F;  font-family: 'acumin-pro', sans-serif;font-style: normal; ">Team Building y Aventuras Corporativas: Ciclomontañismo para Empresas</h5>
+                                        <h3 style="text-transform: uppercase; color: #1F140F;  font-family: 'acumin', sans-serif;font-style: normal; font-weight: bold;">Empresariales</h3>
+                                        <h5 style=" color: #1F140F;  font-family: 'acumin', sans-serif;font-style: normal; ">Team Building y Aventuras Corporativas: Ciclomontañismo para Empresas</h5>
                                         <img v-if="$vuetify.display.xs || $vuetify.display.sm"
                                             :class="$vuetify.display.lg ? 'mt-1' : 'mb-4'" alt="user header"
                                             :src="corporativos"
                                             style="object-fit: cover; width: 100%; height: auto; border-radius: 20px;" />
-                                        <p style=" color: #1F140F;  font-family: 'acumin-pro', sans-serif;font-style: normal; ">
+                                        <p style=" color: #1F140F;  font-family: 'acumin', sans-serif;font-style: normal; ">
                                             En Espíritu de Montaña, entendemos la importancia de fortalecer los lazos de
                                             equipo y ofrecemos experiencias empresariales a través del ciclomontañismo.
                                             Nuestras actividades están especialmente diseñadas para empresas que buscan
@@ -222,14 +222,14 @@
                             <v-col cols="12" xl="6" lg="6" md="12" sm="12" xs="12">
                                 <div class="mt-2" style="color: white">
                                     <div class="py-4" style="padding: 1rem;">
-                                        <h3 style="text-transform: uppercase; color: #1F140F;  font-family: 'acumin-pro', sans-serif;font-style: normal; font-weight: bold;">Público Extranjero</h3>
-                                        <h5  style=" color: #1F140F;  font-family: 'acumin-pro', sans-serif;font-style: normal; ">Explora Medellín y Colombia: Tours de Ciclomontañismo para Viajeros
+                                        <h3 style="text-transform: uppercase; color: #1F140F;  font-family: 'acumin', sans-serif;font-style: normal; font-weight: bold;">Público Extranjero</h3>
+                                        <h5  style=" color: #1F140F;  font-family: 'acumin', sans-serif;font-style: normal; ">Explora Medellín y Colombia: Tours de Ciclomontañismo para Viajeros
                                             Internacionales</h5>
                                         <img v-if="$vuetify.display.xs || $vuetify.display.sm"
                                             :class="$vuetify.display.lg ? 'mt-1' : 'mb-4'" alt="user header"
                                             :src="extranjeros"
                                             style="object-fit: cover; width: 100%; height: auto; border-radius: 20px;" />
-                                        <p  style=" color: #1F140F;  font-family: 'acumin-pro', sans-serif;font-style: normal; ">
+                                        <p  style=" color: #1F140F;  font-family: 'acumin', sans-serif;font-style: normal; ">
                                             Para los viajeros internacionales en Medellín que buscan una experiencia
                                             extraordinaria, Espíritu de Montaña ofrece tours de ciclomontañismo por las
                                             espectaculares montañas de Antioquia y Colombia. Estas aventuras están diseñadas
@@ -476,6 +476,16 @@ export default {
 </script>
 
 <style>
+.p-carousel .p-carousel-content .p-carousel-container .p-carousel-items-content .p-carousel-items-container .p-carousel-item-active .p-btn{
+    touch-action: auto;
+    pointer-events: auto;
+
+}
+
+/* .p-carousel .p-carousel-content .p-carousel-container .p-carousel-items-content {
+    overflow: hidden;
+    pointer-events: none;
+} */
 .cards-dash {
     background: rgb(32, 58, 51);
     background: linear-gradient(177deg, rgba(32, 58, 51, 1) 15%, rgba(191, 94, 64, 1) 85%);

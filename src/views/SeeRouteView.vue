@@ -1,367 +1,376 @@
 <template>
     <div>
-        <div class="container" v-if="route">
-            <div id="seccion1"></div>
-            <div class="card mt-0" style="margin: 0.5rem">
-                <Button v-if="!$vuetify.display.xs && !$vuetify.display.sm" icon="pi pi-arrow-circle-left"
-                    class="p-button-rounded  p-button-text" v-tooltip.top="'Regresar'" @click="$router.push('/rutas')"
-                    style="color: red; float: right;" />
-                <v-row no-gutters>
-                    <v-col cols="12" sm="12" md="12" lg="6" xl="6">
-                        <div>
-                            <v-carousel cycle interval="4000" show-arrows="hover"
-                                :style="$vuetify.display.xs || $vuetify.display.sm ? '  height: auto' : 'max-width: 80%; margin-left: auto; margin-right: auto; border-radius: 20px !important;'">
-                                <template v-slot:prev="{ props }">
-                                    <v-btn variant="elevated" @click="props.onClick" icon="pi pi-angle-left"></v-btn>
-                                </template>
-                                <template v-slot:next="{ props }">
-                                    <v-btn variant="elevated" icon="pi pi-angle-right" @click="props.onClick"></v-btn>
-                                </template>
-                                <v-carousel-item v-for="(img, index) of route.images" :key="index"
-                                    :src="displayedImage(img)"
-                                    :style="$vuetify.display.xs || $vuetify.display.sm ? '' : 'max-width: 80% ; margin-left: auto; margin-right: auto; border-radius: 20px !important;'"></v-carousel-item>
-
-                            </v-carousel>
-                        </div>
-                    </v-col>
-                    <v-col cols="12" sm="12" md="12" lg="6" xl="6" style="position: relative;">
-                        <h2 class="text-center" :style="$vuetify.display.xs ? 'margin-top: 1rem' : ''">{{ route.title ?
-                            route.title.toUpperCase() : 'Sin título' }}</h2>
-                            <div v-if="route.finalizada">
-                        <h3 style="text-align: center; text-transform: uppercase; color: red; font-family: 'acumin-pro', sans-serif;font-style: normal; font-weight: bold;">Ruta finalizada</h3>
-                     
-                    </div>
-                        <!-- <v-row class="mt-3 mb-0">
-                            <v-col cols="12" xl="4" lg="4" md="4" sm="4" style="display: flex;">
-                                <p><strong>Nivel: </strong>{{ route.level }}</p>
-                            </v-col>
-                            <v-col cols="12" xl="4" lg="4" md="4" sm="4" style="display: flex;">
-                                <p><strong>Cupos disponibles: </strong>{{ cuposdisponibles(route.quantity_persons,
-                                    route.assistants) }}
-                                </p>
-                            </v-col>
-                            <v-col cols="12" xl="4" lg="4" md="4" sm="4" style="display: flex;">
-                                <p><strong>Kilómetros: </strong>{{ route.km }}</p>
-                            </v-col>
-                        </v-row> -->
-                        <div class="mt-0 mb-4">
-                            <p class="text-center mt-2 mb-4"><strong>Cupos</strong></p>
-
-                            <v-progress-linear
-                                :model-value="valueProgress(route.quantity_persons, route.assistants?.length)"
-                                color="rgb(47 225 85)" height="15" striped class="mt-0">
-                                <template v-slot:default="{ value }">
-                                    <strong style="color: rgb(0, 84, 18)">{{ Math.ceil(value) }}%</strong>
-                                </template>
-                            </v-progress-linear>
-                        </div>
-                        <div class="mb-4" v-if="route.packages?.length > 0">
-                            <p class="text-center mt-2 mb-4"><strong>Selecciona un paquete:</strong></p>
-                            <div class="mt-1 mb-4"
-                                :style="$vuetify.display.xs || $vuetify.display.sm ? 'text-align:center;' : 'display: flex; justify-content: space-around;'">
-                                <Button v-for="(pack, index) of route.packages" :key="index" :label="pack.title"
-                                    icon="pi pi-eye" class="mt-2 ml-2 mr-2 p-button-outlined" rounded
-                                    v-tooltip.top="'Ver detalle del paquete'"
-                                    style="background-color: rgb(34 197 94)border: 0px solid rgb(34 197 94);color: rgb(93, 120, 0); margin: 0"
-                                    @click="seePackage(pack)" />
-                            </div>
-                        </div>
-                        <div class=" mb-4">
-                            <p class="mt-7">{{ route.description ? route.description : 'Sin descripción' }}</p>
-                        </div>
-                        <v-row class="mt-3 mb-0">
-                            <v-col cols="12" xl="4" lg="2" md="4" sm="4" style="display: flex;">
-                                <p><strong>Nivel: </strong>{{ route.level }}</p>
-                            </v-col>
-                            <v-col cols="12" xl="4" lg="4" md="4" sm="4" style="display: flex;">
-                                <p><strong>Cupos disponibles: </strong>{{ cuposdisponibles(route.quantity_persons,
-                                    route.assistants) }}
-                                </p>
-                            </v-col>
-                            <v-col cols="12" xl="4" lg="3" md="4" sm="4" style="display: flex;">
-                                <p><strong>Kilómetros: </strong>{{ route.km }}</p>
-                            </v-col>
-                            <v-col cols="2" style="display: flex;">
-                                <div class="d-flex">
-                                    <p class="mt-0 mr-2"><strong>Categoría: </strong></p>
-                                    <Tag class="mr-1 mb-1  " :value="route.category ? route.category : 'Sin categoría'"
-                                        :severity="'success'" style="" />
-                                </div>
-
-                            </v-col>
-                        </v-row>
-
-                        <div v-if="!$vuetify.display.xs && !$vuetify.display.sm" class="d-flex mt-3 justify-content-between"
-                            style="position: absolute; bottom: 1%;">
-                            <div class="d-flex">
-                                <p class="mt-1 mr-2"><strong>Fechas </strong>(dd/mm/yyyy)<strong>:</strong></p>
-                                <Tag class="mr-1 mb-1 " v-for="(date, index) in route.dates" :value="date"
-                                    severity="success" />
-                            </div>
-
-                        </div>
-
-                        <div v-else class="mt-3 ">
-                            <div class="d-flex">
-                                <p class="mt-1 mr-2"><strong>Fechas: </strong></p>
-                                <Tag class="mr-1 mb-1 " v-for="(date, index) in route.dates" :value="date"
-                                    severity="success" />
-                            </div>
-                            <div class="d-flex">
-                                <p class="mt-1 mr-2"><strong>Categoría: </strong></p>
-                                <Tag class="mr-1 mb-1  " :value="route.category ? route.category : 'Sin categoría'"
-                                    :severity="'success'" style="" />
-                            </div>
-                        </div>
-
-                        <p v-if="route?.includes?.length > 0" class="text-center mb-0 mt-2"><strong>Incluye:</strong></p>
-
-
-                        <div class="d-flex justify-content-center" v-if="route?.includes?.length > 0">
-
-                            <ul v-for="(item, index) in route.includes" :key="index" class="mt-3  ">
-                                <li class="text-center mr-1 ml-1" style="list-style-type: none;">{{ item }}</li>
-                            </ul>
-                        </div>
-
-                        <div v-if="!route.packages?.length" class="d-flex mt-5" style="justify-content: space-between;">
-                            <Button @click="viewRoute(route, index)" icon="pi pi-eye" label="Regresar"
-                                style="color: rgb(0 86 147); background-color: white;" />
-                            <Button @click="viewRoute(route, index)" icon="pi pi-eye" label="Reservar"
-                                style="color: white" />
-                        </div>
-                    </v-col>
-                </v-row>
-            </div>
-
-            <Dialog v-if="showPaquete" v-model:visible="showPaquete" modal :header="'Detalle del paquete'" :closable="false"
-                :closeOnEscape="true" :style="{ width: $vuetify.display.xs || $vuetify.display.sm ? '96%' : '50vw' }">
-                <div class=" text-center" :style="$vuetify.display.xs ? '' : 'margin: 2%'">
-                    <div
-                        :style="$vuetify.display.xs ? 'text-align: center; margin-bottom: 3%; margin-top: 2%' : 'display: flex; justify-content: space-between;'">
-                        <h4 class="mt-0 "><strong>{{ selectedPackage.title ? selectedPackage.title.toUpperCase() : 'Sin título' }}</strong> </h4>
-                        <Tag v-if="!$vuetify.display.xs" class="ml-2  " :value="selectedPackage.price ? 'INVERSIÓN COP $' +
-                            selectedPackage.price.toLocaleString() : ''" :severity="'success'"
-                            style="height: 5vh;  width: 43vh;font-size: 3vh;" />
-                    </div>
-                    <div v-if="$vuetify.display.xs" style="text-align: center; margin-bottom: 8%;">
-                        <Tag class="ml-2  " :value="selectedPackage.price ? ' COP $' +
-                            selectedPackage.price.toLocaleString() : ''" :severity="'success'"
-                            style="height: 5vh;  font-size: 3vh;" />
-                    </div>
-                    <div v-if="route.prebook"
-                        :style="$vuetify.display.xs ? 'text-align: center; margin-bottom: 8%' : 'display: flex; justify-content: space-between;'">
-                        <h5 class="mt-0 "><strong>{{ 'PRE RESERVA' + ' ' + route.percentage_prebook + '%' }}</strong> </h5>
-                        <Tag class="ml-2  " :value="selectedPackage.price ? 'INVERSIÓN COP $' +
-                            calculatePrebook().toLocaleString() : ''" :severity="'success'"
-                            style="height: 3vh;width: 43vh;font-size: 2vh;" />
-                    </div>
-
-                    <p class="ml-1 mr-1 mt-0 mb-3 "
-                        :style="$vuetify.display.xs ? 'text-aling:center; display: flex; justify-content: center;' : 'text-aling: left;'">
-                        {{ selectedPackage.description ? selectedPackage.description : 'Sin descripción' }}
-                    </p>
-                    <div class="ml-1 mr-1 mb-3 ">
-                        <p class="text-left font-bold mt-0 mb-0"
-                            :style="$vuetify.display.xs ? 'text-aling:center; display: flex; justify-content: center; margin-bottom: 2% !important' : ''">
-                            El paquete incluye:</p>
-                        <span v-for="(item, index) of selectedPackage.includes" class="">{{ item ? (index + 1) !==
-                            selectedPackage.includes?.length ? item + ' - ' : item : '' }}</span>
-                    </div>
-
-
-
-                    <div v-if="!route.finalizada" class="mt-7 mb-2" style="display: flex; justify-content: space-around;">
-                        <Button v-if="route.prebook" label="Pre-reserva" class=""
-                            @click="reservarRuta(route, selectedPackage, true)"
-                            style="background-color: #1a773c; color: white;height: 50%; border: 1px solid #1a773c" />
-                        <Button label="Reserva full" class="" @click="reservarRuta(route, selectedPackage)"
-                            style="background-color: rgb(34, 197, 94); color: white;height: 50%; border: 1px solid rgb(34, 197, 94)" />
-                        <Button label="Regresar" class="" @click="showPaquete = false"
-                            style="background-color: white; color: rgb(34, 197, 94);height: 50%; border: 1px solid rgb(34, 197, 94)" />
-
-                    </div>
-                    <div v-else>
-                        <h3 style="text-align: center; text-transform: uppercase; color: red; font-family: 'acumin-pro', sans-serif;font-style: normal; font-weight: bold;">Ruta finalizada</h3>
-                        <Button label="Regresar" class="" @click="showPaquete = false"
-                            style="background-color: white; color: rgb(34, 197, 94);height: 50%; border: 1px solid rgb(34, 197, 94)" />
-                    </div>
-                </div>
-            </Dialog>
-
-            <!-- DIALOGO PARA RESERVAR LA RUTA -->
-
-            <Dialog v-if="dialogReservar === true && route != null" v-model:visible="dialogReservar" modal
-                header="Reservar cupo"
-                :style="{ width: $vuetify.display.xs ? '96%' : $vuetify.display.sm ? '90%' : '45vw' }">
-                <div v-if="client_exist === null" class="d-flex p-fluid">
-                    <Button label="Soy usuario registrado" class="mt-2 ml-2 mr-2" @click="client_exist = true"
-                        style="color: white; background-color: rgb(34, 197, 94) ; border: 1px solid rgb(34, 197, 94);" />
-                    <Button label="Soy usuario nuevo" class="mt-2 ml-2 mr-2" @click="client_exist = false"
-                        style="background-color: #ffffff; color: rgb(34, 197, 94); border: 1px solid rgb(34, 197, 94);" />
-                </div>
-                <div class="p-fluid" v-if="client_exist !== null">
-                    <div class="mt-3" v-if="client_exist === false">
-                        <div class="field">
-                            <label for="name" class="">Nombre</label>
-                            <InputText ref="name" id="name" v-model="reserva.first_name" :required="true" autofocus
-                                placeholder="Juan" />
-                        </div>
-                        <div class="field">
-                            <label for="last_name" class="">Apellido</label>
-                            <InputText ref="last_name" id="last_name" v-model="reserva.last_name" :required="true" autofocus
-                                placeholder="Muñoz" />
-                        </div>
-                        <div class="field">
-                            <label for="type_document" class="">Tipo documento</label>
-                            <Dropdown ref="type_document" id="type_document" v-model="reserva.type_document"
-                                :options="['C.C', 'T.I', 'C.E']" placeholder="Selecciona un tipo" />
-                        </div>
-                        <div class="field">
-                            <label for="document" class="">Documento</label>
-                            <InputNumber ref="document" id="document" v-model="reserva.document" :required="true" autofocus
-                                placeholder="1025640854" :useGrouping="false" />
-
-                        </div>
-                        <div class="field">
-                            <label for="email" class="">Email</label>
-                            <InputText ref="email" id="email" v-model="reserva.email" :required="true" autofocus
-                                placeholder="xxxxx@xxxx.com" />
-                        </div>
-                        <div class="field">
-                            <label for="phone_number" class="">Teléfono</label>
-                            <InputNumber ref="phone_number" id="phone_number" v-model="reserva.phone_number"
-                                :required="true" autofocus placeholder="0192837456" :useGrouping="false" />
-                        </div>
-                        <div class="field">
-                            <label for="rh" class="">Tipo sangre</label>
-                            <Dropdown ref="rh" id="rh" v-model="reserva.rh"
-                                :options="['A+', 'A-', 'B+', 'B-', 'O+', 'O-', 'AB+', 'AB-']"
-                                placeholder="Selecciona un tipo de sangre" />
-                        </div>
-                        <div class="field">
-                            <label for="eps" class="">Eps</label>
-                            <!-- <InputText ref="eps" id="eps" v-model="reserva.eps" :required="true" autofocus
-                                placeholder="Escriba el nombre de su eps" /> -->
-                            <Dropdown editable filter ref="eps" id="rh" v-model="reserva.eps" :options="epss"
-                                optionLabel="name" placeholder="Escriba el nombre de su eps" />
-                        </div>
-                        <div class="field">
-                            <label for="eps" class="">Observaciones de salud</label>
-                            <Textarea v-model="reserva.health_observations" rows="5" cols="30" />
-
-                        </div>
-                        <div>
-                            <Button label="Finalizar" class="mt-2 ml-2 mr-2" @click="validarCampos(reserva, route)"
-                                style="color: white; background-color: rgb(34, 197, 94) ; border: 1px solid rgb(34, 197, 94);" />
-                        </div>
-                    </div>
-                    <div class="mt-3" v-if="client_exist === true">
-                        <div class="field">
-                            <label for="name" class="">Email</label>
-                            <InputText ref="name" id="name" v-model="client.email" :required="true" autofocus
-                                placeholder="xxxx@xxxx.com" />
-                        </div>
-                        <div class="field">
-                            <label for="document" class="">Documento</label>
-                            <InputNumber ref="document" id="document" v-model="client.document" :required="true" autofocus
-                                placeholder="1025640854" :useGrouping="false" />
-                        </div>
-                        <div>
-                            <Button label="Finalizar" class="mt-2 ml-2 mr-2" @click="validateClientFlieds(client)"
-                                style="color: white; background-color: rgb(34, 197, 94) ; border: 1px solid rgb(34, 197, 94);" />
-                        </div>
-                    </div>
-
-                </div>
-            </Dialog>
-
-            <!-- DIALOGO PARA LA CANTIDAD DE RESERVAS -->
-
-            <Dialog v-if="dialogCantidadReservas === true" v-model:visible="dialogCantidadReservas" modal
-                header="Cantidad de reservas"
-                :style="{ width: $vuetify.display.xs ? '96%' : $vuetify.display.sm ? '90%' : '45vw' }">
-                <div>
-                    <div class="mb-3 text-center">
-                        <h4 v-if="!no_show_btn">Total cupos a reservar: {{ addReservas?.length > 0 ? addReservas.length + 1
-                            : 1 }}</h4>
-                        <h4 v-if="no_show_btn">Pre reservas a pagar: {{ addReservas?.length > 0 ? addReservas.length + 1 : 1
-                        }}</h4>
-                    </div>
-                    <div class="d-flex " style="justify-content: center;">
-                        <Button label="Pagar" class="mt-2 ml-2 mr-2"
-                            @click="reservaUsuarioExistente(client, route, this.addReservas)"
-                            style="color: white; background-color: rgb(34, 197, 94) ; border: 1px solid rgb(34, 197, 94);" />
-                        <Button v-if="!no_show_btn" label="Añadir más cupos" class="mt-2 ml-2 mr-2" @click="addCupo()"
-                            style="background-color: #ffffff; color: rgb(34, 197, 94); border: 1px solid rgb(34, 197, 94);" />
-                    </div>
-                </div>
-            </Dialog>
-
-            <!-- DIALOGO PARA RESERVAR LA RUTA -->
-
-            <Dialog v-if="dialogAddReserva === true && route != null" v-model:visible="dialogAddReserva" modal
-                header="Añadir reserva" :style="{ width: '45vw' }">
-                <div class="p-fluid">
+        <div id="seccion1"></div>
+        <div class="card mt-0" style="margin: 0.5rem; background-color: #1f140f; color: #eee9d7">
+            <Button v-if="!$vuetify.display.xs && !$vuetify.display.sm" icon="pi pi-arrow-circle-left"
+                class="p-button-rounded  p-button-text" v-tooltip.top="'Regresar'" @click="$router.push('/rutas')"
+                style="color: #BF5E40; float: right;" />
+            <v-row no-gutters>
+                <v-col cols="12" sm="12" md="12" lg="6" xl="6">
                     <div>
-                        <div class="field">
-                            <label for="name" class="">Nombre</label>
-                            <InputText ref="name" id="name" v-model="reserva.first_name" :required="true" autofocus
-                                placeholder="Juan" />
-                        </div>
-                        <div class="field">
-                            <label for="last_name" class="">Apellido</label>
-                            <InputText ref="last_name" id="last_name" v-model="reserva.last_name" :required="true" autofocus
-                                placeholder="Muñoz" />
-                        </div>
-                        <div class="field">
-                            <label for="type_document" class="">Tipo documento</label>
-                            <Dropdown ref="type_document" id="type_document" v-model="reserva.type_document"
-                                :options="['C.C', 'T.I', 'C.E']" placeholder="Selecciona un tipo" />
-                        </div>
-                        <div class="field">
-                            <label for="document" class="">Documento</label>
-                            <InputNumber ref="document" id="document" v-model="reserva.document" :required="true" autofocus
-                                placeholder="1025640854" :useGrouping="false" />
+                        <v-carousel cycle interval="4000" show-arrows="hover"
+                            :style="$vuetify.display.xs || $vuetify.display.sm ? '  height: auto' : $vuetify.display.lg ? 'max-height: 70vh;' : 'max-width: 80%; margin-left: auto; margin-right: auto; border-radius: 20px !important;'">
+                            <template v-slot:prev="{ props }">
+                                <v-btn variant="elevated" @click="props.onClick" icon="pi pi-angle-left"></v-btn>
+                            </template>
+                            <template v-slot:next="{ props }">
+                                <v-btn variant="elevated" icon="pi pi-angle-right" @click="props.onClick"></v-btn>
+                            </template>
+                            <v-carousel-item v-for="(img, index) of route.images" :key="index" :src="displayedImage(img)"
+                                :style="$vuetify.display.xs || $vuetify.display.sm ? '' : $vuetify.display.lg ? 'max-height: 474px;' : 'max-width: 80% ; margin-left: auto; margin-right: auto; border-radius: 20px !important;'"></v-carousel-item>
 
-                        </div>
-                        <div class="field">
-                            <label for="email" class="">Email</label>
-                            <InputText ref="email" id="email" v-model="reserva.email" :required="true" autofocus
-                                placeholder="xxxxx@xxxx.com" />
-                        </div>
-                        <div class="field">
-                            <label for="phone_number" class="">Teléfono</label>
-                            <InputNumber ref="phone_number" id="phone_number" v-model="reserva.phone_number"
-                                :required="true" autofocus placeholder="0192837456" :useGrouping="false" />
-                        </div>
-                        <div class="field">
-                            <label for="rh" class="">Tipo sangre</label>
-                            <Dropdown ref="rh" id="rh" v-model="reserva.rh"
-                                :options="['A+', 'A-', 'B+', 'B-', 'O+', 'O-', 'AB+', 'AB-']"
-                                placeholder="Selecciona un tipo de sangre" />
-                        </div>
-                        <div class="field">
-                            <label for="eps" class="">Eps</label>
-                            <!-- <InputText ref="eps" id="eps" v-model="reserva.eps" :required="true" autofocus
-                                placeholder="Escriba el nombre de su eps" /> -->
-                            <Dropdown filter ref="eps" id="rh" v-model="reserva.eps" :options="epss" optionLabel="name"
-                                placeholder="Escriba el nombre de su eps" />
-                        </div>
-                        <div class="field">
-                            <label for="eps" class="">Observaciones de salud</label>
-                            <Textarea v-model="reserva.health_observations" rows="5" cols="30" />
+                        </v-carousel>
+                    </div>
+                </v-col>
+                <v-col cols="12" sm="12" md="12" lg="6" xl="6" style="position: relative; overflow-x: hidden; overflow-y: auto;">
+                    <h2 style="text-align: center; text-transform: uppercase; font-family: 'nexarust', sans-serif;font-style: normal; font-weight: bold;"
+                        class="text-center" :style=" $vuetify.display.xs ? 'margin-top: 1rem' :  $vuetify.display.sm ? 'margin-top: 1rem' : ''">{{ route.title ?
+                            route.title.toUpperCase() : 'Sin título' }}</h2>
+                    <div v-if="route.finalizada">
+                        <h4
+                            style="text-align: center; text-transform: uppercase; color: #BF5E40; font-family: 'acumin', sans-serif;font-style: normal; font-weight: bold;">
+                            Ruta finalizada</h4>
+                    </div>
+                    <div class="mt-0 mb-4">
+                        <p style="text-align: center;font-family: 'acumin', sans-serif;font-style: normal; font-weight: bold;" class="text-center mt-2 mb-4"><strong>{{route?.finalizada ? 'Sin cupos' : 'Cupos disponibles'}}</strong></p>
 
-                        </div>
-                        <div>
-                            <Button label="Continuar" class="mt-2 ml-2 mr-2" @click="pushReserva(reserva)"
-                                style="background-color: #005693; color: white" />
+                        <v-progress-linear :model-value="valueProgress(route.quantity_persons, route.assistants?.length)"
+                            color="#203A33" height="15" striped class="mt-0">
+                            <template v-slot:default="{ value }">
+                                <strong style="color: #EEE9D7">{{ Math.ceil(value) }}%</strong>
+                            </template>
+                        </v-progress-linear>
+                    </div>
+                    <div class="mb-4" v-if="route.packages?.length > 0 && !route.finalizada">
+                        <p class="text-center mt-2 mb-4"><strong>Selecciona un paquete:</strong></p>
+                        <div class="mt-1 mb-4"
+                            :style="$vuetify.display.xs || $vuetify.display.sm ? 'text-align:center;' : 'display: flex; justify-content: space-around;'">
+                            <Button v-for="(pack, index) of route.packages" :key="index" :label="pack.title"
+                                icon="pi pi-eye" class="mt-2 ml-2 mr-2 p-button-outlined" rounded
+                                v-tooltip.top="'Ver detalle del paquete'"
+                                style="background-color: #EEE9D7 border: 0px solid ;color: #BF5E40; margin: 0"
+                                @click="seePackage(pack)" />
                         </div>
                     </div>
-                </div>
-            </Dialog>
+                    <div class=" mb-4" :style="route.finalizada ? $vuetify.display.xl ? 'min-height: 25vh' : $vuetify.display.lg ? 'min-height: 15vh' : 'min-height: 5vh' : ''">
+                        <p :style="$vuetify.display.xs ? 'text-align: center;' : ''" style="font-family: 'acumin', sans-serif;font-style: normal; font-weight: bold;" class="mt-7">{{ route.description ? route.description : 'Sin descripción' }}</p>
+                    </div>
+                    <v-row class="mt-3 mb-0">
+                        <v-col cols="12" xl="4" lg="2" md="4" sm="4" style="display: flex;">
+                            <p><strong>Nivel: </strong>{{ route.level }}</p>
+                        </v-col>
+                        <v-col cols="12" xl="4" lg="4" md="4" sm="4" style="display: flex;">
+                            <p><strong>Cupos disponibles: </strong>{{ cuposdisponibles(route.quantity_persons,
+                                route.assistants) }}
+                            </p>
+                        </v-col>
+                        <v-col cols="12" xl="4" lg="3" md="4" sm="4" style="display: flex;">
+                            <p><strong>Kilómetros: </strong>{{ route.km }}</p>
+                        </v-col>
+                        <v-col cols="12" xl="4" lg="4" md="4" sm="4" style="display: flex;">
+                            <div class="d-flex">
+                                <p class="mt-0 mr-2"><strong>Categoría:</strong></p>
+                                <Tag class="mr-1 mb-1  mt-0 py-0 p-1" :value="route.category ? route.category : 'Sin categoría'"
+                                    :severity="'success'" style="background-color: #BF5E40" />
+                            </div>
 
+                        </v-col>
+                    </v-row>
+
+                    <div v-if="!$vuetify.display.xs && !$vuetify.display.sm" class="d-flex mt-3 justify-content-between"
+                        style="">
+                        
+                        <div class="d-flex">
+                            <p class="mt-1 mr-2"><strong>Fechas </strong>(dd/mm/yyyy)<strong>:</strong></p>
+                            <Tag class="mr-1 mb-1 "  style="background-color: #BF5E40"  v-for="(date, index) in route.dates" :value="date" severity="success" />
+                        </div>
+
+                    </div>
+
+                    <div v-else class="mt-3 ">
+                        <div class="d-flex">
+                            <p class="mt-1 mr-2"><strong>Fechas: </strong></p>
+                            <Tag class="mr-1 mb-1 "  style="background-color: #BF5E40"  v-for="(date, index) in route.dates" :value="date" severity="success" />
+                        </div>
+                        <div class="d-flex mt-4 ">
+                            <p class="mt-1 mr-2"><strong>Categoría: </strong></p>
+                            <Tag class="mr-1 mb-1  "  :value="route.category ? route.category : 'Sin categoría'"
+                                :severity="'success'"  style="background-color: #BF5E40"  />
+                        </div>
+                    </div>
+
+                    <p v-if="route?.includes?.length > 0" class="text-center mb-0 mt-2"><strong>Incluye:</strong></p>
+
+
+                    <div class="d-flex justify-content-center" v-if="route?.includes?.length > 0">
+
+                        <ul v-for="(item, index) in route.includes" :key="index" class="mt-3  ">
+                            <li class="text-center mr-1 ml-1" style="list-style-type: none;">{{ item }}</li>
+                        </ul>
+                    </div>
+
+                    <div v-if="!route.packages?.length" class="d-flex mt-5" style="justify-content: space-between;">
+                        <Button @click="viewRoute(route, index)" icon="pi pi-eye" label="Regresar"
+                            style="color: rgb(0 86 147); background-color: white;" />
+                        <Button @click="viewRoute(route, index)" icon="pi pi-eye" label="Reservar" style="color: white" />
+                    </div>
+                </v-col>
+            </v-row>
         </div>
+
+        <Dialog v-if="showPaquete" v-model:visible="showPaquete" modal :header="'Detalle del paquete'" :closable="false"
+            :closeOnEscape="true" style="background-color: #EEE9D7; " :style="{ width: $vuetify.display.xs || $vuetify.display.sm ? '96%' : '50vw' }">
+            <div class="mt-0 text-center" :style="$vuetify.display.xs ? '' : 'margin: 1%'">
+                <div  style="font-family: 'acumin', sans-serif;font-style: normal; font-weight: normal;"
+                    :style="$vuetify.display.xs ? 'text-align: center; margin-bottom: 3%; margin-top: 2%' : 'display: flex; justify-content: space-between;'">
+                    <h4 class="mt-0 " style="color: #1F140F"><strong>{{ selectedPackage.title ? selectedPackage.title.toUpperCase() : 'Sin título'
+                    }}</strong> </h4>
+                    <Tag  v-if="!$vuetify.display.xs" class="ml-2  " :value="selectedPackage.price ? 'INVERSIÓN COP $' +
+                        selectedPackage.price.toLocaleString() : ''" :severity="'success'"
+                        style="height: 5vh;  width: 43vh;font-size: 3vh;background-color: #BF5E40; font-family: 'acumin', sans-serif;font-style: normal; font-weight: normal;" />
+                </div>
+                <div v-if="$vuetify.display.xs" style="text-align: center; margin-bottom: 8%;">
+                    <Tag  class="ml-2  " :value="selectedPackage.price ? ' COP $' +
+                        selectedPackage.price.toLocaleString() : ''" :severity="'success'"
+                        style="height: 5vh;  font-size: 3vh;background-color: #BF5E40; font-family: 'acumin', sans-serif;font-style: normal; font-weight: normal;" />
+                </div>
+                <div style="font-family: 'acumin', sans-serif;font-style: normal; font-weight: normal;" v-if="route.prebook"
+                    :style="$vuetify.display.xs ? 'text-align: center; margin-bottom: 8%' : 'display: flex; justify-content: space-between;'">
+                    <h5 class="mt-0 " style="color: #1F140F"><strong>{{ 'PRE RESERVA' + ' ' + route.percentage_prebook + '%' }}</strong> </h5>
+                    <Tag  class="ml-2  " :value="selectedPackage.price ? 'INVERSIÓN COP $' +
+                        calculatePrebook().toLocaleString() : ''" :severity="'success'"
+                        style="height: 3vh;width: 43vh;font-size: 2vh;background-color: #BF5E40; font-family: 'acumin', sans-serif;font-style: normal; font-weight: normal;" />
+                </div>
+
+                <p style="font-family: 'acumin', sans-serif; font-style: normal; font-weight: normal; min-height: 7vh;" class="ml-1 mr-1 mt-3 mb-3 "
+                    :style="$vuetify.display.xs ? 'text-aling:center; display: flex; justify-content: center;' : 'text-aling: left;'">
+                    {{ selectedPackage.description ? selectedPackage.description : 'Sin descripción' }}
+                </p>
+                <div class="ml-1 mr-1 mb-3 ">
+                    <p  style="color: #1F140F; font-family: 'acumin', sans-serif; font-style: normal; font-weight: bold;" class="text-left font-bold mt-0 mb-0"
+                        :style="$vuetify.display.xs ? 'text-aling:center; display: flex; justify-content: center; margin-bottom: 2% !important' : ''">
+                        El paquete incluye:</p>
+                    <span style=" font-family: 'acumin', sans-serif;" v-for="(item, index) of selectedPackage.includes" class="">{{ item ? (index + 1) !==
+                        selectedPackage.includes?.length ? item + ' - ' : item : '' }}</span>
+                </div>
+
+
+
+                <div v-if="!route.finalizada" class="mt-7 mb-2" style="display: flex; justify-content: space-around;">
+                    <Button v-if="route.prebook" label="Pre-reserva" class=""
+                        @click="reservarRuta(route, selectedPackage, true)"
+                        style="background-color: #BF5E40; color: white;height: 50%; border: 1px solid #BF5E40" />
+                    <Button label="Reserva full" class="" @click="reservarRuta(route, selectedPackage)"
+                        style="background-color: #BF5E40; color: white;height: 50%; border: 1px solid #BF5E40" />
+                    <Button label="Regresar" class="" @click="showPaquete = false"
+                        style="background-color: white; color: #203A33;height: 50%; border: 1px solid #203A33" />
+
+                </div>
+                <div v-else>
+                    <h3
+                        style="text-align: center; text-transform: uppercase; color: red; font-family: 'acumin', sans-serif;font-style: normal; font-weight: bold;">
+                        Ruta finalizada</h3>
+                    <Button label="Regresar" class="" @click="showPaquete = false"
+                        style="background-color: white; color: #203A33;height: 50%; border: 1px solid #203A33" />
+                </div>
+            </div>
+        </Dialog>
+
+        <!-- DIALOGO PARA RESERVAR LA RUTA -->
+
+        <Dialog v-if="dialogReservar === true && route != null" v-model:visible="dialogReservar" modal
+            header="Reservar cupo" :style="{ width: $vuetify.display.xs ? '96%' : $vuetify.display.sm ? '90%' : '45vw' }">
+            <div v-if="client_exist === null" class="d-flex p-fluid" style="font-family: 'acumin', sans-serif;font-style: normal; font-weight: normal;">
+                <Button label="Soy usuario registrado" class="mt-2 ml-2 mr-2" @click="client_exist = true"
+                    style="color: white; background-color: #BF5E40 ; border: 1px solid #BF5E40; font-family: 'acumin', sans-serif;font-style: normal; font-weight: normal;" />
+                <Button label="Soy usuario nuevo" class="mt-2 ml-2 mr-2" @click="client_exist = false"
+                    style="background-color: #ffffff; color: #203A33; border: 1px solid #203A33; font-family: 'acumin', sans-serif;font-style: normal; font-weight: normal;" />
+            </div>
+            <div class="p-fluid" v-if="client_exist !== null">
+                <div class="mt-3" v-if="client_exist === false">
+                    <div class="field">
+                        <label for="name" class="">Nombre</label>
+                        <InputText ref="name" id="name" v-model="reserva.first_name" :required="true" autofocus
+                            placeholder="Juan" />
+                    </div>
+                    <div class="field">
+                        <label for="last_name" class="">Apellido</label>
+                        <InputText ref="last_name" id="last_name" v-model="reserva.last_name" :required="true" autofocus
+                            placeholder="Muñoz" />
+                    </div>
+                    <div class="field">
+                        <label for="type_document" class="">Tipo documento</label>
+                        <Dropdown ref="type_document" id="type_document" v-model="reserva.type_document"
+                            :options="['C.C', 'T.I', 'C.E']" placeholder="Selecciona un tipo" />
+                    </div>
+                    <div class="field">
+                        <label for="document" class="">Documento</label>
+                        <InputNumber ref="document" id="document" v-model="reserva.document" :required="true" autofocus
+                            placeholder="1025640854" :useGrouping="false" />
+
+                    </div>
+                    <div class="field">
+                        <label for="email" class="">Email</label>
+                        <InputText ref="email" id="email" v-model="reserva.email" :required="true" autofocus
+                            placeholder="xxxxx@xxxx.com" />
+                    </div>
+                    <div class="field">
+                        <label for="phone_number" class="">Teléfono</label>
+                        <InputNumber ref="phone_number" id="phone_number" v-model="reserva.phone_number" :required="true"
+                            autofocus placeholder="0192837456" :useGrouping="false" />
+                    </div>
+                    <div class="field">
+                        <label for="rh" class="">Tipo sangre</label>
+                        <Dropdown ref="rh" id="rh" v-model="reserva.rh"
+                            :options="['A+', 'A-', 'B+', 'B-', 'O+', 'O-', 'AB+', 'AB-']"
+                            placeholder="Selecciona un tipo de sangre" />
+                    </div>
+                    <div class="field">
+                        <label for="eps" class="">Eps</label>
+                        <!-- <InputText ref="eps" id="eps" v-model="reserva.eps" :required="true" autofocus
+                                placeholder="Escriba el nombre de su eps" /> -->
+                        <Dropdown editable filter ref="eps" id="rh" v-model="reserva.eps" :options="epss" optionLabel="name"
+                            placeholder="Escriba el nombre de su eps" />
+                    </div>
+                    <div class="field">
+                        <label for="eps" class="">Vegano/Vegetariano</label>
+                        <!-- <InputText ref="eps" id="eps" v-model="reserva.eps" :required="true" autofocus
+                                placeholder="Escriba el nombre de su eps" /> -->
+                        <Dropdown  ref="vegan" id="vegan" v-model="reserva.vegan" :options="['Sí', 'No']" 
+                            placeholder="Selecciona una opción" />
+                    </div>
+                    <div v-if="reserva.vegan === 'Sí'" class="field">
+                        <label for="eps" class="">Qué definitivamente no comes?</label>
+                        <Textarea v-model="reserva.health_observations" rows="5" cols="30" />
+                    </div>
+                 
+                    <div class="field">
+                        <label for="eps" class="">Observaciones de salud</label>
+                        <Textarea v-model="reserva.health_observations" rows="5" cols="30" />
+
+                    </div>
+                    <div>
+                        <Button label="Finalizar" class="mt-2 ml-2 mr-2" @click="validarCampos(reserva, route)"
+                            style="color: white; background-color: #BF5E40; border: 1px solid #BF5E40;" />
+                    </div>
+                </div>
+                <div class="mt-3" v-if="client_exist === true">
+                    <div class="field">
+                        <label for="name" class="">Email</label>
+                        <InputText ref="name" id="name" v-model="client.email" :required="true" autofocus
+                            placeholder="xxxx@xxxx.com" />
+                    </div>
+                    <div class="field">
+                        <label for="document" class="">Documento</label>
+                        <InputNumber ref="document" id="document" v-model="client.document" :required="true" autofocus
+                            placeholder="1025640854" :useGrouping="false" />
+                    </div>
+                    <div>
+                        <Button label="Finalizar" class="mt-2 ml-2 mr-2" @click="validateClientFlieds(client)"
+                            style="color: white; background-color: #BF5E40 ; border: 1px solid #BF5E40;" />
+                    </div>
+                </div>
+
+            </div>
+        </Dialog>
+
+        <!-- DIALOGO PARA LA CANTIDAD DE RESERVAS -->
+
+        <Dialog v-if="dialogCantidadReservas === true" v-model:visible="dialogCantidadReservas" modal
+            header="Cantidad de reservas"
+            :style="{ width: $vuetify.display.xs ? '96%' : $vuetify.display.sm ? '90%' : '45vw' }">
+            <div>
+                <div class="mb-3 text-center">
+                    <h4 v-if="!no_show_btn">Total cupos a reservar: {{ addReservas?.length > 0 ? addReservas.length + 1
+                        : 1 }}</h4>
+                    <h4 v-if="no_show_btn">Pre reservas a pagar: {{ addReservas?.length > 0 ? addReservas.length + 1 : 1
+                    }}</h4>
+                </div>
+                <div class="d-flex " style="justify-content: center;">
+                    <Button label="Pagar" class="mt-2 ml-2 mr-2"
+                        @click="reservaUsuarioExistente(client, route, this.addReservas)"
+                        style="color: white; background-color: #BF5E40 ; border: 1px solid #BF5E40;" />
+                    <Button v-if="!no_show_btn" label="Añadir más cupos" class="mt-2 ml-2 mr-2" @click="addCupo()"
+                        style="background-color: #ffffff; color: #BF5E40; border: 1px solid #BF5E40;" />
+                </div>
+            </div>
+        </Dialog>
+
+        <!-- DIALOGO PARA RESERVAR LA RUTA -->
+
+        <Dialog v-if="dialogAddReserva === true && route != null" v-model:visible="dialogAddReserva" modal
+            header="Añadir reserva" :style="{ width: '45vw' }">
+            <div class="p-fluid">
+                <div>
+                    <div class="field">
+                        <label for="name" class="">Nombre</label>
+                        <InputText ref="name" id="name" v-model="reserva.first_name" :required="true" autofocus
+                            placeholder="Juan" />
+                    </div>
+                    <div class="field">
+                        <label for="last_name" class="">Apellido</label>
+                        <InputText ref="last_name" id="last_name" v-model="reserva.last_name" :required="true" autofocus
+                            placeholder="Muñoz" />
+                    </div>
+                    <div class="field">
+                        <label for="type_document" class="">Tipo documento</label>
+                        <Dropdown ref="type_document" id="type_document" v-model="reserva.type_document"
+                            :options="['C.C', 'T.I', 'C.E']" placeholder="Selecciona un tipo" />
+                    </div>
+                    <div class="field">
+                        <label for="document" class="">Documento</label>
+                        <InputNumber ref="document" id="document" v-model="reserva.document" :required="true" autofocus
+                            placeholder="1025640854" :useGrouping="false" />
+
+                    </div>
+                    <div class="field">
+                        <label for="email" class="">Email</label>
+                        <InputText ref="email" id="email" v-model="reserva.email" :required="true" autofocus
+                            placeholder="xxxxx@xxxx.com" />
+                    </div>
+                    <div class="field">
+                        <label for="phone_number" class="">Teléfono</label>
+                        <InputNumber ref="phone_number" id="phone_number" v-model="reserva.phone_number" :required="true"
+                            autofocus placeholder="0192837456" :useGrouping="false" />
+                    </div>
+                    <div class="field">
+                        <label for="rh" class="">Tipo sangre</label>
+                        <Dropdown ref="rh" id="rh" v-model="reserva.rh"
+                            :options="['A+', 'A-', 'B+', 'B-', 'O+', 'O-', 'AB+', 'AB-']"
+                            placeholder="Selecciona un tipo de sangre" />
+                    </div>
+                    <div class="field">
+                        <label for="eps" class="">Eps</label>
+                        <!-- <InputText ref="eps" id="eps" v-model="reserva.eps" :required="true" autofocus
+                                placeholder="Escriba el nombre de su eps" /> -->
+                        <Dropdown filter ref="eps" id="rh" v-model="reserva.eps" :options="epss" optionLabel="name"
+                            placeholder="Escriba el nombre de su eps" />
+                    </div>
+                    <div class="field">
+                        <label for="eps" class="">Vegano/Vegetariano</label>
+                        <!-- <InputText ref="eps" id="eps" v-model="reserva.eps" :required="true" autofocus
+                                placeholder="Escriba el nombre de su eps" /> -->
+                        <Dropdown  ref="vegan" id="vegan" v-model="reserva.vegan_observations" :options="['Sí', 'No']" 
+                            placeholder="Selecciona una opción" />
+                    </div>
+                    <div v-if="reserva.vegan === 'Sí'" class="field">
+                        <label for="eps" class="">Qué definitivamente no comes?</label>
+                        <Textarea v-model="reserva.health_observations" rows="5" cols="30" />
+                    </div>
+                    <div class="field">
+                        <label for="eps" class="">Observaciones de salud</label>
+                        <Textarea v-model="reserva.health_observations" rows="5" cols="30" />
+
+                    </div>
+                    <div>
+                        <Button label="Continuar" class="mt-2 ml-2 mr-2" @click="pushReserva(reserva)"
+                            style="background-color: #BF5E40; color: white" />
+                    </div>
+                </div>
+            </div>
+        </Dialog>
+
+
 
     </div>
 </template>
@@ -433,12 +442,12 @@ export default {
                     .map(fecha => new Date(fecha.split("/").reverse().join("-")))
                     .sort((a, b) => a - b)[0];
             };
-                const fechaProxima = obtenerFechaProxima(evento.dates); // Utiliza tu lógica para obtener la fecha más próxima
+            const fechaProxima = obtenerFechaProxima(evento.dates); // Utiliza tu lógica para obtener la fecha más próxima
 
-                if (fechaProxima < fechaActual) {
-                    evento.finalizada = true;
-                }
-         
+            if (fechaProxima < fechaActual) {
+                evento.finalizada = true;
+            }
+
 
             return evento;
         },

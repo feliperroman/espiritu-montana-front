@@ -5,7 +5,7 @@
             <div> 
                 <v-row no-gutters :style="$vuetify.display.xs ? 'background-color: #EEE9D7;' : 'border-radius: 20px; background-color: #EEE9D7;'">
                     <v-col cols="12" xl="6" lg="6" md="6" sm="12" style="background-color: #EEE9D7;">
-                        <div class="px-8 py-8 h-100" :style="$vuetify.display.xs ? 'border-radius: 20px;  background: rgb(10,188,10); background: linear-gradient(176deg, rgba(10,188,10,1) 19%, rgba(19,100,19,1) 55%, rgba(4,68,0,1) 100%); color: white;' : 'border-bottom-left-radius: 20px; border-top-left-radius: 20px;background: #203A33; color: white;'">
+                        <div class="px-8 py-8 h-100" :style="$vuetify.display.xs ? 'border-radius: 20px;  background: #203A33; color: white;' : 'border-bottom-left-radius: 20px; border-top-left-radius: 20px;background: #203A33; color: white;'">
                             <div class="d-flex justify-content-between" style=" float: right;">
                             
                                 <img src="../../public/images/logoblanco.png" alt="Image" height="100" class=""

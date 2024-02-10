@@ -92,11 +92,7 @@
                             <p class="mt-1 mr-2"><strong>Fechas: </strong></p>
                             <Tag class="mr-1 mb-1 "  style="background-color: #BF5E40"  v-for="(date, index) in route.dates" :value="date" severity="success" />
                         </div>
-                        <div class="d-flex mt-4 ">
-                            <p class="mt-1 mr-2"><strong>Categoría: </strong></p>
-                            <Tag class="mr-1 mb-1  "  :value="route.category ? route.category : 'Sin categoría'"
-                                :severity="'success'"  style="background-color: #BF5E40"  />
-                        </div>
+                       
                     </div>
 
                     <p v-if="route?.includes?.length > 0" class="text-center mb-0 mt-2"><strong>Incluye:</strong></p>
@@ -139,7 +135,7 @@
                     <h5 class="mt-0 " style="color: #1F140F"><strong>{{ 'PRE RESERVA' + ' ' + route.percentage_prebook + '%' }}</strong> </h5>
                     <Tag  class="ml-2  " :value="selectedPackage.price ? 'INVERSIÓN COP $' +
                         calculatePrebook().toLocaleString() : ''" :severity="'success'"
-                        style="height: 3vh;width: 43vh;font-size: 2vh;background-color: #BF5E40; font-family: 'acumin', sans-serif;font-style: normal; font-weight: normal;" />
+                        style="height: 5vh;  font-size: 3vh;background-color: #BF5E40; font-family: 'acumin', sans-serif;font-style: normal; font-weight: normal;" />
                 </div>
 
                 <p style="font-family: 'acumin', sans-serif; font-style: normal; font-weight: normal; min-height: 7vh;" class="ml-1 mr-1 mt-3 mb-3 "
@@ -156,13 +152,14 @@
 
 
 
-                <div v-if="!route.finalizada" class="mt-7 mb-2" style="display: flex; justify-content: space-around;">
-                    <Button v-if="route.prebook" label="Pre-reserva" class=""
+                <div v-if="!route.finalizada" class="mt-7 mb-2" :style="$vuetify.display.xs? '': 'display: flex; justify-content: space-around;'">
+                        <Button v-if="route.prebook" label="Pre-reserva" :class="$vuetify.display.xs? 'p-fluid w-100 m-1' :''"
                         @click="reservarRuta(route, selectedPackage, true)"
                         style="background-color: #BF5E40; color: white;height: 50%; border: 1px solid #BF5E40" />
-                    <Button label="Reserva full" class="" @click="reservarRuta(route, selectedPackage)"
+                  
+                    <Button label="Reserva full" :class="$vuetify.display.xs? 'p-fluid w-100 m-1' :''" @click="reservarRuta(route, selectedPackage)"
                         style="background-color: #BF5E40; color: white;height: 50%; border: 1px solid #BF5E40" />
-                    <Button label="Regresar" class="" @click="showPaquete = false"
+                    <Button label="Regresar" :class="$vuetify.display.xs? 'p-fluid w-100 m-1' :''" @click="showPaquete = false"
                         style="background-color: white; color: #203A33;height: 50%; border: 1px solid #203A33" />
 
                 </div>
@@ -180,10 +177,10 @@
 
         <Dialog v-if="dialogReservar === true && route != null" v-model:visible="dialogReservar" modal
             header="Reservar cupo" :style="{ width: $vuetify.display.xs ? '96%' : $vuetify.display.sm ? '90%' : '45vw' }">
-            <div v-if="client_exist === null" class="d-flex p-fluid" style="font-family: 'acumin', sans-serif;font-style: normal; font-weight: normal;">
-                <Button label="Soy usuario registrado" class="mt-2 ml-2 mr-2" @click="client_exist = true"
+            <div v-if="client_exist === null" :style="$vuetify.display.xs? '': 'display: flex; justify-content: space-around;'" style="font-family: 'acumin', sans-serif;font-style: normal; font-weight: normal;">
+                <Button label="Soy usuario registrado" class="mt-2 ml-2 mr-2" :class="$vuetify.display.xs? 'p-fluid w-100 m-1' :''" @click="client_exist = true"
                     style="color: white; background-color: #BF5E40 ; border: 1px solid #BF5E40; font-family: 'acumin', sans-serif;font-style: normal; font-weight: normal;" />
-                <Button label="Soy usuario nuevo" class="mt-2 ml-2 mr-2" @click="client_exist = false"
+                <Button :class="$vuetify.display.xs? 'p-fluid w-100 m-1' :''" label="Soy usuario nuevo" class="mt-2 ml-2 mr-2" @click="client_exist = false"
                     style="background-color: #ffffff; color: #203A33; border: 1px solid #203A33; font-family: 'acumin', sans-serif;font-style: normal; font-weight: normal;" />
             </div>
             <div class="p-fluid" v-if="client_exist !== null">
@@ -241,7 +238,7 @@
                     </div>
                     <div v-if="reserva.vegan === 'Sí'" class="field">
                         <label for="eps" class="">Qué definitivamente no comes?</label>
-                        <Textarea v-model="reserva.health_observations" rows="5" cols="30" />
+                        <Textarea v-model="reserva.vegan_observations" rows="5" cols="30" />
                     </div>
                  
                     <div class="field">
@@ -250,7 +247,7 @@
 
                     </div>
                     <div>
-                        <Button label="Finalizar" class="mt-2 ml-2 mr-2" @click="validarCampos(reserva, route)"
+                        <Button label="Finalizar" :class=" $vuetify.display.xs ? '' : 'mt-2 ml-2 mr-2'" @click="validarCampos(reserva, route)"
                             style="color: white; background-color: #BF5E40; border: 1px solid #BF5E40;" />
                     </div>
                 </div>
@@ -266,7 +263,7 @@
                             placeholder="1025640854" :useGrouping="false" />
                     </div>
                     <div>
-                        <Button label="Finalizar" class="mt-2 ml-2 mr-2" @click="validateClientFlieds(client)"
+                        <Button label="Finalizar" :class=" $vuetify.display.xs ? '' : 'mt-2 ml-2 mr-2'" @click="validateClientFlieds(client)"
                             style="color: white; background-color: #BF5E40 ; border: 1px solid #BF5E40;" />
                     </div>
                 </div>

@@ -2588,9 +2588,9 @@
 }
 
 .p-button.p-button-link:enabled:focus {
-  background: transparent;
+  /* background: transparent;
   box-shadow: 0 0 0 0.2rem #C7D2FE;
-  border-color: transparent;
+  border-color: transparent; */
 }
 
 .p-button.p-button-link:enabled:active {

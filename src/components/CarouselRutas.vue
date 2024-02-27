@@ -2,13 +2,13 @@
     <div class="card mt-0"
         :style="$vuetify.display.xs ? 'padding: 0; background-color: #EEE9D7;border: 0px; box-shadow: none !important;' : 'background-color: #EEE9D7;border: 0px; box-shadow: none !important;'">
         <h3
-            style="text-align: center; text-transform: uppercase; color: #1F140F; font-family: 'acumin', sans-serif;font-style: normal; font-weight: bold;">
+            style="text-align: center; text-transform: uppercase; color: #231F20; font-family: 'acumin', sans-serif;font-style: normal; font-weight: bold;">
             Próximas rutas</h3>
         <Carousel :value="recent_routes" :numVisible="4" :numScroll="3" :responsiveOptions="responsiveOptions"
             style="margin-bottom: 20px;   overflow: hidden;pointer-events: none !important;" >
             <template #item="slotProps" class="mb-0" style="margin-bottom: 20px;"  >
                 <div class="border-1 surface-border border-round m-2 text-center  h-100"
-                    style="position: relative; border-radius: 20px !important; background-color: #1F140F; border: 0px solid #5d7800 !important; padding-bottom: 30px; color: #EEE9D7; |">
+                    style="position: relative; border-radius: 20px !important; background-color: #231F20; border: 0px solid #5d7800 !important; padding-bottom: 30px; color: #EEE9D7; |">
                     <v-img :src="displayedImage(slotProps.data.images[0])" height="250px" cover
                         style="object-fit: cover; border-top-left-radius: 20px !important; border-top-right-radius: 20px !important;"></v-img>
                     <!-- <div class="mb-0" style="background-color: #c5c5c5;">
@@ -46,7 +46,7 @@
                             </svg>
                         </v-icon>
                         <Button  v-tooltip.top="'Reservar Cupo'" rounded class="p-button-outlined ml-0 p-btn" link label="Rodemos"
-                            @click="viewRoute(slotProps.data)" style=" color:#BF5E40; background-color: #1F140F;" />
+                            @click="viewRoute(slotProps.data)" style=" color:#BF5E40; background-color: #231F20;" />
                     </div>
                 </div>
             </template>
@@ -55,7 +55,7 @@
         <!-- <v-slide-group style="margin-bottom: 20px;" v-model="model">
             <v-slide-group-item v-for="(route, index) in recent_routes" :key="index">
                 <div class="border-1 surface-border border-round m-2 text-center  h-100"
-                    style="position: relative; border-radius: 20px !important; background-color: #1F140F; border: 0px solid #5d7800 !important; padding-bottom: 30px; color: #EEE9D7; max-width: 250px;">
+                    style="position: relative; border-radius: 20px !important; background-color: #231F20; border: 0px solid #5d7800 !important; padding-bottom: 30px; color: #EEE9D7; max-width: 250px;">
                     <v-img :src="displayedImage(route.images[0])" height="250px" cover
                         style="object-fit: cover; border-top-left-radius: 20px !important; border-top-right-radius: 20px !important;"></v-img>
 
@@ -90,7 +90,7 @@
                             </svg>
                         </v-icon>
                         <Button v-tooltip.top="'Reservar Cupo'" rounded class="p-button-outlined ml-0" link label="Rodemos"
-                            @click="viewRoute(route)" style=" color:#BF5E40; background-color: #1F140F; " />
+                            @click="viewRoute(route)" style=" color:#BF5E40; background-color: #231F20; " />
                     </div>
                 </div>
             </v-slide-group-item>
@@ -606,6 +606,7 @@ export default {
                             if (result.length > 0) {
                                 data_to_send = {
                                     client: {
+                                        _id: validateClient.data._id,
                                         email: validateClient.data.email,
                                         document: validateClient.data.document,
                                         name: validateClient.data.name
@@ -621,6 +622,7 @@ export default {
                         } else {
                             data_to_send = {
                                 client: {
+                                    _id: validateClient.data._id,
                                     email: validateClient.data.email,
                                     document: validateClient.data.document,
                                     name: validateClient.data.name
@@ -668,7 +670,7 @@ export default {
                             let result = paquetes.filter(pa => pa.title === this.selectedPackage.title)
                             if (result.length > 0) {
                                 data_to_send = {
-                                    client: reserva,
+                                    client: {_id: create_client.data._id, ...reserva},
                                     route: ruta,
                                     package: result[0],
 
@@ -678,7 +680,7 @@ export default {
                             }
                         } else {
                             data_to_send = {
-                                client: reserva,
+                                client: {_id: create_client.data._id, ...reserva},
                                 route: ruta,
                             }
                         }

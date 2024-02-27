@@ -2,12 +2,12 @@
     <div>
         <div class="container">
             <div id="seccion1" class="card mt-0" style="background-color: #EEE9D7; border: 0px; box-shadow: none !important;">
-                <h2 class="text-center mt-0" style="text-align: center; text-transform: uppercase; color: #1F140F; font-family: 'acumin', sans-serif;font-style: normal; font-weight: bold;">TODAS LAS RUTAS</h2>
+                <h2 class="text-center mt-0" style="text-align: center; text-transform: uppercase; color: #231F20; font-family: 'acumin', sans-serif;font-style: normal; font-weight: bold;">TODAS LAS RUTAS</h2>
                 <v-row no-gutters>
                     <v-col cols="12" xl="3" lg="3" md="4" sm="12" xs="12" v-for="(route, index) of routes"
                         class=" d-flex justify-content-around">
                         <Card class=" ml-2 mr-2 mb-5 mt-3"
-                            style="border-radius: 20px !important; color: #EEE9D7; position: relative; padding-bottom: 30px; background-color: #1F140F;">
+                            style="border-radius: 20px !important; color: #EEE9D7; position: relative; padding-bottom: 30px; background-color: #231F20;">
                             <template #header>
                                 <v-img height="290px"  :src="displayedImage(route.images[0])" cover
                                 style="object-fit: cover; border-top-left-radius: 20px !important; border-top-right-radius: 20px !important;"></v-img>
@@ -49,7 +49,7 @@
                                 <div class="flex align-items-center justify-content-center ">
                                     <Button rounded @click="viewRoute(route, index)" class="mb-3" icon="pi pi-eye"
                                         label="Ver más"
-                                        style="color:#1F140F; background-color: white;position: absolute; bottom: 0; border: 1px solid #1F140F;" />
+                                        style="color:#231F20; background-color: white;position: absolute; bottom: 0; border: 1px solid #231F20;" />
                                 </div>
                             </template>
                         </Card>

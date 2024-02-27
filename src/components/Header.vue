@@ -1,6 +1,6 @@
 <template>
 
-    <div class="layout-topbar" style="background-color: #1F140F;"> 
+    <div class="layout-topbar" style="background-color: #231F20;"> 
         <Toast />
         <router-link to="/" class="layout-topbar-logo">
             <div class="mt-2">

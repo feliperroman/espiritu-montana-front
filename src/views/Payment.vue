@@ -1,21 +1,29 @@
 <template>
     <!-- <div class="mt-0" v-if="$store.state.route_to_buy !== null"> -->
     <div class="mt-0">
-        <div class="mx-auto" :style="$vuetify.display.xs ? 'margin: 1vh !important; margin-top: 0px !important;' : 'margin: 6vh !important; margin-top: 0px !important;'">
-            <div> 
-                <v-row no-gutters :style="$vuetify.display.xs ? 'background-color: #EEE9D7;' : 'border-radius: 20px; background-color: #EEE9D7;'">
+        <div class="mx-auto"
+            :style="$vuetify.display.xs ? 'margin: 1vh !important; margin-top: 0px !important;' : 'margin: 6vh !important; margin-top: 0px !important;'">
+            <div>
+                <v-row no-gutters
+                    :style="$vuetify.display.xs ? 'background-color: #EEE9D7;' : 'border-radius: 20px; background-color: #EEE9D7;'">
                     <v-col cols="12" xl="6" lg="6" md="6" sm="12" style="background-color: #EEE9D7;">
-                        <div class="px-8 py-8 h-100" :style="$vuetify.display.xs ? 'border-radius: 20px;  background: #203A33; color: white;' : 'border-bottom-left-radius: 20px; border-top-left-radius: 20px;background: #203A33; color: white;'">
+                        <div class="px-8 py-8 h-100"
+                            :style="$vuetify.display.xs ? 'border-radius: 20px;  background: #203A33; color: white;' : 'border-bottom-left-radius: 20px; border-top-left-radius: 20px;background: #203A33; color: white;'">
                             <div class="d-flex justify-content-between" style=" float: right;">
-                            
+
                                 <img src="../../public/images/logoblanco.png" alt="Image" height="100" class=""
                                     style="float: right; opacity: 0.7">
                             </div>
-                            <div class="container px-5" style="font-family: 'acumin', sans-serif;font-style: normal; font-weight: normal;">
+                            <div class="container px-5"
+                                style="font-family: 'acumin', sans-serif;font-style: normal; font-weight: normal;">
 
-                                <p  class="mb-0" style="font-size: 3vh; font-family: 'acumin', sans-serif;font-style: normal; font-weight: bold;">{{ route?.title ? route.title : 'Sin título' }}</p>
-                                <h1 class="mt-0 mb-0" style="font-family: 'acumin', sans-serif;font-style: normal; font-weight: bold;">{{ paquete?.price ? 'COP $' + paquete.price.toLocaleString('es-CO') :
-                                    'Sin precio' }}</h1>
+                                <p class="mb-0"
+                                    style="font-size: 3vh; font-family: 'acumin', sans-serif;font-style: normal; font-weight: bold;">
+                                    {{ route?.title ? route.title : 'Sin título' }}</p>
+                                <h1 class="mt-0 mb-0"
+                                    style="font-family: 'acumin', sans-serif;font-style: normal; font-weight: bold;">{{
+                                        paquete?.price ? 'COP $' + paquete.price.toLocaleString('es-CO') :
+                                        'Sin precio' }}</h1>
                                 <p class="mb-0" style="font-size: 3.2vh;">{{ route?.dates ? 'Fecha inicio: ' +
                                     route.dates[0] : 'Sin fecha' }}</p>
                                 <p class="mb-0" style="font-size: 2.6vh;">{{ route?.dates ? 'Días de duración: ' +
@@ -35,8 +43,9 @@
 
                                         </p>
                                         <div v-if="paquete?.includes?.length > 0" class="ml-1 mr-1 mb-3 mt-2">
-                                            <p  style="font-size: 3vh;" class="text-left  mt-2 mb-0">El paquete incluye:</p>
-                                            <span v-for="(item, index) of paquete.includes" class="">{{ item ? (index + 1) !==
+                                            <p style="font-size: 3vh;" class="text-left  mt-2 mb-0">El paquete incluye:</p>
+                                            <span v-for="(item, index) of paquete.includes" class="">{{ item ? (index + 1)
+                                                !==
                                                 paquete.includes?.length ? item + ' - ' : item : '' }}</span>
 
                                         </div>
@@ -56,12 +65,14 @@
                                         </ul>
                                     </div>
                                 </div>
-                                <div  v-if="!route.is_prebook && !finish_prebook" class="mt-8 d-flex justify-content-between">
+                                <div v-if="!route.is_prebook && !finish_prebook"
+                                    class="mt-8 d-flex justify-content-between">
                                     <p class="mb-0  font-bold" style="font-size: 3vh;">Subtotal</p>
                                     <p class="mb-0  font-bold" style="font-size: 3vh;">{{ paquete?.price ? 'COP $' +
                                         paquete.price.toLocaleString('es-CO') : 'Sin precio' }}</p>
                                 </div>
-                                <div v-else-if="!route.is_prebook && finish_prebook" class="mt-8 d-flex justify-content-between">
+                                <div v-else-if="!route.is_prebook && finish_prebook"
+                                    class="mt-8 d-flex justify-content-between">
                                     <p class="mb-0  font-bold" style="font-size: 3vh;">Abono de pre reserva</p>
                                     <p class="mb-0  font-bold" style="font-size: 3vh;">{{ price_discount ? 'COP $' +
                                         price_discount.toLocaleString('es-CO') : 'Sin precio' }}</p>
@@ -86,13 +97,16 @@
                         </div>
                     </v-col>
                     <v-col cols="12" xl="6" lg="6" md="6" sm="12"
-                    :style="$vuetify.display.xs ? 'background-color: #EEE9D7; margin-top: 4%' : 'background-color: #EEE9D7; border-top-right-radius: 20px;'">
-                        <div class="h-100 px-8 py-3" style="font-family: 'acumin', sans-serif;font-style: normal; font-weight: normal; color: #1F140F"
-                        :style="$vuetify.display.xs ? 'background-color: white; border-top-right-radius: 20px; border-top-left-radius: 20px;' : 'background-color: white; border-top-right-radius: 20px; border-bottom-right-radius: 20px;'">
-                            <div class="container px-5 py-0" style="font-family: 'acumin', sans-serif;font-style: normal; font-weight: normal;">
-                                <p v-if="!route.is_prebook" class="mb-0 font-bold" style="color: #1F140F;font-size: 3.5vh; ">
+                        :style="$vuetify.display.xs ? 'background-color: #EEE9D7; margin-top: 4%' : 'background-color: #EEE9D7; border-top-right-radius: 20px;'">
+                        <div v-if="!declinedPay && !errorPay && !approvedPay" class="h-100 px-8 py-3"
+                            style="font-family: 'acumin', sans-serif;font-style: normal; font-weight: normal; color: #231F20"
+                            :style="$vuetify.display.xs ? 'background-color: white; border-top-right-radius: 20px; border-top-left-radius: 20px;' : 'background-color: white; border-top-right-radius: 20px; border-bottom-right-radius: 20px;'">
+                            <div class="container px-5 py-0"
+                                style="font-family: 'acumin', sans-serif;font-style: normal; font-weight: normal;">
+                                <p v-if="!route.is_prebook" class="mb-0 font-bold"
+                                    style="color: #231F20;font-size: 3.5vh; ">
                                     Pagar con PSE</p>
-                                <p v-else class="mb-0 font-bold" style="color: #1F140F;font-size: 3.5vh; ">Ingresa tus datos
+                                <p v-else class="mb-0 font-bold" style="color: #231F20;font-size: 3.5vh; ">Ingresa tus datos
                                 </p>
 
                             </div>
@@ -104,21 +118,21 @@
                                 </div>
                                 <div class="field mb-1">
                                     <label for="email" class="">Correo</label>
-                                    <InputText ref="email" id="email" v-model="dataPay.email" :required="true"
-                                        autofocus placeholder="" />
+                                    <InputText ref="email" id="email" v-model="dataPay.email" :required="true" autofocus
+                                        placeholder="" />
                                 </div>
                                 <div class="field mb-1">
                                     <label for="phone" class="">Celular</label>
-                                    <InputText ref="phone" id="phone" v-model="dataPay.phone" :required="true"
-                                        autofocus placeholder="" />
+                                    <InputText ref="phone" id="phone" v-model="dataPay.phone" :required="true" autofocus
+                                        placeholder="" />
                                 </div>
                                 <v-row>
                                     <v-col cols="6">
                                         <div class="field mb-1">
                                             <label for="typeDoc" class="">Tipo Doc</label>
-                                        
-                                                <Dropdown v-model="dataPay.type_doc" :required="true" autofocus :options="['C.C', 'T.I', 'C.E']" 
-                                placeholder="Seleccione un tipo doc"  />
+
+                                            <Dropdown v-model="dataPay.type_doc" :required="true" autofocus
+                                                :options="['CC', 'NIT']" placeholder="Seleccione un tipo doc" />
                                         </div>
                                     </v-col>
                                     <v-col cols="6">
@@ -133,25 +147,93 @@
                                     <v-col cols="6">
                                         <div class="field mb-1">
                                             <label for="typePerson" class="">Tipo Persona</label>
-                                            <InputText ref="typePerson" id="typePerson" v-model="dataPay.type_person"
-                                                :required="true" autofocus placeholder="Natural" />
+                                            <Dropdown ref="typePerson" v-model="dataPay.type_person" :required="true"
+                                                :options="[{label: 'Natural',code: 0}, {label: 'Jurídica',code: 1}]" optionLabel="label"
+                                                placeholder="" />
+                                            <!-- <InputText ref="typePerson" id="typePerson" v-model="dataPay.type_person"
+                                                :required="true" autofocus placeholder="Natural" /> -->
                                         </div>
                                     </v-col>
                                     <v-col cols="6">
                                         <div class="field mb-1">
                                             <label for="inst" class="">Institución Financiera</label>
-                                            <InputText ref="inst" id="inst" v-model="dataPay.bank" :required="true"
-                                                autofocus placeholder="Bancolombia" />
+                                            <!-- <InputText ref="inst" id="inst" v-model="dataPay.bank" :required="true"
+                                                autofocus placeholder="Bancolombia" /> -->
+                                            <Dropdown ref="inst" v-model="dataPay.bank" :required="true"
+                                                :options="financial_institutions" optionLabel="financial_institution_name"
+                                                placeholder="" />
                                         </div>
                                     </v-col>
                                 </v-row>
                                 <div class="mx-auto mt-7 d-flex justify-center">
+                                    <Checkbox v-model="checkbox" :binary="true" class="mr-2 mt-3" />
+                                    <p>Acepto haber leído los <a
+                                            href="https://wompi.com/assets/downloadble/reglamento-Usuarios-Colombia.pdf"
+                                            target="_blank" style="color: blue">términos y condiciones y la política de
+                                            privacidad</a> para hacer esta compra.</p>
+                                </div>
+                                <div v-if="checkbox && !loading" class="mx-auto mt-7 d-flex justify-center">
+                                  
                                     <Button label="Pagar" class="m-1" @click="validarCampos(reserva, route)"
                                         style="color: white; background-color: #BF5E40 ; border: 1px solid #BF5E40" />
-                                        <Button class="m-1" label="Regresar"  @click="$router.go(-1)"
+                                    <Button class="m-1" label="Regresar" @click="$router.go(-1)"
                                         style="color: #203A33; background-color: white ; border: 1px solid #203A33" />
                                 </div>
+                                <div v-if="loading === true">
+                                    <v-progress-linear 
+                                    indeterminate
+                                    color="#203a33" height="15" striped class="mt-2">
+                                 
+                                </v-progress-linear>
+                                </div>
                             </div>
+                        </div>
+                        <div v-if="declinedPay" class="h-100 px-8 py-3"
+                                style="font-family: 'acumin', sans-serif;font-style: normal; font-weight: normal; color: #231F20"
+                                :style="$vuetify.display.xs ? 'background-color: white; border-top-right-radius: 20px; border-top-left-radius: 20px;' : 'background-color: white; border-top-right-radius: 20px; border-bottom-right-radius: 20px;'">
+                                <div class="container px-5 py-0"
+                                    style="font-family: 'acumin', sans-serif;font-style: normal; font-weight: normal;">
+                                    <p v-if="!route.is_prebook" class="mb-0 font-bold"
+                                        style="color: #231F20;font-size: 3.5vh; margin-top: 30vh; ">
+                                    Pago rechazado, inténtelo de nuevo con otra institución financiera.</p>
+                                </div>
+                                <div  class="mx-auto mt-7 d-flex justify-center">
+                                  
+                                  <Button label="Intentar de nuevo" class="m-1" @click="tryPay()"
+                                      style="color: white; background-color: #BF5E40 ; border: 1px solid #BF5E40" />
+                                  
+                              </div>
+                        </div>
+                        <div v-if="errorPay" class="h-100 px-8 py-3"
+                                style="font-family: 'acumin', sans-serif;font-style: normal; font-weight: normal; color: #231F20"
+                                :style="$vuetify.display.xs ? 'background-color: white; border-top-right-radius: 20px; border-top-left-radius: 20px;' : 'background-color: white; border-top-right-radius: 20px; border-bottom-right-radius: 20px;'">
+                                <div class="container px-5 py-0"
+                                    style="font-family: 'acumin', sans-serif;font-style: normal; font-weight: normal;">
+                                    <p v-if="!route.is_prebook" class="mb-0 font-bold"
+                                        style="color: #231F20;font-size: 3.5vh; margin-top: 30vh; ">
+                                    Error en el pago, inténtelo de nuevo con otra institución financiera.</p>
+                                </div>
+                                <div  class="mx-auto mt-7 d-flex justify-center">
+                                  
+                                  <Button label="Intentar de nuevo" class="m-1" @click="tryPay()"
+                                      style="color: white; background-color: #BF5E40 ; border: 1px solid #BF5E40" />
+                                  
+                              </div>
+                        </div>
+                        <div v-if="approvedPay" class="h-100 px-8 py-3"
+                                style="font-family: 'acumin', sans-serif;font-style: normal; font-weight: normal; color: #231F20"
+                                :style="$vuetify.display.xs ? 'background-color: white; border-top-right-radius: 20px; border-top-left-radius: 20px;' : 'background-color: white; border-top-right-radius: 20px; border-bottom-right-radius: 20px;'">
+                                <div class="container px-5 py-0"
+                                    style="font-family: 'acumin', sans-serif;font-style: normal; font-weight: normal;">
+                                    <p v-if="!route.is_prebook" class="mb-0 font-bold"
+                                        style="color: #231F20;font-size: 3.5vh; margin-top: 30vh; ">
+                                    ¡Pago completado con éxito! Tú relájate, ¡nosotros nos encargamos de todo!.</p>
+                                </div>
+                                <div  class="mx-auto mt-7 d-flex justify-center">
+                                  <Button label="Finalizar" class="m-1" @click="this.$router.push('/')"
+                                      style="color: white; background-color: #BF5E40 ; border: 1px solid #BF5E40" />
+                                  
+                              </div>
                         </div>
                     </v-col>
                 </v-row>
@@ -273,16 +355,23 @@ export default {
             current_client: null,
             finish_prebook: null,
             price_discount: null,
+            payment_methods: null,
+            financial_institutions: [],
+            loading: false,
+            errorPay: false,
+            declinedPay: false,
+            approvedPay: false,
+            invoice: null
 
         };
     },
-    created() {
+    async created() {
         try {
             if (this.$store.state.route_to_buy === null) {
                 this.$router.push('/')
             } else {
                 this.setData(this.$store.state.route_to_buy)
-                
+                await this.getTokenAcceptance()
             }
         } catch (error) {
             console.log("payment created ~ error:", error);
@@ -329,25 +418,87 @@ export default {
     },
 
     methods: {
-        abandonarCompra(event) {
-      // Esta función se ejecutará cuando el usuario abandone la página
-      // Aquí puedes realizar la lógica para registrar que el usuario abandonó la compra
-      // Envío de correo electrónico, registro de actividad, etc.
-      const mensaje = '¿Estás seguro de abandonar la compra? Tu compra no se ha completado.';
-      event.returnValue = mensaje; // Mensaje mostrado por algunos navegadores
-      // Lógica para registrar que el usuario abandonó la compra
-      // ...
-
-      // Asegúrate de eliminar el event listener después de registrarlo para evitar duplicados
-      window.removeEventListener('beforeunload', this.abandonarCompra);
-    },
-    async createInvoice(client, route, more_books){
-        try {
-            const create_prereserva = await this.httpService.postRequest('api/v1/clients/createInvoice', {client, route, more_books});
-        } catch (error) {
-            console.log("🚀 ~ file: Payment.vue:350 ~ createInvoice ~ error:", error)
-        }
-    },
+        async invoicePaid(){
+            try {
+                const invoice_paid = await this.httpService.postRequest('api/v1/clients/updateInvoice', this.invoice );
+                create_reserva = await this.httpService.postRequest('api/v1/clients/bookRoute', this.$store.state.route_to_buy);
+            } catch (error) {
+                console.log(" invoicePaid ~ error:", error);
+            }
+        },
+        async tryPay() {
+            try {
+                this.dataPay = {}
+                this.pre_token = null
+                this.loading = false
+                this.errorPay = false
+                this.declinedPay = false
+                this.checkbox = null
+                this.setData(this.$store.state.route_to_buy)
+                await this.getTokenAcceptance()
+            } catch (error) {
+                console.log("tryPay ~ error:", error);
+            }
+        },
+        validateFieldsPSE(objeto) {
+            try {
+                const fields = ['name', 'email', 'phone', 'type_doc', 'document', 'type_person', 'bank']
+                for (let campo of fields) {
+                    if (!(campo in objeto) || objeto[campo] === null || objeto[campo] === undefined) {
+                        return false;
+                    }
+                }
+                return true;
+            } catch (error) {
+                console.log("validateFieldsPSE ~ error:", error)
+            }
+        },
+        async getTokenAcceptance() {
+            try {
+                const get_token = await this.httpService.getRequestQuery('api/v1/payment/token_prefirmado', { test: false });
+                if (get_token.error || !get_token.data) {
+                    this.$toast.add({ severity: 'error', summary: 'Error', detail: get_token.message, life: 4000 });
+                } else {
+                    const { token_acceptance, payment_methods } = get_token.data
+                    this.pre_token = token_acceptance
+                    this.getFinancialInstitutions(token_acceptance)
+                    this.payment_methods = payment_methods
+                }
+            } catch (error) {
+                console.log("getTokenAcceptance ~ error:", error)
+            }
+        },
+        async getFinancialInstitutions(token_acceptance) {
+            try {
+                const get_financial_institutions = await this.httpService.getRequestQuery('api/v1/payment/financial_institutions', { test: false, token_acceptance: token_acceptance });
+                if (get_financial_institutions.error || !get_financial_institutions.data) {
+                    this.$toast.add({ severity: 'error', summary: 'Error', detail: get_financial_institutions.message, life: 4000 });
+                } else {
+                    this.financial_institutions = get_financial_institutions.data
+                }
+            } catch (error) {
+                console.log("getFinancialInstitutions ~ error:", error);
+            }
+        },
+        async createInvoice(client, route, more_books) {
+            try {
+                const create_invoice = await this.httpService.postRequest('api/v1/clients/createInvoice', { client, route, more_books });
+                if(!create_invoice.error){
+                    this.invoice = create_invoice.data
+                }
+            } catch (error) {
+                console.log("🚀 ~ file: Payment.vue:350 ~ createInvoice ~ error:", error)
+            }
+        },
+         generarReferenciaPago() {
+            let caracteres = 'ABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789';
+            let referencia = '';
+            for (let i = 0; i < 12; i++) {
+                let indice = Math.floor(Math.random() * caracteres.length);
+                referencia += caracteres.charAt(indice);
+            }
+            return referencia;
+        },
         async validarCampos() {
             try {
                 if (this.route.is_prebook) {
@@ -359,17 +510,150 @@ export default {
                         wp,
                         '_blank'
                     );
-                }else{
-                const create_reserva = await this.httpService.postRequest('api/v1/clients/bookRoute', this.$store.state.route_to_buy);
-                console.log("validarCampos ~ create_reserva:", create_reserva)
-
+                } else {
+                    let validate = this.validateFieldsPSE(this.dataPay)
+                    if (!validate) {
+                        this.$toast.add({ severity: 'info', summary: 'Info', detail: 'Completa los campos para continuar', life: 4000 });
+                    } else {
+                        let ref = this.generarReferenciaPago()
+                        let data_fields_pse = this.dataPay
+                        let cantidadEnCentavos = this.paquete.price * 100;
+                        let data_pse = {
+                            "client_id": this.current_client._id,
+                            "document": this.current_client.document,
+                            "test": false,
+                            "customer_email": this.current_client.email,
+                            "referencia": ref,
+                            "amount_in_cents": cantidadEnCentavos,
+                            "reference": ref,
+                            "currency": "COP",
+                            "payment_method": {
+                                "type": "PSE",
+                                "user_type": data_fields_pse.type_person.code, // Tipo de persona, natural (0) o jurídica (1)
+                                "user_legal_id_type": data_fields_pse.type_doc, // Tipo de documento, CC o NIT
+                                "user_legal_id": data_fields_pse.document, // Número de documento
+                                "financial_institution_code": data_fields_pse.bank.financial_institution_code, // Código (`code`) de la institución financiera
+                                "payment_description": `Pago de ruta, ref: ${ref}` // Descripción de lo que está pagando. Máximo 64 caracteres
+                            },
+                            "acceptance_token": this.pre_token,
+                            "customer_data": {
+                                "phone_number": data_fields_pse.phone,
+                                "full_name": data_fields_pse.name
+                            }
+                        }
+                        const generate_link = await this.httpService.postRequest('api/v1/payment/pay', data_pse)
+                        if (generate_link.data.data) {
+                            this.loading= true
+                            let id = generate_link.data.data.id
+                            let document = data_fields_pse.document
+                            let attempts = 0;
+                            let maxAttempts = 5; 
+                            while (attempts < maxAttempts) {
+                                let longpolling = await this.getLinkPay({ client_document: document, id: id, test: false });
+                                if (!longpolling.error) {
+                                    const { payment_method } = longpolling.data;
+                                    if (payment_method.extra && payment_method.extra.async_payment_url) {
+                                        window.open(payment_method.extra.async_payment_url, '_blank');
+                                        this.longpolling({ client_document: document, id: id, test: false });
+                                        this.loading = false;
+                                        break; 
+                                    } else {
+                                        attempts++;
+                                        await new Promise(resolve => setTimeout(resolve, 2000)); // Esperar 2 segundos
+                                    }
+                                } else {
+                                    console.error("Error al obtener el enlace de pago:", longpolling);
+                                    this.loading = false
+                                    this.$toast.add({ severity: 'Error', summary: 'Error', detail: 'Error al obtener el enlace de pago', life: 4000 });
+                                }
+                            }
+                            if (attempts >= maxAttempts) {
+                                this.loading = false
+                                this.$toast.add({ severity: 'Error', summary: 'Error', detail: 'Error al obtener el enlace de pago', life: 4000 });
+                                // Aquí puedes manejar el caso en que se agoten los intentos, por ejemplo, mostrar un mensaje al usuario
+                            }
+                        }
+                        
+                        // const create_reserva = await this.httpService.postRequest('api/v1/clients/bookRoute', this.$store.state.route_to_buy);
+                        // console.log("validarCampos ~ create_reserva:", create_reserva)
+                    }
                 }
             } catch (error) {
                 console.log("🚀 ~ file: Payment.vue:318 ~ validarCampos ~ error:", error)
+            }
 
+        },
+        async getLinkPay(data){
+            try {
+                const longpolling = await this.httpService.postRequest('api/v1/payment/longpolling', data)
+                if (!longpolling.error) {
+                    if(longpolling.data.status === 'ERROR'){
+                        this.errorPay = true
+                        if(longpolling.data.status_message){
+                            this.$toast.add({ severity: 'Error', summary: 'Error', detail: longpolling.data.status_message, life: 4000 });
+                        }
+                    }else if(longpolling.data.status === 'DECLINED'){
+                        this.declinedPay = true
+                        if(longpolling.data.status_message){
+                            this.$toast.add({ severity: 'Error', summary: 'Error', detail: longpolling.data.status_message, life: 4000 });
+                        }
+                    }else{
+                        return longpolling
+                    }
+                    
+                }else{
+                    return longpolling
+                }
+            } catch (error) {
+                console.log("🚀 ~ getLinkPay ~ error:", error);
             }
         },
-        async createPreBook(){
+        // async longpolling(data) {
+        //     try {
+        //         const longpolling = await this.httpService.postRequest('api/v1/payment/longpolling', data)
+        //         if (!longpolling.error) {
+        //             if(longpolling.data.status === 'ERROR'){
+        //                 this.errorPay = true
+        //             }else if(longpolling.data.status === 'DECLINED'){
+        //                 this.declinedPay = true
+        //             }else{
+        //                 return longpolling
+        //             }
+        //         }else{
+        //             this.$toast.add({ severity: 'Error', summary: 'Error', detail: 'Error al obtener el status de pago', life: 4000 });
+        //         }
+        //     } catch (error) {
+        //         console.log("🚀 ~ longpolling ~ error:", error);
+        //     }
+        // },
+        async longpolling(data) {
+            try {
+                const longpolling = await this.httpService.postRequest('api/v1/payment/longpolling', data);
+                if (!longpolling.error) {
+                    if (longpolling.data.status === 'ERROR') {
+                        this.errorPay = true;
+                    } else if (longpolling.data.status === 'DECLINED') {
+                        this.declinedPay = true;
+                    } else if (longpolling.data.status === 'PENDING') {
+                        await this.delay(3000); 
+                        await this.longpolling(data); 
+                    } else if( longpolling.data.status === 'APPROVED') {
+                         this.approvedPay = true
+                         this.invoicePaid()
+                    }
+                } else {
+                    this.$toast.add({ severity: 'error', summary: 'Error', detail: 'Error al obtener el estado de pago', life: 4000 });
+                }
+            } catch (error) {
+                console.log("🚀 ~ longpolling ~ error:", error);
+            }
+        },
+
+        // Función de espera (delay) para esperar un cierto tiempo antes de volver a realizar la solicitud
+        async delay(ms) {
+            return new Promise(resolve => setTimeout(resolve, ms));
+        },
+        async createPreBook() {
             try {
                 const create_prereserva = await this.httpService.postRequest('api/v1/clients/prebookRoute', this.$store.state.route_to_buy);
                 console.log("🚀 ~ file: Payment.vue:345 ~ createPreBook ~ create_prereserva:", create_prereserva)
@@ -429,9 +713,9 @@ export default {
                 this.current_client = client
                 if (this.route.is_prebook) {
                     this.priceTotalPreebook()
-                }else if(client.prebook === true && client.percentage){
+                } else if (client.prebook === true && client.percentage) {
                     this.price_total_after_book()
-                }else{
+                } else {
                     this.priceTotal()
                 }
             } catch (error) {

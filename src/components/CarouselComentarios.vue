@@ -1,7 +1,7 @@
 <template>
     <div class="card mt-0"
         :style="$vuetify.display.xs ? 'padding: 0.2rem !important; background-color: #EEE9D7;border: 0px; box-shadow: none !important;' : 'background-color: #EEE9D7;border: 0px; box-shadow: none !important;'">
-        <h3 style="text-align: center; color: #1F140F; text-transform: uppercase;  font-family: 'acumin', sans-serif;font-style: normal; font-weight: bold;">Comentarios</h3>
+        <h3 style="text-align: center; color: #231F20; text-transform: uppercase;  font-family: 'acumin', sans-serif;font-style: normal; font-weight: bold;">Comentarios</h3>
         <Carousel :value="comments" :numVisible="4" :numScroll="4" :responsiveOptions="responsiveOptions" style=" overflow: hidden;pointer-events: none !important;">
             <template #item="slotProps">
                 <div class="border-1 surface-border border-round m-2 text-center py-5 px-3 h-100"

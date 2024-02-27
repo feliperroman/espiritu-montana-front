@@ -8,7 +8,7 @@
 
                     </div>
                     <h3 class="mb-8 mt-0"
-                        style="text-align: center; text-transform: uppercase; color: #1F140F; font-family: 'acumin', sans-serif;font-style: normal; font-weight: bold;">
+                        style="text-align: center; text-transform: uppercase; color: #231F20; font-family: 'acumin', sans-serif;font-style: normal; font-weight: bold;">
                         Descubre la libertad sobre ruedas </h3>
                     <v-row class="mt-10 mb-5">
                         <v-col cols="12" xl="3" lg="4" md="4" sm="12" xs="12">
@@ -51,12 +51,12 @@
             <div class="mt-0 container card mb-0 "
                 :style="$vuetify.display.xs ? 'background-color: #EEE9D7;padding: 0.6rem;border: 0px; box-shadow: none !important;' : 'background-color: #EEE9D7; border: 0px; box-shadow: none !important;'">
                 <div>
-                    <h3 class="mb-2 mt-0" style="text-align: left; text-transform: uppercase; color: #1F140F; font-family: 'acumin', sans-serif;font-style: normal; font-weight: bold;">Encuentra tu
+                    <h3 class="mb-2 mt-0" style="text-align: left; text-transform: uppercase; color: #231F20; font-family: 'acumin', sans-serif;font-style: normal; font-weight: bold;">Encuentra tu
                         ruta ideal</h3>
                     <v-row class="mt-0 mb-0">
                         <v-col cols="12" xl="3" lg="3" md="3" sm="12" xs="12">
                             <div class="ml-2 mr-2">
-                                <v-select v-model="filterMonth" variant="underlined" color="#1F140F" style="color: #1F140F"
+                                <v-select v-model="filterMonth" variant="underlined" color="#231F20" style="color: #231F20"
                                     label="Selecciona un mes" item-title="name" item-value="value"
                                     :items="months"></v-select>
 
@@ -65,14 +65,14 @@
                         <v-col v-if="filterMonth && categoriesSelect?.length > 0" cols="12" xl="3" lg="3" md="3" sm="12"
                             xs="12">
                             <div class="ml-2 mr-2">
-                                <v-select v-model="filterCategories" variant="underlined" color="#1F140F"
-                                    style="color: #1F140F" label="Categoría" :items="categoriesSelect"></v-select>
+                                <v-select v-model="filterCategories" variant="underlined" color="#231F20"
+                                    style="color: #231F20" label="Categoría" :items="categoriesSelect"></v-select>
                             </div>
                         </v-col>
                         <v-col v-if="filterCategories && locationsSelect?.length > 0" cols="12" xl="3" lg="3" md="3" sm="12"
                             xs="12">
                             <div class="ml-2 mr-2">
-                                <v-select v-model="filterPlace" variant="underlined" color="#1F140F" style="color: #1F140F"
+                                <v-select v-model="filterPlace" variant="underlined" color="#231F20" style="color: #231F20"
                                     label="Locación" :items="locationsSelect" item-title="location"
                                     item-value="_id"></v-select>
                             </div>
@@ -97,11 +97,11 @@
                 <div class=""
                     :style="$vuetify.display.xs ? 'padding: 1rem; ' : 'display: flex; justify-content: space-between;'">
                     <div>
-                        <h3 class="mb-2" style="text-align: left; text-transform: uppercase; color: #1F140F;  font-family: 'acumin', sans-serif;font-style: normal; font-weight: bold;">¡Toda aventura
+                        <h3 class="mb-2" style="text-align: left; text-transform: uppercase; color: #231F20;  font-family: 'acumin', sans-serif;font-style: normal; font-weight: bold;">¡Toda aventura
                             comienza con un SI!
                         </h3>
                     </div>
-                    <div style="color: #1F140F; display: flex; ">
+                    <div style="color: #231F20; display: flex; ">
                         <h5 class="mr-2 mt-0" style=" font-family: 'acumin', sans-serif;font-style: normal; font-weight: 400;">síguenos en: </h5>
                         <v-icon @click="openWindow('https://www.instagram.com/espiritu.montana')" class="ml-1 mr-1 mt-1"
                             style="float: right;">pi pi-instagram</v-icon>
@@ -110,7 +110,7 @@
                             style="float: right;">pi pi-youtube</v-icon>
                     </div>
                 </div>
-                <div class="line-1  mb-9" style=" height: 1px; background: #1F140F;"></div>
+                <div class="line-1  mb-9" style=" height: 1px; background: #231F20;"></div>
                 <v-row no-gutters class="mt-5">
                     <v-col cols="12" xl="6" lg="6" md="6" sm="12" xs="12">
                         <Carousel :circular="true" :autoplayInterval="3000" class="mt-5" :value="imagesIg" :numVisible="2"
@@ -139,25 +139,25 @@
                         </Carousel>
                     </v-col>
                 </v-row>
-                <div class="line-1 mt-8" style=" height: 1px; background: #1F140F;"></div>
+                <div class="line-1 mt-8" style=" height: 1px; background: #231F20;"></div>
             </div>
             <div class="mt-6" id="carousel_setion">
                 <CarouselComentarios></CarouselComentarios>
             </div>
-            <h3 style="text-align: center;  color: #1F140F;  font-family: 'acumin', sans-serif;font-style: normal; font-weight: bold; text-transform: uppercase;">Experiencias</h3>
+            <h3 style="text-align: center;  color: #231F20;  font-family: 'acumin', sans-serif;font-style: normal; font-weight: bold; text-transform: uppercase;">Experiencias</h3>
             <v-row class="mt-4  mb-0 " no-gutters >
                 <v-col cols="12">
                     <div class="card " style="background-color:  #EEE9D7;border: 0px; box-shadow: none !important; ">
                         <v-row>
                             <v-col cols="12" xl="6" lg="6" md="12" sm="12" xs="12">
-                                <div class="mt-2 " style=" color: #1F140F;">
+                                <div class="mt-2 " style=" color: #231F20;">
                                     <div class="py-4" style="padding: 1rem;">
-                                        <h3 style="text-transform: uppercase; color: #1F140F;  font-family: 'acumin', sans-serif;font-style: normal; font-weight: bold;" >Grupales</h3>
-                                        <h5 style=" color: #1F140F;  font-family: 'acumin', sans-serif;font-style: normal; ">La magia de nuestras montañas en Bicicleta: Aventuras Grupales Inolvidables</h5>
+                                        <h3 style="text-transform: uppercase; color: #231F20;  font-family: 'acumin', sans-serif;font-style: normal; font-weight: bold;" >Grupales</h3>
+                                        <h5 style=" color: #231F20;  font-family: 'acumin', sans-serif;font-style: normal; ">La magia de nuestras montañas en Bicicleta: Aventuras Grupales Inolvidables</h5>
                                         <img v-if="$vuetify.display.xs || $vuetify.display.sm"
                                             :class="$vuetify.display.lg ? 'mt-1' : 'mb-4'" alt="user header" :src="grupales"
                                             style="object-fit: cover; width: 100%; height: auto; border-radius: 20px;" />
-                                        <p style=" color: #1F140F;  font-family: 'acumin', sans-serif;font-style: normal; ">
+                                        <p style=" color: #231F20;  font-family: 'acumin', sans-serif;font-style: normal; ">
                                             En Espíritu de Montaña, ofrecemos experiencias grupales únicas para todos
                                             aquellos que deseen explorar y disfrutar de las majestuosas montañas de
                                             Antioquia, Colombia y destinos internacionales en bicicleta de Montaña. Nuestras
@@ -193,13 +193,13 @@
                             <v-col cols="12" xl="6" lg="6" md="12" sm="12" xs="12">
                                 <div class="mt-2 text-right" style="color: white">
                                     <div class="py-4" style="padding: 1rem;">
-                                        <h3 style="text-transform: uppercase; color: #1F140F;  font-family: 'acumin', sans-serif;font-style: normal; font-weight: bold;">Empresariales</h3>
-                                        <h5 style=" color: #1F140F;  font-family: 'acumin', sans-serif;font-style: normal; ">Team Building y Aventuras Corporativas: Ciclomontañismo para Empresas</h5>
+                                        <h3 style="text-transform: uppercase; color: #231F20;  font-family: 'acumin', sans-serif;font-style: normal; font-weight: bold;">Empresariales</h3>
+                                        <h5 style=" color: #231F20;  font-family: 'acumin', sans-serif;font-style: normal; ">Team Building y Aventuras Corporativas: Ciclomontañismo para Empresas</h5>
                                         <img v-if="$vuetify.display.xs || $vuetify.display.sm"
                                             :class="$vuetify.display.lg ? 'mt-1' : 'mb-4'" alt="user header"
                                             :src="corporativos"
                                             style="object-fit: cover; width: 100%; height: auto; border-radius: 20px;" />
-                                        <p style=" color: #1F140F;  font-family: 'acumin', sans-serif;font-style: normal; ">
+                                        <p style=" color: #231F20;  font-family: 'acumin', sans-serif;font-style: normal; ">
                                             En Espíritu de Montaña, entendemos la importancia de fortalecer los lazos de
                                             equipo y ofrecemos experiencias empresariales a través del ciclomontañismo.
                                             Nuestras actividades están especialmente diseñadas para empresas que buscan
@@ -222,14 +222,14 @@
                             <v-col cols="12" xl="6" lg="6" md="12" sm="12" xs="12">
                                 <div class="mt-2" style="color: white">
                                     <div class="py-4" style="padding: 1rem;">
-                                        <h3 style="text-transform: uppercase; color: #1F140F;  font-family: 'acumin', sans-serif;font-style: normal; font-weight: bold;">Público Extranjero</h3>
-                                        <h5  style=" color: #1F140F;  font-family: 'acumin', sans-serif;font-style: normal; ">Explora Medellín y Colombia: Tours de Ciclomontañismo para Viajeros
+                                        <h3 style="text-transform: uppercase; color: #231F20;  font-family: 'acumin', sans-serif;font-style: normal; font-weight: bold;">Público Extranjero</h3>
+                                        <h5  style=" color: #231F20;  font-family: 'acumin', sans-serif;font-style: normal; ">Explora Medellín y Colombia: Tours de Ciclomontañismo para Viajeros
                                             Internacionales</h5>
                                         <img v-if="$vuetify.display.xs || $vuetify.display.sm"
                                             :class="$vuetify.display.lg ? 'mt-1' : 'mb-4'" alt="user header"
                                             :src="extranjeros"
                                             style="object-fit: cover; width: 100%; height: auto; border-radius: 20px;" />
-                                        <p  style=" color: #1F140F;  font-family: 'acumin', sans-serif;font-style: normal; ">
+                                        <p  style=" color: #231F20;  font-family: 'acumin', sans-serif;font-style: normal; ">
                                             Para los viajeros internacionales en Medellín que buscan una experiencia
                                             extraordinaria, Espíritu de Montaña ofrece tours de ciclomontañismo por las
                                             espectaculares montañas de Antioquia y Colombia. Estas aventuras están diseñadas
@@ -488,20 +488,20 @@ export default {
 } */
 .cards-dash {
     background: rgb(32, 58, 51);
-    background: linear-gradient(177deg, rgba(32, 58, 51, 1) 15%, rgba(191, 94, 64, 1) 85%);
+    /* background: linear-gradient(177deg, rgba(32, 58, 51, 1) 15%, rgba(191, 94, 64, 1) 85%); */
     color: #EEE9D7;
 }
 
 .cards-dash1 {
     background: rgb(32, 58, 51);
-    background: linear-gradient(177deg, rgba(32, 58, 51, 1) 15%, rgba(191, 94, 64, 1) 85%);
+    /* background: linear-gradient(177deg, rgba(32, 58, 51, 1) 15%, rgba(191, 94, 64, 1) 85%); */
     color: #EEE9D7;
 
 }
 
 .cards-dash2 {
     background: rgb(32, 58, 51);
-    background: linear-gradient(177deg, rgba(32, 58, 51, 1) 15%, rgba(191, 94, 64, 1) 85%);
+    /* background: linear-gradient(177deg, rgba(32, 58, 51, 1) 15%, rgba(191, 94, 64, 1) 85%); */
     color: #EEE9D7;
 
 }

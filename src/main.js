@@ -116,7 +116,7 @@ import store from './store';
 
 //AXIOS CONFIG, HEADERS DEFAULT 
 
-axios.defaults.baseURL = import.meta.env.VITE_RUTA_BACKEND;
+axios.defaults.baseURL = import.meta.env.DEV ? import.meta.env.VITE_RUTA_LOCAL : import.meta.env.VITE_RUTA_BACKEND;
 
 
 const app = createApp(AppWrapper);

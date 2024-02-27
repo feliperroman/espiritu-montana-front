@@ -7,7 +7,7 @@
                     aria-label="Cargando" />
                 <br>
             </div>
-            <h3 class="mb-9" style="text-align: center; color: #1F140F; text-transform: uppercase;font-family: 'acumin', sans-serif;">Galería
+            <h3 class="mb-9" style="text-align: center; color: #231F20; text-transform: uppercase;font-family: 'acumin', sans-serif;">Galería
                 Espirítu de Montaña</h3>
             <v-row>
                 <v-col cols="12" lg="3" xl="4" md="4" sm="6" xs="12" v-for="(image, index) of all_images" :index="index">

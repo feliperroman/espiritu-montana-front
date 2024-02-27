@@ -1,7 +1,7 @@
 <template>
     <div>
         <div id="seccion1"></div>
-        <div class="card mt-0" style="margin: 0.5rem; background-color: #1f140f; color: #eee9d7">
+        <div class="card mt-0" style="margin: 0.5rem; background-color: #231F20; color: #eee9d7">
             <Button v-if="!$vuetify.display.xs && !$vuetify.display.sm" icon="pi pi-arrow-circle-left"
                 class="p-button-rounded  p-button-text" v-tooltip.top="'Regresar'" @click="$router.push('/rutas')"
                 style="color: #BF5E40; float: right;" />
@@ -119,7 +119,7 @@
             <div class="mt-0 text-center" :style="$vuetify.display.xs ? '' : 'margin: 1%'">
                 <div  style="font-family: 'acumin', sans-serif;font-style: normal; font-weight: normal;"
                     :style="$vuetify.display.xs ? 'text-align: center; margin-bottom: 3%; margin-top: 2%' : 'display: flex; justify-content: space-between;'">
-                    <h4 class="mt-0 " style="color: #1F140F"><strong>{{ selectedPackage.title ? selectedPackage.title.toUpperCase() : 'Sin título'
+                    <h4 class="mt-0 " style="color: #231F20"><strong>{{ selectedPackage.title ? selectedPackage.title.toUpperCase() : 'Sin título'
                     }}</strong> </h4>
                     <Tag  v-if="!$vuetify.display.xs" class="ml-2  " :value="selectedPackage.price ? 'INVERSIÓN COP $' +
                         selectedPackage.price.toLocaleString() : ''" :severity="'success'"
@@ -132,7 +132,7 @@
                 </div>
                 <div style="font-family: 'acumin', sans-serif;font-style: normal; font-weight: normal;" v-if="route.prebook"
                     :style="$vuetify.display.xs ? 'text-align: center; margin-bottom: 8%' : 'display: flex; justify-content: space-between;'">
-                    <h5 class="mt-0 " style="color: #1F140F"><strong>{{ 'PRE RESERVA' + ' ' + route.percentage_prebook + '%' }}</strong> </h5>
+                    <h5 class="mt-0 " style="color: #231F20"><strong>{{ 'PRE RESERVA' + ' ' + route.percentage_prebook + '%' }}</strong> </h5>
                     <Tag  class="ml-2  " :value="selectedPackage.price ? 'INVERSIÓN COP $' +
                         calculatePrebook().toLocaleString() : ''" :severity="'success'"
                         style="height: 5vh;  font-size: 3vh;background-color: #BF5E40; font-family: 'acumin', sans-serif;font-style: normal; font-weight: normal;" />
@@ -143,7 +143,7 @@
                     {{ selectedPackage.description ? selectedPackage.description : 'Sin descripción' }}
                 </p>
                 <div class="ml-1 mr-1 mb-3 ">
-                    <p  style="color: #1F140F; font-family: 'acumin', sans-serif; font-style: normal; font-weight: bold;" class="text-left font-bold mt-0 mb-0"
+                    <p  style="color: #231F20; font-family: 'acumin', sans-serif; font-style: normal; font-weight: bold;" class="text-left font-bold mt-0 mb-0"
                         :style="$vuetify.display.xs ? 'text-aling:center; display: flex; justify-content: center; margin-bottom: 2% !important' : ''">
                         El paquete incluye:</p>
                     <span style=" font-family: 'acumin', sans-serif;" v-for="(item, index) of selectedPackage.includes" class="">{{ item ? (index + 1) !==
@@ -249,6 +249,7 @@
                     <div>
                         <Button label="Finalizar" :class=" $vuetify.display.xs ? '' : 'mt-2 ml-2 mr-2'" @click="validarCampos(reserva, route)"
                             style="color: white; background-color: #BF5E40; border: 1px solid #BF5E40;" />
+                          
                     </div>
                 </div>
                 <div class="mt-3" v-if="client_exist === true">
@@ -265,6 +266,11 @@
                     <div>
                         <Button label="Finalizar" :class=" $vuetify.display.xs ? '' : 'mt-2 ml-2 mr-2'" @click="validateClientFlieds(client)"
                             style="color: white; background-color: #BF5E40 ; border: 1px solid #BF5E40;" />
+                            <v-progress-linear v-if="loadingProgress"
+                                    indeterminate
+                                    color="#203a33" height="15" striped class="mt-2">
+                                 
+                                </v-progress-linear>
                     </div>
                 </div>
 
@@ -405,7 +411,8 @@ export default {
             dialogCantidadReservas: false,
             dialogAddReserva: false,
             is_prebook: null,
-            no_show_btn: null
+            no_show_btn: null,
+            loadingProgress: false
 
         }
     },
@@ -520,6 +527,7 @@ export default {
                             if (result.length > 0) {
                                 data_to_send = {
                                     client: {
+                                        _id: validateClient.data._id,
                                         email: validateClient.data.email,
                                         document: validateClient.data.document,
                                         name: validateClient.data.name,
@@ -539,6 +547,7 @@ export default {
                         } else {
                             data_to_send = {
                                 client: {
+                                    _id: validateClient.data._id,
                                     email: validateClient.data.email,
                                     document: validateClient.data.document,
                                     name: validateClient.data.name,
@@ -588,7 +597,7 @@ export default {
                             let result = paquetes.filter(pa => pa.title === this.selectedPackage.title)
                             if (result.length > 0) {
                                 data_to_send = {
-                                    client: reserva,
+                                    client: {_id: create_client.data._id, ...reserva},
                                     route: ruta,
                                     package: result[0],
 
@@ -598,7 +607,7 @@ export default {
                             }
                         } else {
                             data_to_send = {
-                                client: reserva,
+                                client: {_id: create_client.data._id, ...reserva},
                                 route: ruta,
                             }
                         }
@@ -647,10 +656,13 @@ export default {
         },
         async validateClientFlieds(cliente) {
             try {
+                this.loadingProgress = true
                 const validateClient = await this.httpService.postRequest('api/v1/dashboard/validateClient', { ...cliente, route_id: this.route._id });
                 if (validateClient.error) {
+                    this.loadingProgress = false
                     this.$toast.add({ severity: 'error', summary: 'Error', detail: validateClient.message, life: 4000 });
                 } else if (!validateClient.error && !validateClient.data) {
+                    this.loadingProgress = false
                     this.$toast.add({ severity: 'info', summary: 'Info', detail: validateClient.message, life: 4000 });
                 } else {
                     // this.dialogReservar = false
@@ -661,6 +673,8 @@ export default {
                         this.no_show_btn = false
                     }
                     this.dialogCantidadReservas = true
+                    this.loadingProgress = false
+
                 }
             } catch (error) {
                 console.log("validateClientFlieds ~ error:", error)

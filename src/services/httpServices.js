@@ -38,9 +38,7 @@ export default class MakeRequestService {
             // headers: {
             //     token
             // },
-            params: {
-                params
-            }
+            params
         }).catch((error) => {
             return error
         });

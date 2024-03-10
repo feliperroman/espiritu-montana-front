@@ -133,7 +133,7 @@ export default {
             try {
                 const is_valid = this.validateClient(new_client);
                 if (is_valid) {
-                    const create_client = await this.httpService.postRequest('api/v1/clients/create', new_client)
+                    const create_client = await this.httpService.postRequest('clients/create', new_client)
                     if (create_client.error) {
                         this.$toast.add({ severity: 'error', summary: 'Error', detail: create_client.message, life: 4000 });
                     } else if (!create_client.error && !create_client.data) {
@@ -226,7 +226,7 @@ export default {
             try {
                 const fd = new FormData();
                 fd.append('image', image, image.name)
-                const save_img = await this.httpService.postRequestFormDataA('api/v1/admin/routeImg')
+                const save_img = await this.httpService.postRequestFormDataA('admin/routeImg')
 
             } catch (error) {
                 console.log("saveImage ~ error:", error)

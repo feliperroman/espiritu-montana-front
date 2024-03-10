@@ -540,7 +540,7 @@ export default {
         },
         async getRecentRoute() {
             try {
-                const get_routes = await this.httpService.getRequest('api/v1/dashboard/getRecentRoutes')
+                const get_routes = await this.httpService.getRequest('dashboard/getRecentRoutes')
                 if (get_routes.error) {
                     this.$toast.add({ severity: 'error', summary: 'Error', detail: get_routes.message, life: 4000 });
                 } else if (!get_routes.error && !get_routes.data) {
@@ -588,7 +588,7 @@ export default {
         },
         async validateClientFlieds(cliente) {
             try {
-                const validateClient = await this.httpService.postRequest('api/v1/dashboard/validateClient', cliente);
+                const validateClient = await this.httpService.postRequest('dashboard/validateClient', cliente);
                 if (validateClient.error) {
                     this.$toast.add({ severity: 'error', summary: 'Error', detail: validateClient.message, life: 4000 });
                 } else if (!validateClient.error && !validateClient.data) {
@@ -607,7 +607,7 @@ export default {
                 if (!cliente && !ruta) {
                     this.$toast.add({ severity: 'error', summary: 'Error', detail: `Datos personales o ruta seleccionada no existe`, life: 4000 });
                 } else {
-                    const validateClient = await this.httpService.postRequest('api/v1/dashboard/validateClient', cliente);
+                    const validateClient = await this.httpService.postRequest('dashboard/validateClient', cliente);
                     if (validateClient.error) {
                         this.$toast.add({ severity: 'error', summary: 'Error', detail: validateClient.message, life: 4000 });
                     } else if (!validateClient.error && !validateClient.data) {
@@ -672,7 +672,7 @@ export default {
                 if (!reserva && !ruta) {
                     this.$toast.add({ severity: 'error', summary: 'Error', detail: `Datos personales o ruta seleccionada no existe`, life: 4000 });
                 } else {
-                    const create_client = await this.httpService.postRequest('api/v1/clients/create', reserva)
+                    const create_client = await this.httpService.postRequest('clients/create', reserva)
                     if (create_client.error) {
                         this.$toast.add({ severity: 'error', summary: 'Error', detail: create_client.message, life: 4000 });
                     } else if (!create_client.error && !create_client.data) {
@@ -710,7 +710,7 @@ export default {
                     }
 
 
-                    // const create_reserva = await this.httpService.postRequest('api/v1/dashboard/createPrebookedNew', data_to_send)
+                    // const create_reserva = await this.httpService.postRequest('dashboard/createPrebookedNew', data_to_send)
                     // if (create_reserva.error) {
                     //     this.$toast.add({ severity: 'error', summary: 'Error', detail: create_reserva.message, life: 4000 });
                     // } else if (!create_reserva.error && !create_reserva.data) {

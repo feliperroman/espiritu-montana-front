@@ -513,7 +513,7 @@ export default {
                 if (!cliente && !ruta) {
                     this.$toast.add({ severity: 'error', summary: 'Error', detail: `Datos personales o ruta seleccionada no existe`, life: 4000 });
                 } else {
-                    const validateClient = await this.httpService.postRequest('api/v1/dashboard/validateClient', { ...cliente, route_id: ruta._id });
+                    const validateClient = await this.httpService.postRequest('dashboard/validateClient', { ...cliente, route_id: ruta._id });
                     if (validateClient.error) {
                         this.$toast.add({ severity: 'error', summary: 'Error', detail: validateClient.message, life: 4000 });
                     } else if (!validateClient.error && !validateClient.data) {
@@ -584,7 +584,7 @@ export default {
                 if (!reserva && !ruta) {
                     this.$toast.add({ severity: 'error', summary: 'Error', detail: `Datos personales o ruta seleccionada no existe`, life: 4000 });
                 } else {
-                    const create_client = await this.httpService.postRequest('api/v1/clients/create', reserva)
+                    const create_client = await this.httpService.postRequest('clients/create', reserva)
                     if (create_client.error) {
                         this.$toast.add({ severity: 'error', summary: 'Error', detail: create_client.message, life: 4000 });
                     } else if (!create_client.error && !create_client.data) {
@@ -657,7 +657,7 @@ export default {
         async validateClientFlieds(cliente) {
             try {
                 this.loadingProgress = true
-                const validateClient = await this.httpService.postRequest('api/v1/dashboard/validateClient', { ...cliente, route_id: this.route._id });
+                const validateClient = await this.httpService.postRequest('dashboard/validateClient', { ...cliente, route_id: this.route._id });
                 if (validateClient.error) {
                     this.loadingProgress = false
                     this.$toast.add({ severity: 'error', summary: 'Error', detail: validateClient.message, life: 4000 });

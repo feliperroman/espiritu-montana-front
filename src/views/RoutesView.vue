@@ -224,7 +224,7 @@ export default {
         },
         async getAllRoutes() {
             try {
-                const get_routes = await this.httpService.getRequest('api/v1/routes/getAll')
+                const get_routes = await this.httpService.getRequest('routes/getAll')
                 if (get_routes.error) {
                     this.$toast.add({ severity: 'error', summary: 'Error', detail: get_routes.message, life: 4000 });
                 } else if (!get_routes.error && !get_routes.data) {

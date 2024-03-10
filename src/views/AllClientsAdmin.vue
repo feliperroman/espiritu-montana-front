@@ -272,7 +272,7 @@ export default {
         },
         async getrouteprebook(){
             try {
-                const get_routes= await this.httpService.getRequestA('api/v1/routes/getAllPrebook')
+                const get_routes= await this.httpService.getRequestA('routes/getAllPrebook')
                 if (!get_routes.error && get_routes.data) {
                     this.routes_prebook = get_routes.data
                 }
@@ -353,7 +353,7 @@ export default {
         },
         async getClients() {
             try {
-                const get_clients = await this.httpService.getRequestA('api/v1/clients/getAll')
+                const get_clients = await this.httpService.getRequestA('clients/getAll')
                 if (!get_clients.error && get_clients.data) {
                     this.clients = get_clients.data
                 }
@@ -375,7 +375,7 @@ export default {
             try {
                 const is_valid = this.validateClient(client)
                 if (is_valid) {
-                    const update_client = await this.httpService.postRequestA('api/v1/clients/update', client)
+                    const update_client = await this.httpService.postRequestA('clients/update', client)
                     if (update_client.error) {
                         this.$toast.add({ severity: 'error', summary: 'Error', detail: update_client.message, life: 4000 });
                     } else if (!update_client.error && !update_client.data) {
@@ -397,7 +397,7 @@ export default {
                     ...client,
                     status: 'inactive'
                 }
-                const update_client = await this.httpService.postRequestA('api/v1/clients/update', inactive_client)
+                const update_client = await this.httpService.postRequestA('clients/update', inactive_client)
                 if (update_client.error) {
                     console.log("update_client:", update_client)
                     this.$toast.add({ severity: 'error', summary: 'Error', detail: update_client.message, life: 4000 });
@@ -464,7 +464,7 @@ export default {
             try {
                 if (client) {
                     const client_id = client._id
-                    const find_bookings = await this.httpService.postRequestA('api/v1/users/seeBookings', { client_id: client_id })
+                    const find_bookings = await this.httpService.postRequestA('users/seeBookings', { client_id: client_id })
                     console.log("find_bookings:", find_bookings)
                     if (find_bookings.error) {
                         console.log("find_bookings error:", find_bookings)
@@ -487,7 +487,7 @@ export default {
                 if (client) {
                     console.log("🚀 ~ file: AllClientsAdmin.vue:372 ~ showRealprebookings ~ client:", client)
                     const client_id = client._id
-                    const find_bookings = await this.httpService.postRequestA('api/v1/users/preseeBookings', { client_id: client_id })
+                    const find_bookings = await this.httpService.postRequestA('users/preseeBookings', { client_id: client_id })
                     if (find_bookings.error) {
                         console.log("find_bookings error:", find_bookings)
                         this.$toast.add({ severity: 'error', summary: 'Error', detail: find_bookings.message, life: 4000 });
@@ -509,7 +509,7 @@ export default {
                 if (client) {
                     console.log("🚀 ~ file: AllClientsAdmin.vue:372 ~ showRealprebookings ~ client:", client)
                     const client_id = client._id
-                    const find_bookings = await this.httpService.postRequestA('api/v1/users/confirmPrebook', { client_id: client_id, route_id: route })
+                    const find_bookings = await this.httpService.postRequestA('users/confirmPrebook', { client_id: client_id, route_id: route })
                     if (find_bookings.error) {
                         console.log("find_bookings error:", find_bookings)
                         this.$toast.add({ severity: 'error', summary: 'Error', detail: find_bookings.message, life: 4000 });

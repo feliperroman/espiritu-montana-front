@@ -333,7 +333,7 @@ export default {
         async deleteRoute(id){
             try {
                 this.loader = true
-                const update_route = await this.httpService.postRequestA('api/v1/routes/delete', {route: id})
+                const update_route = await this.httpService.postRequestA('routes/delete', {route: id})
                 if (update_route.error) {
                         this.$toast.add({ severity: 'error', summary: 'Error', detail: 'Ha ocurrido un error al actualizar la ruta, consultar con desarrollador', life: 4000 });
                     } else if (!update_route.error && !update_route.data) {
@@ -370,7 +370,7 @@ export default {
                         percentage_prebook: route.percentage_prebook,
                         category: route.category,
                     }
-                    const update_route = await this.httpService.postRequestA('api/v1/routes/update', new_route)
+                    const update_route = await this.httpService.postRequestA('routes/update', new_route)
                     if (update_route.error) {
                         this.$toast.add({ severity: 'error', summary: 'Error', detail: 'Ha ocurrido un error al actualizar la ruta, consultar con desarrollador', life: 4000 });
                     } else if (!update_route.error && !update_route.data) {
@@ -723,7 +723,7 @@ export default {
         },
         async getAllRoutes() {
             try {
-                const get_all = await this.httpService.getRequestA('api/v1/users/getAllRoutes');
+                const get_all = await this.httpService.getRequestA('users/getAllRoutes');
                 this.routes = get_all.data
             } catch (error) {
                 console.log("getAllRoutes ~ error:", error);

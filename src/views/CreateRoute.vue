@@ -308,7 +308,7 @@ export default {
                         percentage_prebook: route.percentage_prebook,
                         category: route.category,
                     }
-                    const create_route = await this.httpService.postRequestA('api/v1/routes/create', new_route)
+                    const create_route = await this.httpService.postRequestA('routes/create', new_route)
                     if (create_route.error) {
                         this.$toast.add({ severity: 'error', summary: 'Error', detail: 'Ha ocurrido un error al crear la ruta, consultar con desarrollador', life: 4000 });
                     } else if (!create_route.error && !create_route.data) {
@@ -322,7 +322,7 @@ export default {
                                 all_images.append('images[]', image)
                             });
                             all_images.append('id_route', route._id)
-                            await this.httpService.postRequestFormDataA('api/v1/routes/images', all_images)
+                            await this.httpService.postRequestFormDataA('routes/images', all_images)
                         }
                     }
                 }
@@ -415,7 +415,7 @@ export default {
             try {
                 const fd = new FormData();
                 fd.append('image', image, image.name)
-                const save_img = await this.httpService.postRequestFormDataA('api/v1/admin/routeImg')
+                const save_img = await this.httpService.postRequestFormDataA('admin/routeImg')
 
             } catch (error) {
                 console.log("saveImage ~ error:", error)

@@ -230,7 +230,7 @@ export default {
         },
         async getClients() {
             try {
-                const get_clients = await this.httpService.getRequestA('api/v1/clients/getAllPrebook')
+                const get_clients = await this.httpService.getRequestA('clients/getAllPrebook')
                 if (!get_clients.error && get_clients.data) {
                     this.clients = get_clients.data
                 }
@@ -252,7 +252,7 @@ export default {
             try {
                 const is_valid = this.validateClient(client)
                 if (is_valid) {
-                    const update_client = await this.httpService.postRequestA('api/v1/clients/update', client)
+                    const update_client = await this.httpService.postRequestA('clients/update', client)
                     if (update_client.error) {
                         console.log("update_client:", update_client)
                         this.$toast.add({ severity: 'error', summary: 'Error', detail: update_client.message, life: 4000 });
@@ -275,7 +275,7 @@ export default {
                     ...client,
                     status: 'inactive'
                 }
-                const update_client = await this.httpService.postRequestA('api/v1/clients/update', inactive_client)
+                const update_client = await this.httpService.postRequestA('clients/update', inactive_client)
                 if (update_client.error) {
                     console.log("update_client:", update_client)
                     this.$toast.add({ severity: 'error', summary: 'Error', detail: update_client.message, life: 4000 });
@@ -342,7 +342,7 @@ export default {
             try {
                 if (client) {
                     const client_id = client._id
-                    const find_bookings = await this.httpService.postRequestA('api/v1/users/seeBookings', { client_id: client_id })
+                    const find_bookings = await this.httpService.postRequestA('users/seeBookings', { client_id: client_id })
                     console.log("find_bookings:", find_bookings)
                     if (find_bookings.error) {
                         console.log("find_bookings error:", find_bookings)

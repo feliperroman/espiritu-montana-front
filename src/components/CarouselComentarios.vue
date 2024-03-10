@@ -72,7 +72,7 @@ export default {
         },
         async getAllComments() {
             try {
-                const get_comments = await this.httpService.getRequest('api/v1/dashboard/comments')
+                const get_comments = await this.httpService.getRequest('dashboard/comments')
                 if (get_comments.error) {
                     this.$toast.add({ severity: 'error', summary: 'Error', detail: get_comments.message, life: 4000 });
                     let comments = this.completarArray([])

@@ -112,7 +112,7 @@ export default {
                         "email": email,
                         "password": password
                     }
-                    const result_login = await this.httpService.postRequest('api/v1/auth/login', data_login)
+                    const result_login = await this.httpService.postRequest('auth/login', data_login)
                     if (result_login.error) {
                         this.$toast.add({ severity: 'error', summary: 'Error', detail: result_login.message, life: 4000  });
                     } else {

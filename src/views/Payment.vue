@@ -420,8 +420,8 @@ export default {
     methods: {
         async invoicePaid(){
             try {
-                const invoice_paid = await this.httpService.postRequest('api/v1/clients/updateInvoice', this.invoice );
-                create_reserva = await this.httpService.postRequest('api/v1/clients/bookRoute', this.$store.state.route_to_buy);
+                const invoice_paid = await this.httpService.postRequest('clients/updateInvoice', this.invoice );
+                create_reserva = await this.httpService.postRequest('clients/bookRoute', this.$store.state.route_to_buy);
             } catch (error) {
                 console.log(" invoicePaid ~ error:", error);
             }
@@ -455,7 +455,7 @@ export default {
         },
         async getTokenAcceptance() {
             try {
-                const get_token = await this.httpService.getRequestQuery('api/v1/payment/token_prefirmado', { test: false });
+                const get_token = await this.httpService.getRequestQuery(' payment/token_prefirmado', { test: false });
                 if (get_token.error || !get_token.data) {
                     this.$toast.add({ severity: 'error', summary: 'Error', detail: get_token.message, life: 4000 });
                 } else {
@@ -470,7 +470,7 @@ export default {
         },
         async getFinancialInstitutions(token_acceptance) {
             try {
-                const get_financial_institutions = await this.httpService.getRequestQuery('api/v1/payment/financial_institutions', { test: false, token_acceptance: token_acceptance });
+                const get_financial_institutions = await this.httpService.getRequestQuery(' payment/financial_institutions', { test: false, token_acceptance: token_acceptance });
                 if (get_financial_institutions.error || !get_financial_institutions.data) {
                     this.$toast.add({ severity: 'error', summary: 'Error', detail: get_financial_institutions.message, life: 4000 });
                 } else {
@@ -482,7 +482,7 @@ export default {
         },
         async createInvoice(client, route, more_books) {
             try {
-                const create_invoice = await this.httpService.postRequest('api/v1/clients/createInvoice', { client, route, more_books });
+                const create_invoice = await this.httpService.postRequest('clients/createInvoice', { client, route, more_books });
                 if(!create_invoice.error){
                     this.invoice = create_invoice.data
                 }
@@ -541,7 +541,7 @@ export default {
                                 "full_name": data_fields_pse.name
                             }
                         }
-                        const generate_link = await this.httpService.postRequest('api/v1/payment/pay', data_pse)
+                        const generate_link = await this.httpService.postRequest('payment/pay', data_pse)
                         if (generate_link.data.data) {
                             this.loading= true
                             let id = generate_link.data.data.id
@@ -574,7 +574,7 @@ export default {
                             }
                         }
                         
-                        // const create_reserva = await this.httpService.postRequest('api/v1/clients/bookRoute', this.$store.state.route_to_buy);
+                        // const create_reserva = await this.httpService.postRequest('clients/bookRoute', this.$store.state.route_to_buy);
                         // console.log("validarCampos ~ create_reserva:", create_reserva)
                     // }
                 }
@@ -585,7 +585,7 @@ export default {
         },
         async getLinkPay(data){
             try {
-                const longpolling = await this.httpService.postRequest('api/v1/payment/longpolling', data)
+                const longpolling = await this.httpService.postRequest('payment/longpolling', data)
                 if (!longpolling.error) {
                     if(longpolling.data.status === 'ERROR'){
                         this.errorPay = true
@@ -610,7 +610,7 @@ export default {
         },
         // async longpolling(data) {
         //     try {
-        //         const longpolling = await this.httpService.postRequest('api/v1/payment/longpolling', data)
+        //         const longpolling = await this.httpService.postRequest('payment/longpolling', data)
         //         if (!longpolling.error) {
         //             if(longpolling.data.status === 'ERROR'){
         //                 this.errorPay = true
@@ -628,7 +628,7 @@ export default {
         // },
         async longpolling(data) {
             try {
-                const longpolling = await this.httpService.postRequest('api/v1/payment/longpolling', data);
+                const longpolling = await this.httpService.postRequest('payment/longpolling', data);
                 if (!longpolling.error) {
                     if (longpolling.data.status === 'ERROR') {
                         this.errorPay = true;
@@ -655,7 +655,7 @@ export default {
         },
         async createPreBook() {
             try {
-                const create_prereserva = await this.httpService.postRequest('api/v1/clients/prebookRoute', this.$store.state.route_to_buy);
+                const create_prereserva = await this.httpService.postRequest('clients/prebookRoute', this.$store.state.route_to_buy);
                 console.log("🚀 ~ file: Payment.vue:345 ~ createPreBook ~ create_prereserva:", create_prereserva)
             } catch (error) {
                 console.log("createPreBook ~ error:", error)
@@ -773,7 +773,7 @@ export default {
         },
         async createReserva() {
             try {
-                const create_reserva = await this.httpService.postRequest('api/v1/clients/bookRoute', this.route);
+                const create_reserva = await this.httpService.postRequest('clients/bookRoute', this.route);
                 console.log("🚀 ~ file: Payment.vue:1020 ~ createReserva ~ create_reserva:", create_reserva)
                 if (create_reserva.error) {
 
@@ -833,7 +833,7 @@ export default {
                         "test": true,
                         "route": this.route.route
                     }
-                    const create_pay = await this.httpService.postRequest('api/v1/payment/rec_pay', pay)
+                    const create_pay = await this.httpService.postRequest('payment/rec_pay', pay)
                     if (create_pay.error) {
                         this.incrementLinear = false
                         clearInterval(this.interval)
@@ -911,7 +911,7 @@ export default {
                     "test": true
                 }
 
-                const tokenization_nequi = await this.httpService.postRequest('api/v1/payment/nequi/tokenization', nequi_data)
+                const tokenization_nequi = await this.httpService.postRequest('payment/nequi/tokenization', nequi_data)
                 if (tokenization_nequi.error) {
                     this.nequiLinear = false
                     clearInterval(this.interval)
@@ -932,7 +932,7 @@ export default {
                         "test": true
                     }
 
-                    const check_status = await this.httpService.postRequest('api/v1/payment/nequi/status', nequi_data)
+                    const check_status = await this.httpService.postRequest('payment/nequi/status', nequi_data)
                     if (check_status.error) {
                         this.nequiLinear = false
                         clearInterval(this.interval)
@@ -968,7 +968,7 @@ export default {
                 }
 
 
-                const create_payment_source = await this.httpService.postRequest('api/v1/payment/nequi/fuente_pago', fuente_pago)
+                const create_payment_source = await this.httpService.postRequest('payment/nequi/fuente_pago', fuente_pago)
                 if (create_payment_source.error) {
                     this.pre_token = null
                 } else if (!create_payment_source.data) {
@@ -1009,7 +1009,7 @@ export default {
                         "test": true,
                         "route": this.route.route
                     }
-                    const create_pay = await this.httpService.postRequest('api/v1/payment/rec_pay', pay)
+                    const create_pay = await this.httpService.postRequest('payment/rec_pay', pay)
                     if (create_pay.error) {
                         this.incrementLinear = false
                     } else if (!create_pay.data) {
@@ -1033,7 +1033,7 @@ export default {
         },
         async descountCredits() {
             try {
-                let buy_plan = await this.makeRequestService.postRequest('api/v1/wallet/buyPlan', { plan_id: this.plan._id });
+                let buy_plan = await this.makeRequestService.postRequest('wallet/buyPlan', { plan_id: this.plan._id });
                 if (buy_plan.error) {
                     console.log(buy_plan, 'Error al comprar plan');
                 } else if (!buy_plan.error && !buy_plan.data) {
@@ -1220,7 +1220,7 @@ export default {
         async createNewCard() {
             try {
                 this.dialog_my_cards = false
-                const token_prefirmado = await this.httpService.getRequest('api/v1/payment/token_prefirmado?test=true')
+                const token_prefirmado = await this.httpService.getRequest('payment/token_prefirmado?test=true')
                 if (token_prefirmado.error) {
                     this.$toast.add({ severity: 'error', summary: 'Error', detail: token_prefirmado.message, life: 4000 });
                 } else {
@@ -1237,7 +1237,7 @@ export default {
         },
         async stepNequi() {
             try {
-                const token_prefirmado = await this.httpService.getRequest('api/v1/payment/token_prefirmado?test=true');
+                const token_prefirmado = await this.httpService.getRequest('payment/token_prefirmado?test=true');
                 if (token_prefirmado.error) {
                     this.$toast.add({ severity: 'error', summary: 'Error', detail: token_prefirmado.message, life: 4000 });
                 } else {
@@ -1315,7 +1315,7 @@ export default {
 
                 }
                 console.log("🚀 ~ file: Payment.vue:1128 ~ makeTransaction ~ data:", data)
-                const make_transaction = await this.httpService.postRequest('api/v1/payment/make_transaction', data)
+                const make_transaction = await this.httpService.postRequest('payment/make_transaction', data)
             } catch (error) {
                 console.log("makeTransaction ~ error:", error);
             }
@@ -1323,7 +1323,7 @@ export default {
         async registerCard(card) {
             try {
                 if (card.number !== null && card.cvc !== null) {
-                    const create_tokenization = await this.httpService.postRequest('api/v1/payment/tokenization', card)
+                    const create_tokenization = await this.httpService.postRequest('payment/tokenization', card)
                     console.log("create_tokenization:", create_tokenization)
                     if (create_tokenization.error) {
                         this.progressLinear = false
@@ -1373,7 +1373,7 @@ export default {
                     "test": test
                 }
                 console.log("🚀 ~ file: Payment.vue:1160 ~ createFuentePago ~ fuente_pago:", fuente_pago)
-                const create_fuente_pago = await this.httpService.postRequest('api/v1/payment/fuente_pago', fuente_pago)
+                const create_fuente_pago = await this.httpService.postRequest('payment/fuente_pago', fuente_pago)
                 console.log("🚀create_fuente_pago:", create_fuente_pago)
                 if (create_fuente_pago.error) {
                     this.pre_token = null
@@ -1445,7 +1445,7 @@ export default {
                     "test": true,
                     "route": this.route.route
                 }
-                const create_pay = await this.httpService.postRequest('api/v1/payment/rec_pay', pay)
+                const create_pay = await this.httpService.postRequest('payment/rec_pay', pay)
                 if (create_pay.error) {
                     this.progressLinear = false
                 } else if (!create_pay.data) {
@@ -1475,7 +1475,7 @@ export default {
                         "test": true,
                         "client_document": this.route.client.document,
                     }
-                    const create_pay = await this.httpService.postRequest('api/v1/payment/pay_status', body)
+                    const create_pay = await this.httpService.postRequest('payment/pay_status', body)
                     if (create_pay.error) {
                         this.progressLinear = false
                     } else if (!create_pay.data) {

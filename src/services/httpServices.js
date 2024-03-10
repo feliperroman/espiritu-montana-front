@@ -7,8 +7,10 @@ export default class MakeRequestService {
             //     token
             // }
         }).catch((error) => {
+            console.log("🚀 ~ MakeRequestService ~ getRequest ~ error:", error)
             return error
         });
+        console.log("🚀 ~ MakeRequestService ~ getRequest ~ response:", response)
         if (response.name == 'AxiosError') {
             return response
         } else {

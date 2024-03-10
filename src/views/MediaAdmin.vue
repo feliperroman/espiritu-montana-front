@@ -108,7 +108,7 @@ export default {
         async addYoutube(link) {
             try {
                 if (link !== '' && link !== null) {
-                    const add = await this.httpService.postRequestA('api/v1/users/video', { link: link })
+                    const add = await this.httpService.postRequestA('users/video', { link: link })
                     if (add.error) {
                         this.$toast.add({ severity: 'error', summary: 'Error', detail: add.message, life: 4000 });
                     } else {
@@ -133,7 +133,7 @@ export default {
                 images.forEach(image => {
                     all_images.append('images[]', image)
                 });
-                const result = await this.httpService.postRequestFormDataA('api/v1/users/images', all_images);
+                const result = await this.httpService.postRequestFormDataA('users/images', all_images);
                 this.$toast.add({ severity: 'success', summary: 'Exitoso', detail: 'Imagenes guardadas!', life: 4000 });
                 this.images = []
             } catch (error) {
@@ -167,7 +167,7 @@ export default {
         async addComments(image, nombre, comentario) {
             try {
                 if (image && nombre && comentario) {
-                    const create_comment = await this.httpService.postRequestA('api/v1/users/createComment', { name: nombre, comment: comentario })
+                    const create_comment = await this.httpService.postRequestA('users/createComment', { name: nombre, comment: comentario })
                     if (create_comment.error) {
                         this.$toast.add({ severity: 'error', summary: 'Error', detail: create_comment.message, life: 4000 });
                         console.log(create_comment?.err)
@@ -176,7 +176,7 @@ export default {
                         let all_images = new FormData();
                         all_images.append('image', image[0])
                         all_images.append('_id', comment._id)
-                        const add_image = await this.httpService.postRequestFormDataA('api/v1/users/imgComment', all_images)
+                        const add_image = await this.httpService.postRequestFormDataA('users/imgComment', all_images)
                         if (add_image.error) {
                             this.$toast.add({ severity: 'error', summary: 'Error', detail: add_image.message, life: 4000 });
 

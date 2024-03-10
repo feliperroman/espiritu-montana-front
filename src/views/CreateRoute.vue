@@ -3,6 +3,8 @@
     <div class="container">
         <div class="card">
             <h3 style="text-align: center;">Crear ruta</h3>
+            <div v-html="descripcionFormateada"></div>
+
             <div class="">
                 <v-row no-gutters>
                     <v-col cols="3">
@@ -276,6 +278,15 @@ export default {
     mounted() {
 
     },
+    computed:{
+        descripcionFormateada() {
+            if(this.route.description){
+                return this.route?.description.replace(/\n/g, '<br>');
+
+            }
+      // Reemplaza los saltos de línea con <br> para que se muestren correctamente en HTML
+    }
+    },
     methods: {
         async createRoute(route, images, dates, packages) {
             try {
@@ -283,7 +294,7 @@ export default {
                 if (is_valid) {
                     let new_route = {
                         title: route.title,
-                        description: route.description,
+                        description: route.description ? route.description.replace(/\n/g, '<br>') : null,
                         km: route.km,
                         location: route.location,
                         dates: dates,
@@ -292,7 +303,7 @@ export default {
                         // price: route.price,
                         packages: packages,
                         includes: this.includesRoute?.length > 0 ? this.includesRoute : [],
-                        preview_description: route.preview_description,
+                        preview_description: route.preview_description ? route.preview_description.replace(/\n/g, '<br>') : null,
                         prebook: this.preBook ? this.preBook : false,
                         percentage_prebook: route.percentage_prebook,
                         category: route.category,

@@ -17,6 +17,10 @@ import { createApp, reactive } from 'vue';
 //COMPONENTS PRIMEVUE
 import 'vuetify/styles'
 import vuetify from "./plugins/vuetify";
+import { library } from '@fortawesome/fontawesome-svg-core'
+
+/* import font awesome icon component */
+import { FontAwesomeIcon } from '@fortawesome/vue-fontawesome'
 
 // import { createVuetify } from 'vuetify'
 // import * as components from 'vuetify/components'
@@ -286,6 +290,7 @@ app.use(moment);
 //   })
 // app.use(vuetify)
 app.use(vuetify)
+app.component('font-awesome-icon', FontAwesomeIcon)
 
 app.directive('tooltip', Tooltip);
 app.directive('ripple', Ripple);

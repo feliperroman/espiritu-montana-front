@@ -9,6 +9,7 @@ export default createStore({
     current_plan: null,
     paymentNequi: null,
     operations: [],
+    filterCategory: null
   },
   mutations: {
     pushCreditCard(state, new_card) {
@@ -72,10 +73,20 @@ export default createStore({
         console.log("pushPaymentNequi ~ error:", error);
       }
     },
+    filterCategoryR(state, category){
+      try {
+        state.filterCategory = category
+      } catch (error) {
+        console.log("filterCategoryR  error", error);
+      }
+    }
   },
   actions: {
     setViewRoute({ commit }, payload) {
       commit('viewRouteSet', payload);
+    },
+    setFilterCategory({ commit }, payload) {
+      commit('filterCategoryR', payload);
     },
     typeUserSet({ commit }, payload) {
       commit('setTypeUser', payload);

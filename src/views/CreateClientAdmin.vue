@@ -69,6 +69,19 @@
                             <Textarea v-model="new_client.health_observations" rows="5" cols="30" />
                         </div>
                     </v-col>
+                    <v-col cols="4">
+                        <div class="field p-fluid  ml-1  mr-1" style="text-align: center;">
+                            <label for="eps" class="">Vegano/Vegetariano</label>
+                            <Dropdown  ref="vegan" id="vegan" v-model="new_client.vegan" :options="['Sí', 'No']" 
+                            placeholder="Selecciona una opción" />
+                        </div>
+                    </v-col>
+                    <v-col v-if="new_client.vegan === 'Sí'"  cols="4">
+                        <div class="field p-fluid  ml-1  mr-1" style="text-align: center;">
+                            <label for="eps" class="">Qué definitivamente no comes?</label>
+                        <Textarea v-model="new_client.vegan_observations" rows="5" cols="30" />
+                        </div>
+                    </v-col>
 
                 </v-row>
                 <div style="display: flex; justify-content: center;">
@@ -122,7 +135,6 @@ export default {
                 if (is_valid) {
                     const create_client = await this.httpService.postRequest('api/v1/clients/create', new_client)
                     if (create_client.error) {
-                        console.log("create_client:", create_client)
                         this.$toast.add({ severity: 'error', summary: 'Error', detail: create_client.message, life: 4000 });
                     } else if (!create_client.error && !create_client.data) {
                         this.$toast.add({ severity: 'info', summary: 'Info', detail: 'No se pudo crear el cliente', life: 4000 });

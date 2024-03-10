@@ -143,7 +143,7 @@
                                         </div>
                                     </v-col>
                                 </v-row>
-                                <v-row v-if="!route.is_prebook" class="mt-0">
+                                <v-row  class="mt-0">
                                     <v-col cols="6">
                                         <div class="field mb-1">
                                             <label for="typePerson" class="">Tipo Persona</label>
@@ -501,16 +501,16 @@ export default {
         },
         async validarCampos() {
             try {
-                if (this.route.is_prebook) {
-                    this.createPreBook()
-                    let mesagge = `Hola Espirítu de Montaña, Espero estén teniendo un excelente día. Quería informarles que he realizado una pre reserva para una ruta con Espíritu de Montaña. Detalles de la reserva: Cliente: ${this.current_client.name}, Email: ${this.current_client.email}, Número de documento: ${this.current_client.document}, Ruta: ${this.route.title}`
-                    let msg = 'Hola, soy ' + this.current_client.name + '! Acabo de realizar una pre reserva para la ruta ' + this.route.title + '. Este es mi correo "' + this.current_client.email + '" y documento "' + this.current_client.document + '"'
-                    let wp = 'https://api.whatsapp.com/send?phone=573054499987&text=' + mesagge
-                    window.open(
-                        wp,
-                        '_blank'
-                    );
-                } else {
+                // if (this.route.is_prebook) {
+                //     this.createPreBook()
+                //     let mesagge = `Hola Espirítu de Montaña, Espero estén teniendo un excelente día. Quería informarles que he realizado una pre reserva para una ruta con Espíritu de Montaña. Detalles de la reserva: Cliente: ${this.current_client.name}, Email: ${this.current_client.email}, Número de documento: ${this.current_client.document}, Ruta: ${this.route.title}`
+                //     let msg = 'Hola, soy ' + this.current_client.name + '! Acabo de realizar una pre reserva para la ruta ' + this.route.title + '. Este es mi correo "' + this.current_client.email + '" y documento "' + this.current_client.document + '"'
+                //     let wp = 'https://api.whatsapp.com/send?phone=573054499987&text=' + mesagge
+                //     window.open(
+                //         wp,
+                //         '_blank'
+                //     );
+                // } else {
                     let validate = this.validateFieldsPSE(this.dataPay)
                     if (!validate) {
                         this.$toast.add({ severity: 'info', summary: 'Info', detail: 'Completa los campos para continuar', life: 4000 });
@@ -576,7 +576,7 @@ export default {
                         
                         // const create_reserva = await this.httpService.postRequest('api/v1/clients/bookRoute', this.$store.state.route_to_buy);
                         // console.log("validarCampos ~ create_reserva:", create_reserva)
-                    }
+                    // }
                 }
             } catch (error) {
                 console.log("🚀 ~ file: Payment.vue:318 ~ validarCampos ~ error:", error)

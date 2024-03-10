@@ -24,7 +24,7 @@
                             <label for="password1" class="block text-900 font-medium text-xl mb-2">Contraseña</label>
 
                             <InputText id="password1" v-model="password" type="password" class="w-full mb-3"
-                                placeholder="Contraseña" style="padding:1rem;" />
+                                placeholder="Contraseña" style="padding:1rem;" v-on:keyup.enter="loginAdmin(email, password)" />
 
 
                             <div class="flex align-items-center justify-content-between mb-3 ">

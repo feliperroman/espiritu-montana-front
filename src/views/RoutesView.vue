@@ -1,10 +1,10 @@
 <template>
-    <div>
+    <div id="seccion1" >
         <div class="container">
-            <div id="seccion1" class="card mt-0" style="background-color: #EEE9D7; border: 0px; box-shadow: none !important;">
-                <h2 class="text-center mt-0" style="text-align: center; text-transform: uppercase; color: #231F20; font-family: 'acumin', sans-serif;font-style: normal; font-weight: bold;">TODAS LAS RUTAS</h2>
+            <div  class="card mt-0" style="background-color: #EEE9D7; border: 0px; box-shadow: none !important;">
+                <h2 class="text-center mt-0" style="text-align: center; text-transform: uppercase; color: #231F20; font-family: 'nexarust', sans-serif;font-style: normal; font-weight: bold;">TODAS LAS RUTAS</h2>
                 <v-row no-gutters>
-                    <v-col cols="12" xl="3" lg="3" md="4" sm="12" xs="12" v-for="(route, index) of routes"
+                    <v-col v-if="routes?.length > 0" cols="12" xl="3" lg="3" md="4" sm="12" xs="12" v-for="(route, index) of routes"
                         class=" d-flex justify-content-around">
                         <Card class=" ml-2 mr-2 mb-5 mt-3"
                             style="border-radius: 20px !important; color: #EEE9D7; position: relative; padding-bottom: 30px; background-color: #231F20;">
@@ -17,42 +17,65 @@
                                     <Tag class="mr-2 ml-0" :value="route.quota_status"
                                         :severity="getSeverity(route.quota_status)" style="height: 50%;" />
                                     <h6 class="mb-1 mt-0">{{ route?.title ? route.title.toUpperCase() : 'Sin título' }} {{
-                                        route?.km ? route.km + 'K' : 'Sin km' }} </h6>
+                                      route.test ? '' :  route?.km ? route.km + 'K' : 'Sin km' }} </h6>
                                 </div>
                             </template>
                             <template #subtitle class="mb-0" style="color:#EEE9D7">
-                                <h7 style="color:#EEE9D7" class="text-center">{{ route?.location ? route.location : 'Sin ubicación' }} </h7>
+                                <h7 style="color:#EEE9D7" class="text-center">{{ route.test ? '' :  route?.location ? route.location : 'Sin ubicación' }} </h7>
                                 <br>
-                                <h7 style="color:#EEE9D7" class="text-center">{{ route?.price
+                                <h7 style="color:#EEE9D7" class="text-center">{{ route.test ? '' :  route?.price
                                     ? 'Desde $' + route.price.toLocaleString('es-CO') : route.packages?.length ? 'Desde $' + route.packages[0].price.toLocaleString('es-CO') : 'Sin precio' }}</h7>
                             </template>
                             <template #content class="mt-0">
-                                <v-progress-linear
+                                <v-progress-linear v-if="!route.test"
                                     :model-value="valueProgress(route.quantity_persons, route.assistants?.length)"
                                     color="#203a33" height="15" striped class="mt-0">
                                     <template v-slot:default="{ value }">
                                         <strong>{{ Math.ceil(value) }}%</strong>
                                     </template>
                                 </v-progress-linear>
-                                <Tag class="mr-1 mb-1 mt-2" v-for="(date, index) in route.dates" :value="date"
+                                <Tag v-if="route.date?.length" class="mr-1 mb-1 mt-2" v-for="(date, index) in route.dates" :value="date"
                                     severity="success" style="background-color: #203a33" />
                                 <div class="mt-4">
-                                    <h6 class="text-left bold mt-0 mb-1">{{ route?.price
+                                    <h6 class="text-left bold mt-0 mb-1">{{ route.test ? '' :  route?.level
                                         ? 'Nivel de ruta ' + route.level : 'Sin nivel' }}</h6>
-                                    <h6 class="text-left bold mt-0 mb-1">{{ route?.category
+                                    <h6 class="text-left bold mt-0 mb-1">{{ route.test ? '' :  route?.category
                                         ? 'Categoría ' + toCapitalize(route.category) : 'Sin categoría' }}</h6>
                                     <p>
                                     <h6>Descripción </h6>
-                                    {{ route?.description ? route.description : 'Sin descripción' }}
                                     </p>
+                                    <p v-html="route.preview_description"></p>
+
                                 </div>
-                                <div class="flex align-items-center justify-content-center ">
+                                <div v-if="!route.test && marcarEventosFinalizados(route)" class="flex align-items-center justify-content-center ">
                                     <Button rounded @click="viewRoute(route, index)" class="mb-3" icon="pi pi-eye"
                                         label="Ver más"
                                         style="color:#231F20; background-color: white;position: absolute; bottom: 0; border: 1px solid #231F20;" />
                                 </div>
+                                <div v-else class="flex align-items-center justify-content-center ">
+                                    <h4 v-if="!route.test "
+                            style="position: absolute; bottom: 0;text-align: center; text-transform: uppercase; color: #BF5E40; font-family: 'acumin', sans-serif;font-style: normal; font-weight: bold;">
+                            Ruta finalizada</h4>
+                                </div>
                             </template>
                         </Card>
+                    </v-col>
+                    <v-col v-if="routes?.length === 0"  cols="12" xl="3" lg="3" md="4" sm="12" xs="12" v-for="(route, index) of 8"> 
+                        <div class="border-round border-1 surface-border p-4 surface-card ml-2 mr-2 mt-2 mb-2">
+    <div class="flex mb-3">
+        <Skeleton shape="circle" size="4rem" class="mr-2"></Skeleton>
+        <div>
+            <Skeleton width="10rem" class="mb-2"></Skeleton>
+            <Skeleton width="5rem" class="mb-2"></Skeleton>
+            <Skeleton height=".5rem"></Skeleton>
+        </div>
+    </div>
+    <Skeleton width="100%" height="150px"></Skeleton>
+    <div class="flex justify-content-between mt-3">
+        <Skeleton width="4rem" height="2rem"></Skeleton>
+        <Skeleton width="4rem" height="2rem"></Skeleton>
+    </div>
+</div>
                     </v-col>
                 </v-row>
             </div>
@@ -79,8 +102,29 @@ export default {
     mounted() {
         this.getAllRoutes()
         this.scrollToSection('seccion1')
+  
     },
     methods: {
+       
+        marcarEventosFinalizados(evento) {
+            const fechaActual = new Date();
+
+            const obtenerFechaProxima = fechas => {
+                return fechas
+                    .map(fecha => new Date(fecha.split("/").reverse().join("-")))
+                    .sort((a, b) => a - b)[0];
+            };
+            const fechaProxima = obtenerFechaProxima(evento.dates); // Utiliza tu lógica para obtener la fecha más próxima
+
+            if (fechaProxima < fechaActual) {
+                return false;
+            }else{
+                return true;
+
+            }
+
+
+        },
         ordenarEventosPorFechaProxima(eventos) {
             const fechaActual = new Date(); // Obtenemos la fecha actual
             // Función para obtener la fecha más próxima dentro del array de fechas de un evento
@@ -102,16 +146,8 @@ export default {
         },
         scrollToSection(sectionId) {
             const element = document.getElementById(sectionId);
-            console.log(element)
             if (element) {
                 element.scrollIntoView({ behavior: 'smooth' });
-            }
-        },
-        filterRoutes() {
-            try {
-                let result = this.routes.filter(r => r.location.toLowerCase() === this.filterPlace.toLowerCase())
-            } catch (error) {
-                console.log("RoutesView.vue:165 error:", error);
             }
         },
         toCapitalize(word) {
@@ -161,6 +197,31 @@ export default {
                 return basePath;
             }
         },
+        completarArrayConObjetos(array) {
+            const longitudDeseada = 4;
+            const objetosFaltantes = longitudDeseada - array.length;
+
+            if (objetosFaltantes > 0) {
+                // Agregar objetos adicionales según la cantidad faltante
+                for (let i = 0; i < objetosFaltantes; i++) {
+                    array.push({
+                        images: [
+                            'files/img_route_49817e7b3aa4649e7ebd97670be1ed25.jpeg'
+                        ],
+                        quota_status: 'Pronto',
+                        title: 'Pronto Rutas Nuevas',
+                        km: '0',
+                        test: true,
+                        preview_description: 'Por el momento no tenemos más rutas, pero pronto tendremos nuevos destinos'
+                    });
+                }
+            } else if (objetosFaltantes < 0) {
+                // Reducir la longitud del array eliminando objetos adicionales
+                array.splice(longitudDeseada);
+            }
+
+            return array;
+        },
         async getAllRoutes() {
             try {
                 const get_routes = await this.httpService.getRequest('api/v1/routes/getAll')
@@ -168,11 +229,43 @@ export default {
                     this.$toast.add({ severity: 'error', summary: 'Error', detail: get_routes.message, life: 4000 });
                 } else if (!get_routes.error && !get_routes.data) {
                     this.$toast.add({ severity: 'info', summary: 'Info', detail: get_routes.message, life: 4000 });
+                    let add = this.completarArrayConObjetos([])
+                                console.log("🚀 ~ getAllRoutes ~ add:", add)
+                                this.routes = add
                 } else {
                     let sort = this.ordenarEventosPorFechaProxima(get_routes.data)
-                    this.routes = sort
+                    if (this.$store.state.filterCategory !== null) {
+                        let filterCategory = sort.filter(r => r.category === this.$store.state.filterCategory)
+                        if (!filterCategory || filterCategory.length === 0) {
+                            if (sort.length < 4) {
+                                let add = this.completarArrayConObjetos(sort)
+                                this.routes = add
+                            } else {
+                                this.routes = sort
+                            }
+                            this.$toast.add({ severity: 'info', summary: 'Info', detail: 'No tenemos rutas con la categoría seleccionada', life: 4000 });
+                        } else {
+                            if (filterCategory.length < 4) {
+                                let add = this.completarArrayConObjetos(filterCategory)
+                                this.routes = add
+                            } else {
+                                this.routes = filterCategory
+                            }
+                        }
+                        this.$store.dispatch('setFilterCategory', null)
+
+                    } else {
+                        if (sort.length < 4) {
+                            let add = this.completarArrayConObjetos(sort)
+                            this.routes = add
+
+                        } else {
+                            this.routes = sort
+
+                        }
+                    }
                 }
-        
+
             } catch (error) {
                 console.log("getAllRoutes ~ error:", error);
             }

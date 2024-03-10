@@ -10,13 +10,17 @@
             <h3 class="mb-9" style="text-align: center; color: #231F20; text-transform: uppercase;font-family: 'acumin', sans-serif;">Galería
                 Espirítu de Montaña</h3>
             <v-row>
-                <v-col cols="12" lg="3" xl="4" md="4" sm="6" xs="12" v-for="(image, index) of all_images" :index="index">
+                <v-col v-if="all_images?.length > 0" cols="12" lg="3" xl="4" md="4" sm="6" xs="12" v-for="(image, index) of all_images" :index="index">
                     <div class="cont">
                         <img :src="displayedImage(image.image_url)" class="img"
                             style="object-fit: cover;object-position: center center;height: 47.5vh; width: 45.5vh;">
                     </div>
                 </v-col>
+             
             </v-row>
+            <div v-if="all_images?.length === 0 || !all_images" class="">
+                        <h5 class="text-center">Lo sentimos, aún no tenemos imagenes a mostrar</h5>
+                    </div>
         </div>
     </div>
 </template>
@@ -56,7 +60,6 @@ export default {
                     this.loader = false
                 }
             } catch (error) {
-                console.log("🚀 ~ file: Gallery.vue:41 ~ getGallery ~ error:", error);
                 this.$toast.add({ severity: 'error', summary: 'Error', detail: 'Error en la función getGallery', life: 4000 });
             }
         },

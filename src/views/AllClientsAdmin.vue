@@ -13,7 +13,7 @@
                                 <InputText v-model="filtersClients['global'].value" placeholder="Buscar..."
                                     v-tooltip.top="'Buscador'" class="buttonDtResponsive" />
                             </span>
-                            <Button style="color:#5d7800; background-color: white;" label="Exportar"
+                            <Button style="color:#BF5E40; background-color: white;" label="Exportar"
                                 class="ms:w-full p-button-outlined mr-2 ml-2 buttonDtResponsive" @click="exportData()"
                                 v-tooltip.top="'Exportar datos'" />
                             <!-- <Button style="color:#5d7800; background-color: white;" label="Pago preserva"
@@ -77,7 +77,8 @@
                 </div>
                 <div class="field">
                     <label style="text-align: center;">EPS</label>
-                    <InputText v-model="clientEdit.eps" :required="true" autofocus placeholder="Escriba la eps" />
+                    <Dropdown editable filter ref="eps" id="rh" v-model="clientEdit.eps" :options="epss" optionLabel="name"
+                            placeholder="Escriba el nombre de su eps" />
                 </div>
                 <div class="field">
                     <label>Tipo sangre</label>
@@ -94,9 +95,20 @@
                     <label>Observaciones de salud</label>
                     <Textarea v-model="clientEdit.health_observations" rows="5" cols="30" />
                 </div>
+                <div class="field">
+                        <label for="eps" class="">Vegano/Vegetariano</label>
+                        <Dropdown  ref="vegan" id="vegan" v-model="clientEdit.vegan" :options="['Sí', 'No']" 
+                            placeholder="Selecciona una opción" />
+                    </div>
+                <div  class="field">
+                        <label for="eps" class="">Qué definitivamente no comes?</label>
+                        <Textarea v-model="clientEdit.vegan_observations" rows="5" cols="30" />
+                    </div>
+                 
+                    
             </div>
             <div style="display: flex; justify-content: center;">
-                <Button style="background-color: #00ff37; color: white;" label="Editar" icon="pi pi-plus"
+                <Button style="background-color: #BF5E40; color: white;" label="Editar" icon="pi pi-plus"
                     class="ms:w-full p-button-outlined mr-2 buttonDtResponsive" @click="editClient(clientEdit)"
                     v-tooltip.top="'Editar cliente'" />
             </div>
@@ -108,7 +120,7 @@
             <Timeline :value="prebookingsClient" layout="vertical" align="bottom" class="p-timeline-vertical"
                 dataKey="status">
                 <template #marker>
-                    <span class="custom-marker" style="backgroundColor: white;">
+                    <span class="custom-marker" style="background-color: white;">
                         <!-- <i class="pi pi-arrow-down"></i> -->
                     </span>
                 </template>
@@ -124,9 +136,9 @@
                         <template #content>
                             <!-- <p>Estado y fecha del pedido </p> -->
                             <!-- {{ slotProps.item.mensaje }} -->
-                            {{ slotProps.item.prebook ? 'El cliente tiene una pre-reserva pendiente ' + ' ' + slotProps.item.price : 'El cliente reservó la ruta:' + ' ' + slotProps.item.price }}
+                            {{ slotProps.item.prebook ? 'El cliente tiene una pre-reserva pendiente de confirmar ' + ' ' + slotProps.item.price : 'El cliente reservó la ruta:' + ' ' + slotProps.item.price }}
                             <div class="mb-0 mt-3" v-if="slotProps.item.prebook">
-                                <v-btn style="  color: white;background: #22cd61;"
+                                <v-btn style="  color: white;background: #BF5E40;"
                                     @click="confirmPrebook(this.current_client, slotProps.item.route_id)">Confirmar</v-btn>
                             </div>
                         </template>
@@ -233,7 +245,21 @@ export default {
             },
             current_client: null,
             dialog_payprebook: false,
-            routes_prebook: []
+            routes_prebook: [],
+            epss: [
+                { name: 'COOSALUD', code: 'AU' },
+                { name: 'NUEVA EPS', code: 'BR' },
+                { name: 'MUTUAL SER', code: 'CN' },
+                { name: 'ALIANSALUD EPS', code: 'EG' },
+                { name: 'SALUD TOTAL EPS S.A', code: 'FR' },
+                { name: 'EPS SANITAS', code: 'FR6' },
+                { name: 'EPS SURA', code: 'FR5' },
+                { name: 'FAMISANAR', code: 'FR4' },
+                { name: 'SALUD MIA', code: 'FR3' },
+                { name: 'COMFENALCO VALLE', code: 'FR2' },
+                { name: 'COMPENSAR EPS', code: 'FR1' },
+
+            ],
         }
     },
     mounted() {
@@ -351,7 +377,6 @@ export default {
                 if (is_valid) {
                     const update_client = await this.httpService.postRequestA('api/v1/clients/update', client)
                     if (update_client.error) {
-                        console.log("update_client:", update_client)
                         this.$toast.add({ severity: 'error', summary: 'Error', detail: update_client.message, life: 4000 });
                     } else if (!update_client.error && !update_client.data) {
                         this.$toast.add({ severity: 'info', summary: 'Info', detail: update_client.message, life: 4000 });

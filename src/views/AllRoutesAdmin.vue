@@ -1,5 +1,6 @@
 <template>
     <div>
+        <Toast />
         <div class="container">
             <div class="card mt-0">
                 <h1 style="text-align: center;">Rutas</h1>
@@ -12,9 +13,9 @@
                                 <InputText v-model="filtersRoutes['global'].value" placeholder="Buscar..."
                                     v-tooltip.top="'Buscador'" class="buttonDtResponsive" />
                             </span>
-                            <Button style="color:#5d7800; background-color: white;" label="Exportar"
-                                class="ms:w-full p-button-outlined mr-2 ml-2 buttonDtResponsive" @click="exportData(routes)"
-                                v-tooltip.top="'Exportar datos'" />
+                            <Button style="color:#BF5E40; background-color: white;" label="Exportar"
+                                class="ms:w-full p-button-outlined mr-2 ml-2 buttonDtResponsive"
+                                @click="exportData(routes)" v-tooltip.top="'Exportar datos'" />
                         </div>
                     </template>
                     <Column :sortable="true" field="title" header="Ruta"></Column>
@@ -23,7 +24,7 @@
                     <Column field="status" header="Estado">
                         <template #body="slotProps">
                             <div class="text-center">
-                                {{ slotProps.data.status === 'active' ? 'Activa' : '' }}
+                                {{ slotProps.data.status === 'active' ? 'Activa' : 'oculta' }}
                             </div>
                         </template>
                     </Column>
@@ -53,22 +54,23 @@
                         <template #body="slotProps">
                             <div class="text-center d-flex">
                                 <Button icon="pi pi-pencil" class="p-button-rounded p-button-text"
-                                    @click="openEdit(slotProps.data)" v-tooltip.top="'Editar'" style="color: #2D5F93;" />
-                                <Button icon="pi pi-trash" class="p-button-rounded  p-button-text"
-                                    v-tooltip.top="'Eliminar'" @click="showModalEliminarPqc(slotProps.data)"
-                                    style="color: #2D5F93" />
+                                    @click="openEdit(slotProps.data)" v-tooltip.top="'Editar'"
+                                    style="color: #BF5E40;" />
+                                <Button icon="pi pi-eye-slash" class="p-button-rounded  p-button-text"
+                                    v-tooltip.top="'Ocultar'" @click="showEliminar(slotProps.data)"
+                                    style="color: #BF5E40" />
                                 <Button icon="pi pi-eye" class="p-button-rounded  p-button-text"
                                     v-tooltip.top="'Ver reservas'" @click="verReservas(slotProps.data)"
-                                    style="color: #2D5F93" />
+                                    style="color: #BF5E40" />
                                 <Button icon="pi pi-cloud-download" class="p-button-rounded  p-button-text"
                                     v-tooltip.top="'Descargar asistentes'" @click="descargarAsistentes(slotProps.data)"
-                                    style="color: #2D5F93" />
+                                    style="color: #BF5E40" />
                             </div>
                         </template>
                     </Column>
                 </DataTable>
                 <Dialog v-if="dialogEdit === true && route_edit !== null" v-model:visible="dialogEdit" modal
-                    header="Editar cliente" :style="{ width: '50vw' }">
+                    header="Editar Ruta" :style="{ width: '50vw' }">
                     <div class="p-fluid">
                         <div class="field">
                             <label>Título</label>
@@ -76,12 +78,17 @@
                                 placeholder="Escriba el título" />
                         </div>
                         <div class="field">
-                            <label>Descripción</label>
+                            <label>Descripción Corta</label>
+                            <Textarea v-model="route_edit.preview_description" rows="5" cols="30" />
+                        </div>
+                        <div class="field">
+                            <label>Descripción Completa</label>
                             <Textarea v-model="route_edit.description" rows="5" cols="30" />
                         </div>
                         <div class="field">
                             <label>Kilómetros</label>
-                            <InputText v-model="route_edit.km" :required="true" autofocus placeholder="Escriba los km" />
+                            <InputText v-model="route_edit.km" :required="true" autofocus
+                                placeholder="Escriba los km" />
                         </div>
                         <div class="field">
                             <label>Locación</label>
@@ -91,12 +98,12 @@
                         <div class="field">
                             <label>Fechas</label>
                             <Calendar v-model="date" />
-                            <Button style="background-color: #0088ff; color: white;" label="" icon="pi pi-plus"
+                            <Button style="background-color: #BF5E40; color: white;" label="" icon="pi pi-plus"
                                 class="ms:w-full p-button-outlined mr-2 buttonDtResponsive" @click="addDate(date)"
                                 v-tooltip.top="'Agregar fecha'" />
                             <div class="mt-1">
                                 <v-badge v-if="route_edit.dates?.length > 0" v-for="(date, index) of route_edit.dates"
-                                    color="success" :content="date" :key="index" inline @click="deleteDate(index)">
+                                    color="#203A33" :content="date" :key="index" inline @click="deleteDate(index)">
 
                                 </v-badge>
 
@@ -113,26 +120,37 @@
                                 placeholder="Escriba el nivel" />
                         </div>
                         <div class="field">
-                            <label>Precio</label>
-                            <InputNumber v-model="route_edit.price" :required="true" autofocus
-                                placeholder="Escriba el precio" />
+                            <label>Categoría</label>
+                            <Dropdown v-model="route_edit.category" :required="true" autofocus
+                                :options="['LOCAL', 'NACIONAL', 'INTERNACIONAL']"
+                                placeholder="Seleccione una categoría" />
+                        </div>
+                        <div class="field mt-0 mb-0">
+                            <label>Activar pre reserva</label>
+                            <v-switch class="mb-0" v-model="preBook" inset style="color: #BF5E40;" label=""></v-switch>
+                        </div>
+                        <div v-if="preBook" class="field">
+                            <label style="text-align: center;">Porcentaje de pre-reserva</label>
+                            <InputNumber class="mt-0 mb-0" v-model="route_edit.percentage_prebook" :required="true"
+                                autofocus inputId="integeronly" placeholder="Escriba el porcentaje en número ej: 40" />
                         </div>
                         <div class="field">
                             <label>Paquetes</label>
-                            <Button style="background-color: #0088ff; color: white;" label="Agregar paquete"
-                                icon="pi pi-plus" class="ms:w-full p-button-outlined mr-2 ml-2 " @click="createPackge()"
-                                v-tooltip.top="'Agregar fecha'" />
+                            <Button style="background-color: #BF5E40; color: white;" label="Agregar paquete"
+                                icon="pi pi-plus" class="ms:w-full p-button-outlined mr-2 ml-2 " @click="addPaquete()"
+                                v-tooltip.top="'Agregar paquete'" />
                             <div>
-                                <Button v-if="route_edit.packages?.length > 0" v-for="(item, index) of route_edit.packages"
-                                    :key="index" style="background-color: #2f9745; color: white;" :label="item.title"
+                                <Button v-if="route_edit.packages?.length > 0"
+                                    v-for="(item, index) of route_edit.packages" :key="index"
+                                    style="background-color: #203A33; color: white;" :label="item.title"
                                     icon="pi pi-eye" class="ms:w-full p-button-outlined mr-2 ml-2  "
-                                    @click="seePackage(item)" v-tooltip.top="'Agregar ruta nueva'" />
+                                    @click="seePackage(item, index)" v-tooltip.top="'Ver paquete'" />
                             </div>
                         </div>
                     </div>
                     <div style="display: flex; justify-content: center;">
-                        <Button style="background-color: #2f9745; color: white;" label="Editar" icon="pi pi-pencil"
-                            class="p-button-outlined buttonDtResponsive" @click="editRoute(clientEdit)"
+                        <Button style="background-color: #BF5E40; color: white;" label="Editar" icon="pi pi-pencil"
+                            class="p-button-outlined buttonDtResponsive" @click="editRoute(route_edit)"
                             v-tooltip.top="'Editar ruta'" />
                     </div>
                 </Dialog>
@@ -141,7 +159,7 @@
                     <Timeline :value="reservasRuta" layout="vertical" align="bottom" class="p-timeline-vertical"
                         dataKey="status">
                         <template #marker>
-                            <span class="custom-marker" style="backgroundColor: white;">
+                            <span class="custom-marker" style="background-color: white;">
                                 <!-- <i class="pi pi-arrow-down"></i> -->
                             </span>
                         </template>
@@ -159,8 +177,9 @@
                                 </template>
                                 <template #content>
                                     <p>El correo {{ slotProps.item.client.email }} ha reservado 1 cupo para la ruta</p>
-                                    <p v-if="slotProps.item?.package">Paquete: {{ slotProps.item?.package?.title }} - ${{
-                                        slotProps.item?.package?.price.toLocaleString('es-CO') }}</p>
+                                    <p v-if="slotProps.item?.package">Paquete: {{ slotProps.item?.package?.title }} -
+                                        ${{
+                    slotProps.item?.package?.price.toLocaleString('es-CO') }}</p>
 
                                     <!-- <p>Estado y fecha del pedido </p> -->
 
@@ -170,51 +189,49 @@
                     </Timeline>
                 </Dialog>
                 <Dialog v-if="dialogPackage === true && package !== null" v-model:visible="dialogPackage" modal
-                    header="Agregar paquete" :style="{ width: '50vw' }">
+                    :header="typeAction === 'edit' ? 'Editar paquete' : 'Crear paquete'" :style="{ width: '50vw' }">
                     <div class="border-1 surface-border border-round m-2 text-center py-5 px-3">
                         <v-row no-gutters>
                             <v-col cols="5">
                                 <div class="field p-fluid ml-1  mr-1" style="text-align: center;">
                                     <label style="text-align: center;">Título</label>
-                                    <InputText ref="cliente" id="cliente" v-model="package.title" :required="true" autofocus
-                                        placeholder="Paquete básico" />
+                                    <InputText ref="cliente" id="cliente" v-model="package.title" :required="true"
+                                        autofocus placeholder="Paquete básico" />
                                 </div>
                             </v-col>
                             <v-col cols="4" lg="4" xl="4">
                                 <div class="field p-fluid ml-1  mr-1" style="text-align: center;">
                                     <label style="text-align: center;">Precio</label>
-                                    <InputNumber v-model="package.price" :required="true" autofocus inputId="integeronly"
-                                        placeholder="100.000" />
+                                    <InputNumber v-model="package.price" :required="true" autofocus
+                                        inputId="integeronly" placeholder="100.000" />
                                 </div>
                             </v-col>
                             <v-col cols="3">
                                 <div class="field p-fluid ml-1  mr-1" style="text-align: center;">
                                     <label style="text-align: center;">Límite</label>
-                                    <InputNumber v-model="package.limit" :required="true" autofocus inputId="integeronly"
-                                        placeholder="20" />
+                                    <InputNumber v-model="package.limit" :required="true" autofocus
+                                        inputId="integeronly" placeholder="20" />
                                 </div>
                             </v-col>
                             <v-col cols="5">
                                 <div class="field p-fluid ml-1  mr-1" style="text-align: center;">
                                     <label style="text-align: center;">Incluye</label>
                                     <InputText ref="cliente" id="cliente" v-model="include" :required="true" autofocus
-                                        placeholder="Escribe la lista de items" v-on:keyup.enter="addInclude(include)" />
+                                        placeholder="Escribe la lista de items"
+                                        v-on:keyup.enter="addInclude(include)" />
                                     <div class="mt-4 mb-4 ml-2 mr-2 text-left">
-                                        <v-badge v-if="includePackages.length > 0" v-for="(item, index) of includePackages"
-                                            color="success" :content="item" :key="index" inline
-                                            @click="deleteInclude(index)" />
+                                        <v-badge v-if="includePackages.length > 0"
+                                            v-for="(item, index) of includePackages" color="#203A33" :content="item"
+                                            :key="index" inline @click="deleteInclude(index)" />
                                     </div>
                                 </div>
                             </v-col>
                             <v-col cols="1">
                                 <div class="field p-fluid  ml-1  mr-1" style="text-align: center;">
                                     <label>Agregar</label>
-                                    <Button v-if="!deletePackage" style="background-color: #0088ff; color: white;" label=""
-                                        icon="pi pi-plus" class="ms:w-full p-button-outlined " @click="addInclude(include)"
-                                        v-tooltip.top="'Agregar fecha'" />
-                                    <Button v-if="deletePackage" style="background-color: white; color: #0088ff;" label=""
-                                        icon="pi pi-times" class="ms:w-full p-button-outlined " @click="addInclude(include)"
-                                        v-tooltip.top="'Quitar paquete'" />
+                                    <Button style="background-color: #BF5E40; color: white;" label="" icon="pi pi-plus"
+                                        class="ms:w-full p-button-outlined " @click="addInclude(include)"
+                                        v-tooltip.top="'Agregar paquetes nuevos a la ruta'" />
                                 </div>
                             </v-col>
                             <v-col cols="6">
@@ -224,9 +241,19 @@
                                 </div>
                             </v-col>
                         </v-row>
-                        <div class="mt-4" style="display: flex; justify-content: space-around;">
-                            <Button label="Agregar" class="mt-2 ml-2 mr-2" @click="addPackage(package)"
-                                style="background-color: #005693; color: white;" />
+                        <div v-if="typeAction === 'edit'" class="mt-4"
+                            style="display: flex; justify-content: space-around;">
+                            <Button label="Editar" class="mt-2 ml-2 mr-2" @click="editPackage(package)"
+                                style="background-color: #BF5E40; color: white; border: 0px;" />
+                            <Button label="Eliminar" class="mt-2 ml-2 mr-2" @click="deletePaquete(package)"
+                                style="background-color: #BF5E40; color: white; border: 0px;" />
+
+                        </div>
+                        <div v-if="typeAction !== 'edit'" class="mt-4"
+                            style="display: flex; justify-content: space-around;">
+
+                            <Button label="Crear" class="mt-2 ml-2 mr-2" @click="createPaquete(package)"
+                                style="background-color: #BF5E40; color: white; border: 0px;" />
 
                         </div>
                         <div v-if="loader === true" style="text-align:center; padding-top: 20%;" class="loader">
@@ -234,6 +261,20 @@
                             <v-progress-circular indeterminate></v-progress-circular>
                         </div>
                     </div>
+                </Dialog>
+                <Dialog v-model:visible="dialogDelete" modal
+                    :header="'Eliminar ruta'" :style="{ width: '50vw' }">
+                   
+                        <h4 class="text-center">Estás seguro de eliminar esta ruta a los clientes?</h4>
+                        <div  class="mt-4"
+                            style="display: flex; justify-content: space-around;">
+                            <Button label="Ocultar" class="mt-2 ml-2 mr-2" @click="deleteRoute(route_delete)"
+                                style="background-color: #BF5E40; color: white; border: 0px;" />
+                        </div>
+                        <div v-if="loader === true" style="text-align:center; padding-top: 20%;" class="loader">
+                            <h3>Cargando...</h3>
+                            <v-progress-circular indeterminate></v-progress-circular>
+                        </div>
                 </Dialog>
             </div>
         </div>
@@ -251,13 +292,17 @@ export default {
     data() {
         return {
             httpService: new HttpService(),
+            dialogDelete: false,
+            route_delete: null,
             moment: moment,
+            preBook: false,
             dialogEdit: false,
             date: null,
             routes: [],
             reservasDialog: false,
             reservasRuta: [],
             route_edit: {},
+            typeAction: null,
             package: null,
             includePackages: [],
             dialogPackage: false,
@@ -277,12 +322,236 @@ export default {
         this.getAllRoutes();
     },
     methods: {
+        showEliminar(route){
+            try {
+                this.dialogDelete = true
+                this.route_delete = route._id
+            } catch (error) {
+                console.log("🚀 ~ showEliminar ~ error:", error);
+            }
+        },
+        async deleteRoute(id){
+            try {
+                this.loader = true
+                const update_route = await this.httpService.postRequestA('api/v1/routes/delete', {route: id})
+                if (update_route.error) {
+                        this.$toast.add({ severity: 'error', summary: 'Error', detail: 'Ha ocurrido un error al actualizar la ruta, consultar con desarrollador', life: 4000 });
+                    } else if (!update_route.error && !update_route.data) {
+                        this.$toast.add({ severity: 'info', summary: 'Info', detail: 'No se pudo actualizar la ruta', life: 4000 });
+                    } else {
+                        this.$toast.add({ severity: 'success', summary: 'Exitoso', detail: 'Ruta actualizada', life: 4000 });
+                        this.dialogDelete = false;
+                        this.route_delete = null;
+                        this.preBook = false;
+                        this.getAllRoutes();
+                    }
+
+            } catch (error) {
+                console.log("🚀 ~ deleteRoute ~ error:", error);
+            }
+        },
+        async editRoute(route) {
+            try {
+                const is_valid = this.validateRoute(route)
+                if (is_valid) {
+                    let new_route = {
+                        route: route._id,
+                        title: route.title,
+                        description: route.description ? route.description.replace(/\n/g, '<br>') : null,
+                        km: route.km,
+                        location: route.location,
+                        dates: route.dates,
+                        quantity_persons: route.quantity_persons,
+                        level: route.level,
+                        packages: route.packages,
+                        includes: this.includesRoute?.length > 0 ? this.includesRoute : [],
+                        preview_description: route.preview_description ? route.preview_description.replace(/\n/g, '<br>') : null,
+                        prebook: this.preBook ? this.preBook : false,
+                        percentage_prebook: route.percentage_prebook,
+                        category: route.category,
+                    }
+                    const update_route = await this.httpService.postRequestA('api/v1/routes/update', new_route)
+                    if (update_route.error) {
+                        this.$toast.add({ severity: 'error', summary: 'Error', detail: 'Ha ocurrido un error al actualizar la ruta, consultar con desarrollador', life: 4000 });
+                    } else if (!update_route.error && !update_route.data) {
+                        this.$toast.add({ severity: 'info', summary: 'Info', detail: 'No se pudo actualizar la ruta', life: 4000 });
+                    } else {
+                        this.$toast.add({ severity: 'success', summary: 'Exitoso', detail: 'Ruta actualizada', life: 4000 });
+                        this.dialogEdit = false;
+                        this.route_edit = {};
+                        this.preBook = false;
+                        this.getAllRoutes();
+                    }
+                }
+            } catch (error) {
+                console.log("editRoute error", error)
+            }
+        },
+        validateRoute(route) {
+            try {
+                console.log("🚀 ~ validateRoute ~ route:", route)
+
+                let errors = [];
+                if (route.dates?.length <= 0) {
+                    errors.push('fechas');
+                }
+                if (route.packages.length === 0) {
+                    errors.push('paquetes');
+                }
+                if (!route.title || route?.title === '') {
+                    errors.push('título');
+                }
+                if (!route.location || route?.location === '') {
+                    errors.push('locación');
+                }
+                if (!route.km || route?.km === '') {
+                    errors.push('kilómetros');
+                }
+                if (!route.level || route?.level === '') {
+                    errors.push('nivel');
+                }
+                // if (!route.price || route?.price === '') {
+                //     errors.push('precio');
+                // }
+                if (!route.quantity_persons || route?.quantity_persons === '') {
+                    errors.push('personas');
+                }
+                if (!route.description || route?.description === '') {
+                    errors.push('descripción');
+                }
+                if (errors.length > 0) {
+                    let string = ''
+                    errors.forEach(error => {
+                        string = string + ' ' + error + ' '
+                    });
+                    this.$toast.add({ severity: 'info', summary: 'Info', detail: 'Faltan los campos ' + string, life: 4000 });
+                    return false
+                } else {
+                    return true
+                }
+
+            } catch (error) {
+                console.log("validatePackage error:", error)
+            }
+        },
+        validatePackage(item, includes) {
+            try {
+                if (item && includes) {
+                    let errors = [];
+                    if (includes?.length <= 0) {
+                        errors.push('incluye');
+                    }
+                    if (!item.title || item?.title === '') {
+                        errors.push('título');
+                    }
+                    if (!item.price || item?.price === '') {
+                        errors.push('precio');
+                    }
+                    if (!item.limit || item?.limit === '') {
+                        errors.push('límite');
+                    }
+                    if (!item.description || item?.description === '') {
+                        errors.push('descripción');
+                    }
+                    if (errors.length > 0) {
+                        let string = ''
+                        errors.forEach(error => {
+                            string = string + ' ' + error + ' '
+                        });
+                        this.$toast.add({ severity: 'info', summary: 'Info', detail: 'Faltan los campos ' + string, life: 4000 });
+                        return false
+                    } else {
+                        return true
+                    }
+                }
+            } catch (error) {
+                console.log("validatePackage error:", error)
+            }
+        },
+        async createPaquete(item) {
+            try {
+                let is_valid = this.validatePackage(item, this.includePackages)
+                if (is_valid) {
+                    let new_package = {
+                        ...item,
+                        includes: this.includePackages
+                    }
+                    this.route_edit.packages.push(new_package)
+                    this.dialogPackage = false
+                    this.package = null
+                    this.includePackages = []
+                }
+
+            } catch (error) {
+                console.log("createPaquete error:", error);
+            }
+
+        },
+        addPaquete() {
+            try {
+                this.package = {}
+                this.includePackages = []
+                this.dialogPackage = true
+                this.typeAction = 'create'
+            } catch (error) {
+                console.log("🚀 ~ addPaquete ~ error:", error)
+            }
+        },
+        deletePaquete() {
+            try {
+                let index = this.indexPackageSelected
+                let arrayPaquetes = this.route_edit.packages
+                arrayPaquetes.splice(index, 1)
+
+                this.route_edit.packages = [...arrayPaquetes]
+                this.dialogPackage = false
+
+            } catch (error) {
+                console.log("deletePackage error:", error)
+            }
+        },
+        addInclude(include) {
+            try {
+                if (include) {
+                    this.includePackages.push(include)
+                    this.include = null
+
+                } else {
+                    this.$toast.add({ severity: 'info', summary: 'Info', detail: 'Escribe un item para continuar', life: 4000 });
+                }
+
+            } catch (error) {
+                console.log("addInclude ~ error:", error)
+
+            }
+
+        },
+        deleteInclude(index) {
+            try {
+                this.includePackages.splice(index, 1)
+            } catch (error) {
+                console.log("deleteInclude error:", error)
+                this.$toast.add({ severity: 'error', summary: 'Error', detail: 'Error en la función deleteInclude', life: 4000 });
+            }
+        },
         s2ab(s) {
             var buf = new ArrayBuffer(s.length);
             var view = new Uint8Array(buf);
             for (var i = 0; i < s.length; i++) view[i] = s.charCodeAt(i) & 0xFF;
             return buf;
         },
+        editPackage(paquete) {
+            try {
+                let index = this.indexPackageSelected
+                let arrayPaquetes = this.route_edit.packages
+                arrayPaquetes[index] = { ...paquete, includes: this.includePackages }
+                this.route_edit.packages = [...arrayPaquetes]
+                this.dialogPackage = false
+            } catch (error) {
+                console.log("editPackage error", error)
+            }
+        },
+
         descargarAsistentes(route_data) {
             try {
                 const { assistants, ...route } = route_data
@@ -406,7 +675,7 @@ export default {
                 console.log(" exportData ~ error:", error);
             }
         },
-        seePackage(item) {
+        seePackage(item, index) {
             try {
                 if (item) {
                     const { includes, ...rest } = item
@@ -414,6 +683,8 @@ export default {
                     this.includePackages = includes
                     this.dialogPackage = true
                     this.deletePackage = true
+                    this.indexPackageSelected = index
+                    this.typeAction = 'edit'
                 }
             } catch (error) {
                 console.log("seePackage error:", error)
@@ -452,7 +723,7 @@ export default {
         },
         async getAllRoutes() {
             try {
-                const get_all = await this.httpService.getRequestA('api/v1/routes/getAll');
+                const get_all = await this.httpService.getRequestA('api/v1/users/getAllRoutes');
                 this.routes = get_all.data
             } catch (error) {
                 console.log("getAllRoutes ~ error:", error);

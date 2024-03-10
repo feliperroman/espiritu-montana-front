@@ -4,9 +4,13 @@
     @click="toWpp()">
     <i class="pi pi-whatsapp my-float"></i>
   </a>
-  <div :class="containerClass" @click="onWrapperClick">
-    <AppTopBar @menu-toggle="onMenuToggle" />
-    <div class="layout-sidebar" @click="onSidebarClick" :style="$vuetify.display.xs ? 'left: -9px;' : ''">
+  <div @click="onWrapperClick">
+    <AppTopBar @menu-toggle="onMenuToggle()" style="position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    z-index: 1000;" />
+    <div v-if="showMenu" class="layout-sidebar" @click="onSidebarClick" :style="$vuetify.display.xs ? 'left: -9px;' : ''">
       <AppMenu :model="menu" @menuitem-click="onMenuItemClick" />
     </div>
     <div v-if="$route.path == '/'" >
@@ -43,14 +47,14 @@
     </div>
     <div class="layout-main-container wrapper img-back">
 
-      <div class="layout-main ">
+      <div class="layout-main " :style="$route.path == '/' ? '' : 'margin-top: 70px;'">
         <router-view />
       </div>
     </div>
 
-    <transition name="layout-mask">
+    <!-- <transition name="layout-mask">
       <div class="layout-mask p-component-overlay" v-if="mobileMenuActive"></div>
-    </transition>
+    </transition> -->
     <AppFooter />
 
   </div>
@@ -70,6 +74,7 @@ export default {
   data() {
     return {
       layoutMode: 'static',
+      showMenu: false,
       carousel1: carousel1,
       carousel2: carousel2,
       carousel3: carousel3,
@@ -167,6 +172,14 @@ export default {
       this.menuClick = false;
     },
     onMenuToggle() {
+      this.showMenu = !this.showMenu;
+
+    
+
+      event.preventDefault();
+      
+    },
+    hideMenuToggle() {
       this.menuClick = true;
 
       if (this.isDesktop()) {
@@ -187,6 +200,7 @@ export default {
       }
 
       event.preventDefault();
+      
     },
     onSidebarClick() {
       this.menuClick = true;
@@ -282,7 +296,7 @@ export default {
   width: 60px;
   height: 56px;
   bottom: 22px;
-  left: 18px;
+  right: 18px;
   background-color: #25d366;
   color: #FFF;
   border-radius: 50px;

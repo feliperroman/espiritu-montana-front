@@ -48,12 +48,12 @@
                             <Button v-for="(pack, index) of route.packages" :key="index" :label="pack.title"
                                 icon="pi pi-eye" class="mt-2 ml-2 mr-2 p-button-outlined" rounded
                                 v-tooltip.top="'Ver detalle del paquete'"
-                                style="background-color: #EEE9D7 border: 0px solid ;color: #BF5E40; margin: 0"
+                                style="background-color: #EEE9D7; border: 0px solid ;color: #BF5E40; margin: 0"
                                 @click="seePackage(pack)" />
                         </div>
                     </div>
                     <div class=" mb-4" :style="route.finalizada ? $vuetify.display.xl ? 'min-height: 25vh' : $vuetify.display.lg ? 'min-height: 15vh' : 'min-height: 5vh' : ''">
-                        <p :style="$vuetify.display.xs ? 'text-align: center;' : ''" style="font-family: 'acumin', sans-serif;font-style: normal; font-weight: bold;" class="mt-7">{{ route.description ? route.description : 'Sin descripción' }}</p>
+                        <p :style="$vuetify.display.xs ? 'text-align: center;' : ''" style="font-family: 'acumin', sans-serif;font-style: normal; font-weight: bold;" class="mt-7" v-html="route.description"></p>
                     </div>
                     <v-row class="mt-3 mb-0">
                         <v-col cols="12" xl="4" lg="2" md="4" sm="4" style="display: flex;">
@@ -81,7 +81,7 @@
                         style="">
                         
                         <div class="d-flex">
-                            <p class="mt-1 mr-2"><strong>Fechas </strong>(dd/mm/yyyy)<strong>:</strong></p>
+                            <p class="mt-1 mr-2"><strong>Fechas: </strong></p>
                             <Tag class="mr-1 mb-1 "  style="background-color: #BF5E40"  v-for="(date, index) in route.dates" :value="date" severity="success" />
                         </div>
 

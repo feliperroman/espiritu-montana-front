@@ -3005,14 +3005,19 @@
 }
 
 .p-carousel .p-carousel-item{
+  padding: 0px;
+
   margin-bottom: 20px !important;
 }
 
 .v-carousel .v-carousel__controls  {
+  padding: 0px;
+
   display: none;
 }
 
 .p-carousel .p-carousel-content .p-carousel-prev  {
+  padding: 0px;
   width: 2rem;
   height: 2rem;
   color: #BF5E40 !important;
@@ -3025,6 +3030,8 @@
 }
 
 .p-carousel .p-carousel-content .p-carousel-next{
+  padding: 0px;
+
   width: 2rem;
   height: 2rem;
   color: #BF5E40 !important;
@@ -3037,6 +3044,8 @@
 
 .p-carousel .p-carousel-content .p-carousel-prev,
 .p-carousel .p-carousel-content .p-carousel-next {
+  padding: 0px;
+
   width: 2rem;
   height: 2rem;
   color: #6c757d;

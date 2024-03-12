@@ -92,7 +92,7 @@ export default {
         return {
             httpService: new HttpService(),
             routes: [],
-            url_base: import.meta.env.VITE_RUTA_BACKEND,
+            url_base: import.meta.env.VITE_RUTA_IMG,
             birthdayMenu: false,
             dateFilter: null,
             filterPlace: null,

@@ -24,29 +24,26 @@
 
                         </v-col>
                         <v-col cols="12" xl="3" lg="4" md="4" sm="12" xs="12">
-                            <div class="mt-0 container card mb-0 cards-dash2">
-                                <!-- <h4>Viaje de Experiencias, Aventura y Naturaleza en Cada Ruta</h4> -->
-                                <p style="font-family: 'acumin', sans-serif;font-style: normal;">
-                                    Te invitamos a explorar las regiones de una manera diferente, brindándote una
-                                    experiencia más profunda e íntima con la montaña. La felicidad traducida en
-                                    movimiento y
-                                    bicicleta
+                            <div class="mt-0 container card mb-0 cards-dash1">
+                                <!-- <h4>Ciclomontañismo y Desarrollo Económico Local Responsable</h4> -->
+                                <p class="mb-0" style="font-family: 'acumin', sans-serif;font-style: normal;">
+                                    Una experiencia significativa:
+                                    <br>
+Te invitamos a explorar las regiones de una manera diferente, brindándote una experiencia más profunda e íntima con la montaña. La felicidad traducida en movimiento y bicicleta. 
                                 </p>
                             </div>
 
                         </v-col>
                         <v-col cols="12" xl="3" lg="4" md="4" sm="12" xs="12">
-                            <div class="mt-0 container card mb-0 cards-dash1">
-                                <!-- <h4>Ciclomontañismo y Desarrollo Económico Local Responsable</h4> -->
-                                <p class="mb-0" style="font-family: 'acumin', sans-serif;font-style: normal;">
-                                    Te invitamos a explorar las regiones de una manera diferente, brindándote una
-                                    experiencia más profunda e íntima con la montaña. La felicidad traducida en
-                                    movimiento y
-                                    bicicleta.
+                            <div class="mt-0 container card mb-0 cards-dash2">
+                                <!-- <h4>Viaje de Experiencias, Aventura y Naturaleza en Cada Ruta</h4> -->
+                                <p style="font-family: 'acumin', sans-serif;font-style: normal;">
+                                    La bici es un gran instrumento de crecimiento. En nuestros destinos, trabajamos en conjunto con las comunidades locales. El ciclomontañismo fomenta la conservación y el intercambio cultural, también crea un ciclo virtuoso de crecimiento y respeto mutuo entre viajeros y residentes, fortaleciendo la conexión entre turismo, economía local y sostenibilidad.
                                 </p>
                             </div>
 
                         </v-col>
+                       
 
                     </v-row>
                 </div>

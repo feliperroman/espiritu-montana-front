@@ -52,7 +52,7 @@ export default {
                 numVisible: 1,
                 numScroll: 1
             }],
-            url_base: import.meta.env.VITE_RUTA_BACKEND,
+            url_base: import.meta.env.VITE_RUTA_IMG,
 
 
         }

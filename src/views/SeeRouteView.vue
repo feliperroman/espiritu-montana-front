@@ -400,7 +400,7 @@ export default {
             ],
             httpService: new HttpService(),
             route: this.$store.state.viewRoute,
-            url_base: import.meta.env.VITE_RUTA_BACKEND,
+            url_base: import.meta.env.VITE_RUTA_IMG,
             showPaquete: false,
             selectedPackage: null,
             reserva: {},

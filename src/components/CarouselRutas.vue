@@ -9,7 +9,7 @@
             <template #item="slotProps" class="mb-0" style="margin-bottom: 20px;"  >
                 <div class="border-1 surface-border border-round m-2 text-center  h-100"
                     style="position: relative; border-radius: 20px !important; background-color: #231F20; border: 0px solid #5d7800 !important; padding-bottom: 30px; color: #EEE9D7;">
-                    <v-img :src="displayedImage(slotProps.data.images[0])" height="250px" cover
+                    <v-img :src="slotProps.data.images === false ? norutas : displayedImage(slotProps.data.images[0])" height="250px" cover
                         style="object-fit: cover; border-top-left-radius: 20px !important; border-top-right-radius: 20px !important;"></v-img>
                     <!-- <div class="mb-0" style="background-color: #c5c5c5;">
                         <img :src="displayedImage(slotProps.data.images[0])" :alt="slotProps.data.title"
@@ -376,6 +376,7 @@
 </template>
 
 <script >
+import norutas from '../assets/imgs/norutas.png'
 import moment from 'moment';
 import HttpService from '../services/httpServices'
 export default {
@@ -395,6 +396,7 @@ export default {
                 { name: 'COMPENSAR EPS', code: 'FR1' },
 
             ],
+            norutas: norutas,
 
             dialogCantidadReservas: false,
             dialogAddReserva: false,
@@ -427,7 +429,7 @@ export default {
             httpService: new HttpService(),
             recent_routes: [],
             showPaquete: false,
-            url_base: import.meta.env.VITE_RUTA_BACKEND,
+            url_base: import.meta.env.VITE_RUTA_IMG,
             selectedPackage: null,
         }
     },
@@ -533,6 +535,7 @@ export default {
             const basePath = this.url_base;
             //OJO ESTO
             if (image) {
+
                 return basePath + image;
             } else {
                 return basePath;
@@ -569,9 +572,7 @@ export default {
                 // Agregar objetos adicionales según la cantidad faltante
                 for (let i = 0; i < objetosFaltantes; i++) {
                     array.push({
-                        images: [
-                            'files/img_route_49817e7b3aa4649e7ebd97670be1ed25.jpeg'
-                        ],
+                        images: false,
                         quota_status: 'Pronto',
                         title: 'Pronto Nuevas Rutas',
                         km: '0',

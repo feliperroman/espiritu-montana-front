@@ -96,6 +96,30 @@ const routes = [
                 }
             },
             {
+                path: '/verComentarios',
+                name: 'verComentarios',
+                component: () => import('./views/seeComments.vue'),
+                meta: {
+                    requiresAuth: true,
+                }
+            },
+            {
+                path: '/verImagenes',
+                name: 'verImagenes',
+                component: () => import('./views/seeImages.vue'),
+                meta: {
+                    requiresAuth: true,
+                }
+            },
+            {
+                path: '/verVideos',
+                name: 'verVideos',
+                component: () => import('./views/seeVideos.vue'),
+                meta: {
+                    requiresAuth: true,
+                }
+            },
+            {
                 path: '/payment',
                 name: 'payment',
                 component: () => import('./views/Payment.vue')

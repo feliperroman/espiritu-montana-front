@@ -1,7 +1,6 @@
 <template>
   <Toast />
-  <a href="" class="float" target="_blank"
-    @click="toWpp()">
+  <a href="" class="float" target="_blank" @click="toWpp()">
     <i class="pi pi-whatsapp my-float"></i>
   </a>
   <div @click="onWrapperClick">
@@ -10,25 +9,24 @@
     left: 0;
     width: 100%;
     z-index: 1000;" />
-    <div v-if="showMenu" class="layout-sidebar" @click="onSidebarClick" :style="$vuetify.display.xs ? 'left: -9px;' : ''">
+    <div v-if="showMenu" class="layout-sidebar" @click="onSidebarClick"
+      :style="$vuetify.display.xs ? 'left: -9px;' : ''">
       <AppMenu :model="menu" @menuitem-click="onMenuItemClick" />
     </div>
-    <div v-if="$route.path == '/'" >
-      
-      <v-carousel   class="carousel-image"  cycle interval="4000"  hide-delimiters :show-arrows="false"
-        height="100vh">
+    <div v-if="$route.path == '/'">
+      <v-carousel class="carousel-image" cycle interval="4000" hide-delimiters :show-arrows="false" height="100vh">
         <!-- <template v-slot:prev="{ props }">
           <v-btn variant="elevated" @click="props.onClick" icon="pi pi-angle-left"></v-btn>
         </template>
-        <template v-slot:next="{ props }">
+<template v-slot:next="{ props }">
           <v-btn variant="elevated" icon="pi pi-angle-right" @click="props.onClick"></v-btn>
         </template> -->
-        <v-carousel-item :show-arrows="false"  :src="carousel1" cover>
-        
-         </v-carousel-item>
-        <v-carousel-item :show-arrows="false"  :src="carousel2" cover></v-carousel-item>
-        <v-carousel-item :show-arrows="false"  :src="carousel3" cover></v-carousel-item> 
-        <v-carousel-item :show-arrows="false"  :src="carousel4" cover></v-carousel-item> 
+        <v-carousel-item v-for="(img, ix) of all_img_carousel" :show-arrows="false" :src="displayedImage(img.image_url)" cover>
+
+        </v-carousel-item>
+        <!-- <v-carousel-item :show-arrows="false" :src="carousel2" cover></v-carousel-item>
+        <v-carousel-item :show-arrows="false" :src="carousel3" cover></v-carousel-item>
+        <v-carousel-item :show-arrows="false" :src="carousel4" cover></v-carousel-item> -->
       </v-carousel>
       <div style="position: absolute;
       z-index: 2;
@@ -39,11 +37,15 @@
   color: #EEE9D7; /* Color del texto */
   text-align: center;
   /* Centra el texto horizontalmente */">
-  <h1 class="mt-0 mb-0"  :style="$vuetify.display.xl ? 'font-size: 14vh;' : $vuetify.display.lg ? 'font-size: 12vh;' :  $vuetify.display.md ? 'font-size: 10vh;' : $vuetify.display.sm ? 'font-size: 8vh;' :  $vuetify.display.xs ? 'font-size: 6vh;' : ''" style=" font-family: 'nexarust', sans-serif;font-style: normal; font-weight: bold; ">SOMOS</h1>
-            <h2 class="mt-0 mb-0" :style="$vuetify.display.xl ? 'font-size: 14vh;' : $vuetify.display.lg ? 'font-size: 14vh;' : $vuetify.display.md ? 'font-size: 12vh;' : $vuetify.display.sm ? 'font-size: 10vh;' : $vuetify.display.xs ? 'font-size: 8vh;' : ''" style="font-family: 'nexarust', sans-serif !important; font-weight: normal; " >ESPIRITU</h2>
-       
+        <h1 class="mt-0 mb-0"
+          :style="$vuetify.display.xl ? 'font-size: 14vh;' : $vuetify.display.lg ? 'font-size: 12vh;' : $vuetify.display.md ? 'font-size: 10vh;' : $vuetify.display.sm ? 'font-size: 8vh;' : $vuetify.display.xs ? 'font-size: 6vh;' : ''"
+          style=" font-family: 'nexarust', sans-serif;font-style: normal; font-weight: bold; ">SOMOS</h1>
+        <h2 class="mt-0 mb-0"
+          :style="$vuetify.display.xl ? 'font-size: 14vh;' : $vuetify.display.lg ? 'font-size: 14vh;' : $vuetify.display.md ? 'font-size: 12vh;' : $vuetify.display.sm ? 'font-size: 10vh;' : $vuetify.display.xs ? 'font-size: 8vh;' : ''"
+          style="font-family: 'nexarust', sans-serif !important; font-weight: normal; ">ESPIRITU</h2>
 
-          </div>
+
+      </div>
     </div>
     <div class="layout-main-container wrapper img-back">
 
@@ -61,6 +63,8 @@
 </template>
 
 <script>
+import HttpService from './services/httpServices'
+
 import carousel4 from '../public/images/Slider1.jpg';
 import carousel2 from '../public/images/Slider2.jpg';
 import carousel3 from '../public/images/Slider3.jpg';
@@ -75,8 +79,11 @@ export default {
     return {
       layoutMode: 'static',
       showMenu: false,
+      all_img_carousel: [],
+      httpService: new HttpService(),
       carousel1: carousel1,
       carousel2: carousel2,
+      url_base: 'http://localhost:8086/',
       carousel3: carousel3,
       carousel4: carousel4,
       staticMenuInactive: true,
@@ -120,7 +127,21 @@ export default {
               ]
             },
             {
-              label: 'Gestión Media', icon: 'pi pi-fw pi-camera', to: '/media', visible: () => this.isAdmin()
+              label: 'Gestión Media', icon: 'pi pi-fw pi-camera', visible: () => this.isAdmin(),
+              items: [
+                {
+                  label: 'Agregar Media', icon: 'pi pi-fw pi-plus', to: '/media',
+                },
+                {
+                  label: 'Ver comentarios', icon: 'pi pi-fw pi-star-fill', to: '/verComentarios',
+                },
+                {
+                  label: 'Ver imagenes', icon: 'pi pi-fw pi-images', to: '/verImagenes',
+                },
+                {
+                  label: 'Ver videos', icon: 'pi pi-fw pi-youtube', to: '/verVideos',
+                }
+              ]
             },
           ]
         },
@@ -133,7 +154,36 @@ export default {
       this.$toast.removeAllGroups();
     }
   },
+  created(){
+    this.getGallery()
+  },
   methods: {
+    displayedImage(image) {
+      const basePath = this.url_base;
+      //OJO ESTO
+      if (image) {
+        return basePath + image;
+      } else {
+        return basePath;
+      }
+    },
+    async getGallery() {
+      try {
+        const get_gallery = await this.httpService.getRequest('clients/getCarousel')
+        if (get_gallery.error) {
+          this.$toast.add({ severity: 'error', summary: 'Error', detail: 'Ha ocurrido un error al mostrar la galería', life: 4000 });
+          this.loader = false
+        } else if (!get_gallery.data && !get_gallery.error) {
+          this.$toast.add({ severity: 'info', summary: 'Info', detail: 'No existen imagenes', life: 4000 });
+          this.loader = false
+        } else {
+          this.all_img_carousel = get_gallery.data
+          this.loader = false
+        }
+      } catch (error) {
+        this.$toast.add({ severity: 'error', summary: 'Error', detail: 'Error en la función getGallery', life: 4000 });
+      }
+    },
     toWpp() {
       let msg = 'Hola! Tengo interes en obtener más información sobre las rutas de MTB que ofrecen. ¿Podrían ayudarme?'
       let wp = 'https://api.whatsapp.com/send?phone=573054499987&text=' + msg
@@ -174,10 +224,10 @@ export default {
     onMenuToggle() {
       this.showMenu = !this.showMenu;
 
-    
+
 
       event.preventDefault();
-      
+
     },
     hideMenuToggle() {
       this.menuClick = true;
@@ -200,7 +250,7 @@ export default {
       }
 
       event.preventDefault();
-      
+
     },
     onSidebarClick() {
       this.menuClick = true;
@@ -272,7 +322,6 @@ export default {
 </script>
 
 <style lang="scss">
-
 .carousel-image::before {
   content: "";
   position: absolute;
@@ -280,8 +329,10 @@ export default {
   left: 0;
   width: 100%;
   height: 100%;
-  background: rgba(0, 0, 0, 0.6); /* Ajusta el valor alpha según la opacidad deseada */
-  z-index: 1; /* Asegura que el fondo oscuro esté sobre la imagen */
+  background: rgba(0, 0, 0, 0.6);
+  /* Ajusta el valor alpha según la opacidad deseada */
+  z-index: 1;
+  /* Asegura que el fondo oscuro esté sobre la imagen */
 }
 
 .im {
@@ -311,8 +362,7 @@ export default {
 }
 
 body {
-  background-color: #EEE9D7
-  //background-color: black // background-repeat: repeat;
+  background-color: #EEE9D7 //background-color: black // background-repeat: repeat;
     // background-image: linear-gradient(180deg, rgba(0, 0, 0, 0.663) 0%, rgba(0, 0, 0, 0.664) 35%, rgba(0, 0, 0, 0.666) 100%), url(/public/images/Rutas/ruta_jardin.jpg) !important;
 
 }
@@ -341,4 +391,3 @@ body {
 
 }
 </style>
-

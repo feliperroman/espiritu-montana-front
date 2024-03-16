@@ -324,6 +324,13 @@ export default {
                             all_images.append('id_route', route._id)
                             await this.httpService.postRequestFormDataA('routes/images', all_images)
                         }
+                        this.route = {}
+                        this.packages = []
+                        this.includePackages = []
+                        this.images = []
+                        this.dates = []
+                        this.preBook = false
+                        this.includesRoute = []
                     }
                 }
             } catch (error) {

@@ -6,8 +6,9 @@
                 class="p-button-rounded  p-button-text" v-tooltip.top="'Regresar'" @click="$router.push('/rutas')"
                 style="color: #BF5E40; float: right;" />
             <v-row no-gutters>
-                <v-col cols="12" sm="12" md="12" lg="6" xl="6">
+                <v-col cols="12" sm="12" md="6" lg="6" xl="6">
                     <div>
+                       
                         <v-carousel cycle interval="4000" show-arrows="hover"
                             :style="$vuetify.display.xs || $vuetify.display.sm ? '  height: auto' : $vuetify.display.lg ? 'max-height: 70vh;' : 'max-width: 80%; margin-left: auto; margin-right: auto; border-radius: 20px !important;'">
                             <template v-slot:prev="{ props }">
@@ -22,7 +23,7 @@
                         </v-carousel>
                     </div>
                 </v-col>
-                <v-col cols="12" sm="12" md="12" lg="6" xl="6" style="position: relative; overflow-x: hidden; overflow-y: auto;">
+                <v-col cols="12" sm="12" md="6" lg="6" xl="6" style="position: relative; overflow-x: hidden; overflow-y: auto;">
                     <h2 style="text-align: center; text-transform: uppercase; font-family: 'nexarust', sans-serif;font-style: normal; font-weight: bold;"
                         class="text-center" :style=" $vuetify.display.xs ? 'margin-top: 1rem' :  $vuetify.display.sm ? 'margin-top: 1rem' : ''">{{ route.title ?
                             route.title.toUpperCase() : 'Sin título' }}</h2>
@@ -123,19 +124,19 @@
                     }}</strong> </h4>
                     <Tag  v-if="!$vuetify.display.xs" class="ml-2  " :value="selectedPackage.price ? 'INVERSIÓN COP $' +
                         selectedPackage.price.toLocaleString() : ''" :severity="'success'"
-                        style="height: 5vh;  width: 43vh;font-size: 3vh;background-color: #BF5E40; font-family: 'acumin', sans-serif;font-style: normal; font-weight: normal;" />
+                        style="min-height: 5vh;  min-width: 43vh;font-size: 3vh;background-color: #BF5E40; font-family: 'acumin', sans-serif;font-style: normal; font-weight: normal;" />
                 </div>
                 <div v-if="$vuetify.display.xs" style="text-align: center; margin-bottom: 8%;">
                     <Tag  class="ml-2  " :value="selectedPackage.price ? ' COP $' +
                         selectedPackage.price.toLocaleString() : ''" :severity="'success'"
                         style="height: 5vh;  font-size: 3vh;background-color: #BF5E40; font-family: 'acumin', sans-serif;font-style: normal; font-weight: normal;" />
                 </div>
-                <div style="font-family: 'acumin', sans-serif;font-style: normal; font-weight: normal;" v-if="route.prebook"
+                <div class="mt-5" style="font-family: 'acumin', sans-serif;font-style: normal; font-weight: normal;" v-if="route.prebook"
                     :style="$vuetify.display.xs ? 'text-align: center; margin-bottom: 8%' : 'display: flex; justify-content: space-between;'">
                     <h5 class="mt-0 " style="color: #231F20"><strong>{{ 'PRE RESERVA' + ' ' + route.percentage_prebook + '%' }}</strong> </h5>
                     <Tag  class="ml-2  " :value="selectedPackage.price ? 'INVERSIÓN COP $' +
                         calculatePrebook().toLocaleString() : ''" :severity="'success'"
-                        style="height: 5vh;  font-size: 3vh;background-color: #BF5E40; font-family: 'acumin', sans-serif;font-style: normal; font-weight: normal;" />
+                        style="min-height: 5vh;  min-width: 43vh;background-color: #BF5E40; font-family: 'acumin', sans-serif;font-style: normal; font-weight: normal;" />
                 </div>
 
                 <p style="font-family: 'acumin', sans-serif; font-style: normal; font-weight: normal; min-height: 7vh;" class="ml-1 mr-1 mt-3 mb-3 "

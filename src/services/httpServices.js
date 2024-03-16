@@ -7,10 +7,8 @@ export default class MakeRequestService {
             //     token
             // }
         }).catch((error) => {
-            console.log("🚀 ~ MakeRequestService ~ getRequest ~ error:", error)
             return error
         });
-        console.log("🚀 ~ MakeRequestService ~ getRequest ~ response:", response)
         if (response.name == 'AxiosError') {
             return response
         } else {
@@ -105,7 +103,6 @@ export default class MakeRequestService {
     }
 
     async postRequestFormDataA(url, data) {
-        console.log("🚀 ~ file: httpServices.js:108 ~ MakeRequestService ~ postRequestFormDataA ~ data:", data)
         for (const value of data.values()) {
             console.log(value);
           }
@@ -118,7 +115,6 @@ export default class MakeRequestService {
         }).catch((error) => {
             return error
         });
-        console.log("🚀 ~ file: httpServices.js:118 ~ MakeRequestService ~ postRequestFormDataA ~ response:", response)
         if (response.name == 'AxiosError') {
             return response
         } else {

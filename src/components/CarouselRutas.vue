@@ -21,8 +21,7 @@
                         <h6 class="mb-1 mt-0"
                             style=" font-family: 'nexarust', sans-serif;font-style: normal; font-weight: bold;">{{
                                 slotProps.data.title ? slotProps.data.title.toUpperCase() : 'Sin título' }}
-                            {{
-                                slotProps.data.test ? '' : slotProps.data.km ? slotProps.data.km + 'KM' : 'Sin km' }}</h6>
+                            </h6>
                     </div>
                    
                     <div v-if="$vuetify.display.xs"  class="px-2 mt-2 d-flex justify-content-center">
@@ -38,9 +37,12 @@
                                 slotProps.data.test ? '' : slotProps.data.km ? slotProps.data.km + 'KM' : 'Sin km' }}</h6>
                             </div>
                     <div v-if="slotProps.data.dates" class="mt-2 mb-0 px-4">
-                        <h6 class="text-left ml-1" style="font-family: 'acumin', sans-serif;font-style: normal;">
+                        <h6 class="text-left mb-0 mt-4 ml-1" style="font-family: 'acumin', sans-serif;font-style: normal;">
                             Duración: {{ slotProps.data.dates ? slotProps.data.dates.length + ' días'
                                 : 0 }}</h6>
+                                  <h6 class="text-left mt-0 ml-1" style="font-family: 'acumin', sans-serif;font-style: normal;">
+                            Kilometros: {{
+                                slotProps.data.test ? '' : slotProps.data.km ? slotProps.data.km + 'KM' : 'Sin km' }}</h6>
 
                     </div>
                     <div class="py-1 px-4 text-left ml-1 mt-0 mb-5">
@@ -430,6 +432,7 @@ export default {
             recent_routes: [],
             showPaquete: false,
             url_base: import.meta.env.VITE_RUTA_IMG,
+            // url_base: 'http://localhost:8086/',
             selectedPackage: null,
         }
     },

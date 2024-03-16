@@ -4,9 +4,9 @@
             <div  class="card mt-0" style="background-color: #EEE9D7; border: 0px; box-shadow: none !important;">
                 <h2 class="text-center mt-0" style="text-align: center; text-transform: uppercase; color: #231F20; font-family: 'nexarust', sans-serif;font-style: normal; font-weight: bold;">TODAS LAS RUTAS</h2>
                 <v-row no-gutters>
-                    <v-col v-if="routes?.length > 0" cols="12" xl="3" lg="3" md="4" sm="12" xs="12" v-for="(route, index) of routes"
+                    <v-col v-if="routes?.length > 0" cols="12" xl="3" lg="3" md="3" sm="12" xs="12" v-for="(route, index) of routes"
                         class=" d-flex justify-content-around">
-                        <Card class=" ml-2 mr-2 mb-5 mt-3"
+                        <Card class="w-100 ml-2 mr-2 mb-5 mt-3"
                             style="border-radius: 20px !important; color: #EEE9D7; position: relative; padding-bottom: 30px; background-color: #231F20;">
                             <template #header>
                                 <v-img height="290px"  :src="displayedImage(route.images[0])" cover
@@ -47,7 +47,7 @@
                                     <p v-html="route.preview_description"></p>
 
                                 </div>
-                                <div v-if="!route.test && marcarEventosFinalizados(route)" class="flex align-items-center justify-content-center ">
+                                <div v-if="marcarEventosFinalizados(route)" class="flex align-items-center justify-content-center ">
                                     <Button rounded @click="viewRoute(route, index)" class="mb-3" icon="pi pi-eye"
                                         label="Ver más"
                                         style="color:#231F20; background-color: white;position: absolute; bottom: 0; border: 1px solid #231F20;" />
@@ -93,6 +93,7 @@ export default {
             httpService: new HttpService(),
             routes: [],
             url_base: import.meta.env.VITE_RUTA_IMG,
+            // url_base: 'http://localhost:8086/',
             birthdayMenu: false,
             dateFilter: null,
             filterPlace: null,
@@ -123,6 +124,36 @@ export default {
 
             }
 
+        },
+        marcarEventosFinalizados2(rutas) {
+            for (const evento of rutas) {
+                let fechaActual = new Date();
+
+                let obtenerFechaProxima = fechas => {
+                    return fechas
+                        .map(fecha => new Date(fecha.split("/").reverse().join("-")))
+                        .sort((a, b) => a - b)[0];
+                };
+                let fechaProxima = obtenerFechaProxima(evento.dates); // Utiliza tu lógica para obtener la fecha más próxima
+
+                if (fechaProxima > fechaActual) {
+                     evento.finalizado = false;
+                } else {
+                    console.log('true')
+                     evento.finalizado = true;
+
+                }
+            }
+            rutas.sort((a, b) => {
+        if (a.finalizado && !b.finalizado) {
+            return 1; // a viene después de b
+        } else if (!a.finalizado && b.finalizado) {
+            return -1; // a viene antes de b
+        } else {
+            return 0; // no se cambia el orden
+        }
+    });
+            return rutas
 
         },
         ordenarEventosPorFechaProxima(eventos) {
@@ -258,9 +289,10 @@ export default {
                         if (sort.length < 4) {
                             let add = this.completarArrayConObjetos(sort)
                             this.routes = add
-
                         } else {
-                            this.routes = sort
+                            let sortFinish =this.marcarEventosFinalizados2(sort)
+                            console.log("🚀 ~ getAllRoutes ~ sortFinish:", sortFinish)
+                            this.routes =  sortFinish
 
                         }
                     }

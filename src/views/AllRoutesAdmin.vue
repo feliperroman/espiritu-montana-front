@@ -127,9 +127,9 @@
                         </div>
                         <div class="field mt-0 mb-0">
                             <label>Activar pre reserva</label>
-                            <v-switch class="mb-0" v-model="preBook" inset style="color: #BF5E40;" label=""></v-switch>
+                            <v-switch class="mb-0" v-model="route_edit.prebook" inset style="color: #BF5E40;" label=""></v-switch>
                         </div>
-                        <div v-if="preBook" class="field">
+                        <div v-if="route_edit.prebook" class="field">
                             <label style="text-align: center;">Porcentaje de pre-reserva</label>
                             <InputNumber class="mt-0 mb-0" v-model="route_edit.percentage_prebook" :required="true"
                                 autofocus inputId="integeronly" placeholder="Escriba el porcentaje en número ej: 40" />
@@ -146,6 +146,33 @@
                                     icon="pi pi-eye" class="ms:w-full p-button-outlined mr-2 ml-2  "
                                     @click="seePackage(item, index)" v-tooltip.top="'Ver paquete'" />
                             </div>
+                        </div>
+                        <div class="field">
+                            <label>Imagenes</label>
+                            <Button style="background-color: #BF5E40; color: white;" label="Agregar imagen"
+                                icon="pi pi-plus" class="ms:w-full p-button-outlined mr-2 ml-2 mb-3" @click="addImg()"
+                                v-tooltip.top="'Agregar imagen'" />
+                            <div v-if="images?.length > 0" class="mt-4 mb-4 ml-2 mr-2 text-left">
+                                <v-badge v-for="(image, index) of images" color="success"
+                                    :content="'Foto ' + (index + 1)" :key="index" inline @click="deleteImgNew(image, index)" />
+                            </div>
+                            <v-row justify="center">
+                                <v-col v-if="route_edit.images?.length > 0" cols="6"
+                                    v-for="(image, index) of route_edit?.images" :index="index">
+                                    <div>
+                                    </div>
+                                    <div class="cont">
+                                        <img :src="displayedImage(image)" class="img"
+                                            style="object-fit: cover;object-position: center center;height: 47.5vh; width: 45.5vh;">
+                                    </div>
+                                    <div>
+                                        <Button style="background-color: #BF5E40; color: white;" label="Eliminar"
+                                            icon="pi pi-trash"
+                                            class="ms:w-full p-button-outlined mr-2 buttonDtResponsive"
+                                            @click="deleteImg(image, index)" v-tooltip.top="'Eliminar'" />
+                                    </div>
+                                </v-col>
+                            </v-row>
                         </div>
                     </div>
                     <div style="display: flex; justify-content: center;">
@@ -262,20 +289,45 @@
                         </div>
                     </div>
                 </Dialog>
-                <Dialog v-model:visible="dialogDelete" modal
-                    :header="'Eliminar ruta'" :style="{ width: '50vw' }">
-                   
-                        <h4 class="text-center">Estás seguro de eliminar esta ruta a los clientes?</h4>
-                        <div  class="mt-4"
-                            style="display: flex; justify-content: space-around;">
-                            <Button label="Ocultar" class="mt-2 ml-2 mr-2" @click="deleteRoute(route_delete)"
-                                style="background-color: #BF5E40; color: white; border: 0px;" />
-                        </div>
-                        <div v-if="loader === true" style="text-align:center; padding-top: 20%;" class="loader">
-                            <h3>Cargando...</h3>
-                            <v-progress-circular indeterminate></v-progress-circular>
-                        </div>
+                <Dialog v-model:visible="dialogDelete" modal :header="'Eliminar ruta'" :style="{ width: '50vw' }">
+
+                    <h4 class="text-center">Estás seguro de eliminar esta ruta a los clientes?</h4>
+                    <div class="mt-4" style="display: flex; justify-content: space-around;">
+                        <Button label="Ocultar" class="mt-2 ml-2 mr-2" @click="deleteRoute(route_delete)"
+                            style="background-color: #BF5E40; color: white; border: 0px;" />
+                    </div>
+                    <div v-if="loader === true" style="text-align:center; padding-top: 20%;" class="loader">
+                        <h3>Cargando...</h3>
+                        <v-progress-circular indeterminate></v-progress-circular>
+                    </div>
                 </Dialog>
+                <v-dialog v-model="showDialogImg" width="600" style="border-radius: 15px">
+
+                    <v-card class="dialog-container-profile">
+                        <div>
+                            <div class="d-flex justify-space-between">
+                                <div></div>
+                                <h4 style="text-align: center;">Añadir imagen</h4>
+                                <div>
+                                    <v-btn small icon color="#BF5E40" @click="hideModalAddImg()">
+                                        <v-icon>pi pi-times</v-icon>
+                                    </v-btn>
+                                </div>
+                            </div>
+
+                            <div class="mt-3 inner-container">
+
+                                <v-file-input @change="Preview_image(imgRoute)" label="Escoge tu foto"
+                                    v-model="imgRoute" variant="filled" color="purple" prepend-icon="mdi-camera" />
+                                <v-img :src="previewImg" cover class="profile-picture"></v-img>
+                                <div v-if="imgRoute !== null" style="text-align: center;">
+                                    <Button label="Confirmar" class="mt-2 ml-2 mr-2" @click="addImagesArray(imgRoute)"
+                                        style="background-color: #BF5E40; color: white; border: 0px;" />
+                                </div>
+                            </div>
+                        </div>
+                    </v-card>
+                </v-dialog>
             </div>
         </div>
     </div>
@@ -291,6 +343,7 @@ import HttpService from '../services/httpServices'
 export default {
     data() {
         return {
+            images: [],
             httpService: new HttpService(),
             dialogDelete: false,
             route_delete: null,
@@ -314,7 +367,13 @@ export default {
                 'price': { operator: FilterOperator.AND, constraints: [{ value: null, matchMode: FilterMatchMode.STARTS_WITH }] },
                 'status': { operator: FilterOperator.AND, constraints: [{ value: null, matchMode: FilterMatchMode.STARTS_WITH }] },
                 'quantity_persons': { operator: FilterOperator.AND, constraints: [{ value: null, matchMode: FilterMatchMode.STARTS_WITH }] },
-            }
+            },
+            url_base: 'http://localhost:8086/',
+            showDialogImg: false,
+            previewImg: null,
+            imgRoute: null,
+
+
 
         }
     },
@@ -322,7 +381,64 @@ export default {
         this.getAllRoutes();
     },
     methods: {
-        showEliminar(route){
+        hideModalAddImg(){
+            this.showDialogImg = false
+            this.dialogEdit = true
+
+        },
+        addImagesArray(image) {
+            try {
+                this.images.push(image[0])
+                this.showDialogImg = false
+                this.imgRoute = null
+                this.previewImg = null
+                this.dialogEdit = true
+            } catch (error) {
+                console.log("addImagesArray ~ error:", error)
+            }
+        },
+        Preview_image(image) {
+            if (image == null) {
+                this.previewImg = null
+            } else {
+                this.previewImg = URL.createObjectURL(image[0]);
+            }
+        },
+        addImg() {
+            try {
+                this.showDialogImg = true
+                this.dialogEdit = false
+            } catch (error) {
+                console.log("addImg ~ error:", error);
+            }
+        },
+       
+        deleteImgNew(image, index){
+            this.images.splice(index, 1)
+
+        },
+        deleteImg(image, index) {
+            try {
+                const route_id = this.route_edit._id
+                const all_images = [...this.route_edit.images]
+                all_images.splice(index, 1); // Eliminar la imagen en el índice dado
+                this.route_edit.images = all_images;
+            } catch (error) {
+                console.log("deleteimg error:", error)
+            }
+        },
+        displayedImage(image) {
+            const basePath = this.url_base;
+            //OJO ESTO
+            if (image) {
+                console.log("🚀 ~ displayedImage ~ basePath + image:", basePath + image)
+
+                return basePath + image;
+            } else {
+                return basePath;
+            }
+        },
+        showEliminar(route) {
             try {
                 this.dialogDelete = true
                 this.route_delete = route._id
@@ -330,21 +446,21 @@ export default {
                 console.log("🚀 ~ showEliminar ~ error:", error);
             }
         },
-        async deleteRoute(id){
+        async deleteRoute(id) {
             try {
                 this.loader = true
-                const update_route = await this.httpService.postRequestA('routes/delete', {route: id})
+                const update_route = await this.httpService.postRequestA('routes/delete', { route: id })
                 if (update_route.error) {
-                        this.$toast.add({ severity: 'error', summary: 'Error', detail: 'Ha ocurrido un error al actualizar la ruta, consultar con desarrollador', life: 4000 });
-                    } else if (!update_route.error && !update_route.data) {
-                        this.$toast.add({ severity: 'info', summary: 'Info', detail: 'No se pudo actualizar la ruta', life: 4000 });
-                    } else {
-                        this.$toast.add({ severity: 'success', summary: 'Exitoso', detail: 'Ruta actualizada', life: 4000 });
-                        this.dialogDelete = false;
-                        this.route_delete = null;
-                        this.preBook = false;
-                        this.getAllRoutes();
-                    }
+                    this.$toast.add({ severity: 'error', summary: 'Error', detail: 'Ha ocurrido un error al actualizar la ruta, consultar con desarrollador', life: 4000 });
+                } else if (!update_route.error && !update_route.data) {
+                    this.$toast.add({ severity: 'info', summary: 'Info', detail: 'No se pudo actualizar la ruta', life: 4000 });
+                } else {
+                    this.$toast.add({ severity: 'success', summary: 'Exitoso', detail: 'Ruta actualizada', life: 4000 });
+                    this.dialogDelete = false;
+                    this.route_delete = null;
+                    this.preBook = false;
+                    this.getAllRoutes();
+                }
 
             } catch (error) {
                 console.log("🚀 ~ deleteRoute ~ error:", error);
@@ -369,6 +485,7 @@ export default {
                         prebook: this.preBook ? this.preBook : false,
                         percentage_prebook: route.percentage_prebook,
                         category: route.category,
+                        images: route.images
                     }
                     const update_route = await this.httpService.postRequestA('routes/update', new_route)
                     if (update_route.error) {
@@ -380,7 +497,19 @@ export default {
                         this.dialogEdit = false;
                         this.route_edit = {};
                         this.preBook = false;
+                        if (this.images?.length > 0) {
+                            let all_images = new FormData();
+                            this.images.forEach(image => {
+                                all_images.append('images[]', image)
+                            });
+                            all_images.append('id_route', route._id)
+                            await this.httpService.postRequestFormDataA('routes/images', all_images);
+                            this.images = []
+                            this.previewImg = null
+                            this.imgRoute = null
+                        }
                         this.getAllRoutes();
+
                     }
                 }
             } catch (error) {
@@ -754,6 +883,7 @@ export default {
         openEdit(route) {
             try {
                 this.route_edit = route
+                console.log("🚀 ~ openEdit ~ route:", route)
                 this.dialogEdit = true
 
             } catch (error) {

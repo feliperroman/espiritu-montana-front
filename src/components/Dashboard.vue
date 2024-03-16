@@ -29,7 +29,9 @@
                                 <p class="mb-0" style="font-family: 'acumin', sans-serif;font-style: normal;">
                                     Una experiencia significativa:
                                     <br>
-Te invitamos a explorar las regiones de una manera diferente, brindándote una experiencia más profunda e íntima con la montaña. La felicidad traducida en movimiento y bicicleta. 
+                                    Te invitamos a explorar las regiones de una manera diferente, brindándote una
+                                    experiencia más profunda e íntima con la montaña. La felicidad traducida en
+                                    movimiento y bicicleta.
                                 </p>
                             </div>
 
@@ -38,12 +40,16 @@ Te invitamos a explorar las regiones de una manera diferente, brindándote una e
                             <div class="mt-0 container card mb-0 cards-dash2">
                                 <!-- <h4>Viaje de Experiencias, Aventura y Naturaleza en Cada Ruta</h4> -->
                                 <p style="font-family: 'acumin', sans-serif;font-style: normal;">
-                                    La bici es un gran instrumento de crecimiento. En nuestros destinos, trabajamos en conjunto con las comunidades locales. El ciclomontañismo fomenta la conservación y el intercambio cultural, también crea un ciclo virtuoso de crecimiento y respeto mutuo entre viajeros y residentes, fortaleciendo la conexión entre turismo, economía local y sostenibilidad.
+                                    La bici es un gran instrumento de crecimiento. En nuestros destinos, trabajamos en
+                                    conjunto con las comunidades locales. El ciclomontañismo fomenta la conservación y
+                                    el intercambio cultural, también crea un ciclo virtuoso de crecimiento y respeto
+                                    mutuo entre viajeros y residentes, fortaleciendo la conexión entre turismo, economía
+                                    local y sostenibilidad.
                                 </p>
                             </div>
 
                         </v-col>
-                       
+
 
                     </v-row>
                 </div>
@@ -107,22 +113,22 @@ Te invitamos a explorar las regiones de una manera diferente, brindándote una e
                             <v-icon @click="openWindow('https://www.instagram.com/espiritu.montana')"
                                 class="ml-1 mr-1 mt-1" style="float: right;">pi pi-instagram</v-icon>
 
-                                <v-icon @click="openWindow('https://www.facebook.com/espiritu.montana')"
+                            <v-icon @click="openWindow('https://www.facebook.com/espiritu.montana')"
                                 class="ml-1 mr-1 mt-1" style="float: right;">pi pi-facebook</v-icon>
 
                             <v-icon @click="openWindow('https://www.youtube.com/@espiritudemontana')"
                                 class="ml-1 mr-1 mt-1" style="float: right;">pi pi-youtube</v-icon>
 
-                                <v-icon @click="openWindow('https://www.tiktok.com/@espirit.montana')" class="ml-1 mr-1 mt-1"
-							style="float: right;">
-							<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 448 512"
-								style="color: white !important;">
-								<path fill="#231f2099"
-									d="M448 209.9a210.1 210.1 0 0 1 -122.8-39.3V349.4A162.6 162.6 0 1 1 185 188.3V278.2a74.6 74.6 0 1 0 52.2 71.2V0l88 0a121.2 121.2 0 0 0 1.9 22.2h0A122.2 122.2 0 0 0 381 102.4a121.4 121.4 0 0 0 67 20.1z" />
-							</svg>
-						</v-icon>
+                            <v-icon @click="openWindow('https://www.tiktok.com/@espirit.montana')"
+                                class="ml-1 mr-1 mt-1" style="float: right;">
+                                <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 448 512"
+                                    style="color: white !important;">
+                                    <path fill="#231f2099"
+                                        d="M448 209.9a210.1 210.1 0 0 1 -122.8-39.3V349.4A162.6 162.6 0 1 1 185 188.3V278.2a74.6 74.6 0 1 0 52.2 71.2V0l88 0a121.2 121.2 0 0 0 1.9 22.2h0A122.2 122.2 0 0 0 381 102.4a121.4 121.4 0 0 0 67 20.1z" />
+                                </svg>
+                            </v-icon>
 
-                            
+
                         </div>
                     </div>
 
@@ -170,7 +176,7 @@ Te invitamos a explorar las regiones de una manera diferente, brindándote una e
                 <v-col cols="12">
                     <div class="card " style="background-color:  #EEE9D7;border: 0px; box-shadow: none !important; ">
                         <v-row>
-                            <v-col cols="12" xl="6" lg="6" md="12" sm="12" xs="12">
+                            <v-col cols="12" xl="6" lg="6" md="6" sm="12" xs="12">
                                 <div class="mt-2 " style=" color: #231F20; text-align: center !important;">
                                     <div class="" :style="$vuetify.display.xs ? 'padding: 0.2rem;' : 'padding: 1rem;'">
                                         <h3
@@ -180,7 +186,7 @@ Te invitamos a explorar las regiones de una manera diferente, brindándote una e
                                             style=" color: #231F20;  font-family: 'acumin', sans-serif;font-style: normal; ">
                                             La magia de nuestras montañas en Bicicleta:
                                         </h4>
-                                        <h3  class="mt-0 mb-0"
+                                        <h3 class="mt-0 mb-0"
                                             style=" color: #231F20;  font-family: 'selfie', sans-serif;font-style: normal; ">
                                             Aventuras Grupales Inolvidables
                                         </h3>
@@ -207,10 +213,10 @@ Te invitamos a explorar las regiones de una manera diferente, brindándote una e
                                     </div>
                                 </div>
                             </v-col>
-                            <v-col v-if="!$vuetify.display.xs && !$vuetify.display.sm" cols="12" xl="6" lg="6" md="12"
+                            <v-col v-if="!$vuetify.display.xs && !$vuetify.display.sm" cols="12" xl="6" lg="6" md="6"
                                 sm="12" xs="12">
                                 <div>
-                                    <img :class="$vuetify.display.lg ? 'mt-1' : ''" alt="user header" :src="grupales"
+                                    <img v-if="all_img_exp"  :class="$vuetify.display.lg ? 'mt-1' : ''" alt="user header" :src="displayedImage(all_img_exp.empresas)"
                                         style="object-fit: cover; max-width: 89vh;border-radius: 20px;" />
                                 </div>
                             </v-col>
@@ -220,15 +226,15 @@ Te invitamos a explorar las regiones de una manera diferente, brindándote una e
                 <v-col cols="12">
                     <div class="card" style="background-color:  #EEE9D7;border: 0px; box-shadow: none !important; ">
                         <v-row>
-                            <v-col v-if="!$vuetify.display.xs && !$vuetify.display.sm" cols="12" xl="6" lg="6" md="12"
+                            <v-col v-if="!$vuetify.display.xs && !$vuetify.display.sm" cols="12" xl="6" lg="6" md="6"
                                 sm="12" xs="12">
                                 <div>
-                                    <img :class="$vuetify.display.lg ? 'mt-1' : ''" alt="user header"
-                                        :src="corporativos"
+                                    <img v-if="all_img_exp" :class="$vuetify.display.lg ? 'mt-1' : ''" alt="user header"
+                                    :src="displayedImage(all_img_exp.grupales)"
                                         style="object-fit: cover; max-width: 89vh;border-radius: 20px;" />
                                 </div>
                             </v-col>
-                            <v-col cols="12" xl="6" lg="6" md="12" sm="12" xs="12">
+                            <v-col cols="12" xl="6" lg="6" md="6" sm="12" xs="12">
                                 <div class="mt-2 text-right" style="color: white;  text-align: center !important;">
                                     <div class="" :style="$vuetify.display.xs ? 'padding: 0.2rem;' : 'padding: 1rem;'">
                                         <h3
@@ -268,9 +274,10 @@ Te invitamos a explorar las regiones de una manera diferente, brindándote una e
                 <v-col cols="12">
                     <div class="card " style="background-color:  #EEE9D7;border: 0px; box-shadow: none !important; ">
                         <v-row>
-                            <v-col cols="12" xl="6" lg="6" md="12" sm="12" xs="12">
+                            <v-col cols="12" xl="6" lg="6" md="6" sm="12" xs="12">
                                 <div class="mt-3" style="color: white; text-align: center;">
-                                    <div class=" text-center" :style="$vuetify.display.xs ? 'padding: 0.2rem;' : 'padding: 1rem;'">
+                                    <div class=" text-center"
+                                        :style="$vuetify.display.xs ? 'padding: 0.2rem;' : 'padding: 1rem;'">
                                         <h3 class="text-center"
                                             style="text-transform: uppercase; color: #231F20;  font-family: 'nexarust', sans-serif;font-style: normal; font-weight: bold;">
                                             Riders Extranjeros</h3>
@@ -302,10 +309,10 @@ Te invitamos a explorar las regiones de una manera diferente, brindándote una e
                                     </div>
                                 </div>
                             </v-col>
-                            <v-col v-if="!$vuetify.display.xs && !$vuetify.display.sm" cols="12" xl="6" lg="6" md="12"
+                            <v-col v-if="!$vuetify.display.xs && !$vuetify.display.sm" cols="12" xl="6" lg="6" md="6"
                                 sm="12" xs="12">
                                 <div>
-                                    <img :class="$vuetify.display.lg ? 'mt-1' : ''" alt="user header" :src="extranjeros"
+                                    <img v-if="all_img_exp"  :class="$vuetify.display.lg ? 'mt-1' : ''" alt="user header" :src="displayedImage(all_img_exp.extranjeros)"
                                         style="object-fit: cover; width: 89vh;border-radius: 20px;" />
                                 </div>
                             </v-col>
@@ -335,6 +342,8 @@ export default {
     components: { CarouselRutas, CarouselComentarios },
     data() {
         return {
+            url_base: import.meta.env.VITE_RUTA_IMG,
+            // url_base: 'http://localhost:8086/',
             grupales: grupales,
             videos: [],
             extranjeros: extranjeros,
@@ -392,11 +401,13 @@ export default {
             routes: [],
             categoriesSelect: [],
             locationsSelect: [],
-            routesFilter: []
+            routesFilter: [],
+            all_img_exp: null
 
         }
     },
     mounted() {
+        this.getImgExp();
         this.getFeedIg();
         this.getAllRoutes();
         this.getVideos();
@@ -451,6 +462,32 @@ export default {
         }
     },
     methods: {
+        displayedImage(image) {
+            const basePath = this.url_base;
+            //OJO ESTO
+            if (image) {
+                return basePath + image;
+            } else {
+                return basePath;
+            }
+        },
+        async getImgExp() {
+            try {
+                const get_gallery = await this.httpService.getRequest('clients/getImgExp')
+                if (get_gallery.error) {
+                    this.$toast.add({ severity: 'error', summary: 'Error', detail: 'Ha ocurrido un error al mostrar la galería', life: 4000 });
+                    this.loader = false
+                } else if (!get_gallery.data && !get_gallery.error) {
+                    this.$toast.add({ severity: 'info', summary: 'Info', detail: 'No existen imagenes', life: 4000 });
+                    this.loader = false
+                } else {
+                    this.all_img_exp = get_gallery.data
+                    this.loader = false
+                }
+            } catch (error) {
+                this.$toast.add({ severity: 'error', summary: 'Error', detail: 'Error en la función getGallery', life: 4000 });
+            }
+        },
         viewRoute(ruta) {
             try {
                 const all_routes = this.routes
@@ -500,7 +537,6 @@ export default {
             try {
                 let url = this.url_ig + this.url_fields + this.tkn_ig
                 let result = await this.httpService.getRequest(url)
-                console.log("🚀 ~ getFeedIg ~ result:", result)
                 let new_img = (result.data).filter(img => img.media_type !== 'VIDEO')
                 this.imagesIg = new_img
             } catch (error) {
@@ -535,7 +571,7 @@ export default {
 </script>
 
 <style>
-.p-carousel .p-carousel-content .p-carousel-container .p-carousel-items-content .p-carousel-items-container .p-carousel-item-active .p-btn{
+.p-carousel .p-carousel-content .p-carousel-container .p-carousel-items-content .p-carousel-items-container .p-carousel-item-active .p-btn {
     touch-action: auto;
     pointer-events: auto;
 

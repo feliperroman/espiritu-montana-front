@@ -455,7 +455,7 @@ export default {
         },
         async getTokenAcceptance() {
             try {
-                const get_token = await this.httpService.getRequestQuery(' payment/token_prefirmado', { test: false });
+                const get_token = await this.httpService.getRequestQuery('payment/token_prefirmado', { test: false });
                 if (get_token.error || !get_token.data) {
                     this.$toast.add({ severity: 'error', summary: 'Error', detail: get_token.message, life: 4000 });
                 } else {
@@ -470,7 +470,7 @@ export default {
         },
         async getFinancialInstitutions(token_acceptance) {
             try {
-                const get_financial_institutions = await this.httpService.getRequestQuery(' payment/financial_institutions', { test: false, token_acceptance: token_acceptance });
+                const get_financial_institutions = await this.httpService.getRequestQuery('payment/financial_institutions', { test: false, token_acceptance: token_acceptance });
                 if (get_financial_institutions.error || !get_financial_institutions.data) {
                     this.$toast.add({ severity: 'error', summary: 'Error', detail: get_financial_institutions.message, life: 4000 });
                 } else {

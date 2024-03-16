@@ -22,7 +22,7 @@
                 <i class="pi pi-bars"></i>
             </button>
    
-<!-- 
+
         <ul v-if="rol === 'admin'" class="layout-topbar-menu hidden lg:flex origin-top">
             <li>
                 <h3 style="padding-top: 3.5%; color: white;">{{ nameUser }}</h3>
@@ -33,7 +33,7 @@
                     <span>Log Out</span>
                 </button>
             </li>
-        </ul> -->
+        </ul>
     </div>
 </template>
 

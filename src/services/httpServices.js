@@ -103,9 +103,6 @@ export default class MakeRequestService {
     }
 
     async postRequestFormDataA(url, data) {
-        for (const value of data.values()) {
-            console.log(value);
-          }
         let token = localStorage.getItem("tkn");
         let response = await axios.post(url, data, {
             headers: {
@@ -131,7 +128,6 @@ export default class MakeRequestService {
         }).then(response => {
             // Handle response
 
-            console.log(response.data);
             return response.data;
         })
             .catch(err => {
@@ -151,7 +147,6 @@ export default class MakeRequestService {
         }).then(response => {
             // Handle response
 
-            console.log(response.data);
             return response.data;
         })
             .catch(err => {

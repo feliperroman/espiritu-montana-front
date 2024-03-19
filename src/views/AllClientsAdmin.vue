@@ -465,9 +465,7 @@ export default {
                 if (client) {
                     const client_id = client._id
                     const find_bookings = await this.httpService.postRequestA('users/seeBookings', { client_id: client_id })
-                    console.log("find_bookings:", find_bookings)
                     if (find_bookings.error) {
-                        console.log("find_bookings error:", find_bookings)
                         this.$toast.add({ severity: 'error', summary: 'Error', detail: find_bookings.message, life: 4000 });
                     } else if (!find_bookings.error && find_bookings?.data?.length <= 0) {
                         this.$toast.add({ severity: 'info', summary: 'Info', detail: 'El cliente no ha reservado rutas', life: 4000 });
@@ -485,11 +483,9 @@ export default {
         async showRealprebookings(client) {
             try {
                 if (client) {
-                    console.log("🚀 ~ file: AllClientsAdmin.vue:372 ~ showRealprebookings ~ client:", client)
                     const client_id = client._id
                     const find_bookings = await this.httpService.postRequestA('users/preseeBookings', { client_id: client_id })
                     if (find_bookings.error) {
-                        console.log("find_bookings error:", find_bookings)
                         this.$toast.add({ severity: 'error', summary: 'Error', detail: find_bookings.message, life: 4000 });
                     } else if (!find_bookings.error && find_bookings?.data?.length <= 0) {
                         this.$toast.add({ severity: 'info', summary: 'Info', detail: 'El cliente no tiene pre reservas', life: 4000 });
@@ -507,11 +503,9 @@ export default {
         async confirmPrebook(client, route) {
             try {
                 if (client) {
-                    console.log("🚀 ~ file: AllClientsAdmin.vue:372 ~ showRealprebookings ~ client:", client)
                     const client_id = client._id
                     const find_bookings = await this.httpService.postRequestA('users/confirmPrebook', { client_id: client_id, route_id: route })
                     if (find_bookings.error) {
-                        console.log("find_bookings error:", find_bookings)
                         this.$toast.add({ severity: 'error', summary: 'Error', detail: find_bookings.message, life: 4000 });
                     } else if (!find_bookings.error && find_bookings?.data?.length <= 0) {
                         this.$toast.add({ severity: 'info', summary: 'Info', detail: 'El cliente no ha reservado rutas', life: 4000 });

@@ -34,8 +34,7 @@ export default {
             url_ig: import.meta.env.VITE_URL_IG,
             url_fields: import.meta.env.VITE_URL_FIELDS,
             tkn_ig: import.meta.env.VITE_TOKEN_IG,
-            url_base: import.meta.env.VITE_RUTA_IMG,
-            // url_base: 'http://localhost:8086/',
+            url_base:import.meta.env.DEV ? import.meta.env.VITE_RUTA_IMG_LOCAL : import.meta.env.VITE_RUTA_IMG,
             loader: true
         }
     },

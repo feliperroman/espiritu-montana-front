@@ -83,7 +83,7 @@ export default {
       httpService: new HttpService(),
       carousel1: carousel1,
       carousel2: carousel2,
-      url_base: 'http://localhost:8086/',
+      url_base: import.meta.env.DEV ? import.meta.env.VITE_RUTA_IMG_LOCAL : import.meta.env.VITE_RUTA_IMG,
       carousel3: carousel3,
       carousel4: carousel4,
       staticMenuInactive: true,

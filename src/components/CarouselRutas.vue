@@ -431,8 +431,7 @@ export default {
             httpService: new HttpService(),
             recent_routes: [],
             showPaquete: false,
-            url_base: import.meta.env.VITE_RUTA_IMG,
-            // url_base: 'http://localhost:8086/',
+            url_base:import.meta.env.DEV ? import.meta.env.VITE_RUTA_IMG_LOCAL : import.meta.env.VITE_RUTA_IMG,
             selectedPackage: null,
         }
     },

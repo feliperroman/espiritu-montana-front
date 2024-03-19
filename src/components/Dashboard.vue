@@ -342,8 +342,7 @@ export default {
     components: { CarouselRutas, CarouselComentarios },
     data() {
         return {
-            url_base: import.meta.env.VITE_RUTA_IMG,
-            // url_base: 'http://localhost:8086/',
+            url_base: import.meta.env.DEV ? import.meta.env.VITE_RUTA_IMG_LOCAL : import.meta.env.VITE_RUTA_IMG,
             grupales: grupales,
             videos: [],
             extranjeros: extranjeros,
@@ -528,7 +527,6 @@ export default {
                 } else {
                     this.routes = get_routes.data
                 }
-                console.log("get_routes:", get_routes)
             } catch (error) {
                 console.log("getAllRoutes ~ error:", error);
             }

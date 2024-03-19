@@ -7,8 +7,8 @@
                 <div class="border-1 surface-border border-round m-2 text-center py-5 px-3 h-100"
                     style="position: relative; color: white;border-radius: 20px !important;background-color: #203a33;border: 0px solid #203a33 !important;">
                     <div class="mb-3">
-                        <img :src="displayedImage(slotProps.data.image_url)" :alt="slotProps.data.name" class="w-4 shadow-2"
-                            style="border-radius: 50%; object-fit: cover;" />
+                        <img :src="displayedImage(slotProps.data.image_url)" :alt="slotProps.data.name" class="rounded-full w-6 shadow-2"
+                            style="border-radius: 48%; object-fit: cover;" />
                     </div>
                     <div>
                         <div style="text-align: center; display: flex; justify-content: space-around; color: #EEE9D7" class="mt-3 mb-0">
@@ -52,7 +52,7 @@ export default {
                 numVisible: 1,
                 numScroll: 1
             }],
-            url_base: import.meta.env.VITE_RUTA_IMG,
+            url_base:import.meta.env.DEV ? import.meta.env.VITE_RUTA_IMG_LOCAL : import.meta.env.VITE_RUTA_IMG,
 
 
         }

@@ -27,6 +27,8 @@
                                     ? 'Desde $' + route.price.toLocaleString('es-CO') : route.packages?.length ? 'Desde $' + route.packages[0].price.toLocaleString('es-CO') : 'Sin precio' }}</h7>
                             </template>
                             <template #content class="mt-0">
+                        <p style="text-align: center;font-family: 'acumin', sans-serif;font-style: normal; font-weight: bold;" class="text-center mt-2 mb-4"><strong>{{route?.finalizada ? 'Sin cupos' : 'Cupos disponibles'}}</strong></p>
+
                                 <v-progress-linear v-if="!route.test"
                                     :model-value="valueProgress(route.quantity_persons, route.assistants?.length)"
                                     color="#203a33" height="15" striped class="mt-0">
@@ -92,8 +94,7 @@ export default {
         return {
             httpService: new HttpService(),
             routes: [],
-            url_base: import.meta.env.VITE_RUTA_IMG,
-            // url_base: 'http://localhost:8086/',
+            url_base: import.meta.env.DEV ? import.meta.env.VITE_RUTA_IMG_LOCAL : import.meta.env.VITE_RUTA_IMG,
             birthdayMenu: false,
             dateFilter: null,
             filterPlace: null,
@@ -213,11 +214,15 @@ export default {
         },
         valueProgress(cupos_disponibles, cupos_reservados) {
             try {
-                const porcentaje = (cupos_reservados / cupos_disponibles) * 100;
-                return Math.round(porcentaje);
-            } catch (error) {
-                console.log("valueProgress ~ error:", error)
-            }
+        if (cupos_reservados === 0) {
+            return 100; // Si no hay asistentes, marcamos un 100% de disponibilidad
+        } else {
+            const porcentaje = (cupos_reservados / cupos_disponibles) * 100;
+            return Math.round(porcentaje);
+        }
+    } catch (error) {
+        console.log("valueProgress ~ error:", error)
+    }
         },
         displayedImage(image) {
             const basePath = this.url_base;
@@ -261,7 +266,6 @@ export default {
                 } else if (!get_routes.error && !get_routes.data) {
                     this.$toast.add({ severity: 'info', summary: 'Info', detail: get_routes.message, life: 4000 });
                     let add = this.completarArrayConObjetos([])
-                                console.log("🚀 ~ getAllRoutes ~ add:", add)
                                 this.routes = add
                 } else {
                     let sort = this.ordenarEventosPorFechaProxima(get_routes.data)
@@ -291,7 +295,6 @@ export default {
                             this.routes = add
                         } else {
                             let sortFinish =this.marcarEventosFinalizados2(sort)
-                            console.log("🚀 ~ getAllRoutes ~ sortFinish:", sortFinish)
                             this.routes =  sortFinish
 
                         }

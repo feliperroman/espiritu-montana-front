@@ -86,8 +86,8 @@
                 </v-col>
 
             </v-row>
-            <div v-if="all_images?.length === 0 || !all_images" class="">
-                <h5 class="text-center">Lo sentimos, aún no tienes imagenes agregadas</h5>
+            <div class="mt-1" v-if="all_images?.length === 0 || !all_images" >
+                <h5 class="text-center">Aún no tienes imagenes de la sección galería</h5>
             </div>
 
         </div>
@@ -131,8 +131,7 @@ export default {
             url_ig: import.meta.env.VITE_URL_IG,
             url_fields: import.meta.env.VITE_URL_FIELDS,
             tkn_ig: import.meta.env.VITE_TOKEN_IG,
-            url_base:  import.meta.env.VITE_RUTA_IMG,
-            // url_base: 'http://localhost:8086/',
+            url_base:  import.meta.env.DEV ? import.meta.env.VITE_RUTA_IMG_LOCAL : import.meta.env.VITE_RUTA_IMG,
             loader: true,
             all_img_exp: null,
             showDialogImg: false,

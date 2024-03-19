@@ -656,7 +656,6 @@ export default {
         async createPreBook() {
             try {
                 const create_prereserva = await this.httpService.postRequest('clients/prebookRoute', this.$store.state.route_to_buy);
-                console.log("🚀 ~ file: Payment.vue:345 ~ createPreBook ~ create_prereserva:", create_prereserva)
             } catch (error) {
                 console.log("createPreBook ~ error:", error)
             }
@@ -774,7 +773,6 @@ export default {
         async createReserva() {
             try {
                 const create_reserva = await this.httpService.postRequest('clients/bookRoute', this.route);
-                console.log("🚀 ~ file: Payment.vue:1020 ~ createReserva ~ create_reserva:", create_reserva)
                 if (create_reserva.error) {
 
                 } else if (!create_reserva.error && !create_reserva.data) {
@@ -946,7 +944,6 @@ export default {
                             clearInterval(this.interval)
                             this.incrementValue = 0
                         } else if (status === 'APPROVED') {
-                            console.log('Fuente pago nequi')
                             this.fuentePagoNequi(id, this.route.client)
                         }
                     }
@@ -1285,7 +1282,6 @@ export default {
         },
         async makeTransaction(card_data) {
             try {
-                console.log("makeTransaction ~ card_data:", card_data)
                 let price_normal = this.total_price
                 let price = price_normal + '00'
                 let amount = parseInt(price)
@@ -1314,7 +1310,6 @@ export default {
                     },
 
                 }
-                console.log("🚀 ~ file: Payment.vue:1128 ~ makeTransaction ~ data:", data)
                 const make_transaction = await this.httpService.postRequest('payment/make_transaction', data)
             } catch (error) {
                 console.log("makeTransaction ~ error:", error);

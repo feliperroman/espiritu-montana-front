@@ -401,7 +401,7 @@ export default {
             ],
             httpService: new HttpService(),
             route: this.$store.state.viewRoute,
-            url_base: import.meta.env.VITE_RUTA_IMG,
+            url_base: import.meta.env.DEV ? import.meta.env.VITE_RUTA_IMG_LOCAL : import.meta.env.VITE_RUTA_IMG,
             showPaquete: false,
             selectedPackage: null,
             reserva: {},
@@ -716,11 +716,15 @@ export default {
         },
         valueProgress(cupos_disponibles, cupos_reservados) {
             try {
-                const porcentaje = (cupos_reservados / cupos_disponibles) * 100;
-                return Math.round(porcentaje);
-            } catch (error) {
-                console.log("valueProgress ~ error:", error)
-            }
+        if (cupos_reservados === 0) {
+            return 100; // Si no hay asistentes, marcamos un 100% de disponibilidad
+        } else {
+            const porcentaje = (cupos_reservados / cupos_disponibles) * 100;
+            return Math.round(porcentaje);
+        }
+    } catch (error) {
+        console.log("valueProgress ~ error:", error)
+    }
         },
         cuposdisponibles(dispo, asistentes) {
             try {

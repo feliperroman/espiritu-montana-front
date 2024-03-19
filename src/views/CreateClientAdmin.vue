@@ -212,9 +212,7 @@ export default {
             }
         },
         myUploader(event) {
-            console.log("🚀 ~ file: CreateRoute.vue:212 ~ myUploader ~ event:", event)
             let image = event.files[0]
-            console.log("🚀 ~ file: CreateRoute.vue:214 ~ myUploader ~ image:", image)
             // this.File = null
             // this.totalSize = 0;
             // this.files = event.files
@@ -233,7 +231,6 @@ export default {
             }
         },
         onUpload(event) {
-            console.log("🚀 ~ file: CreateRoute.vue:221 ~ onUpload ~ event:", event)
             this.$toast.add({ severity: 'info', summary: 'Success', detail: 'File Uploaded', life: 3000 });
         },
         addDate(date) {

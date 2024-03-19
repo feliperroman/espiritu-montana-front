@@ -368,7 +368,7 @@ export default {
                 'status': { operator: FilterOperator.AND, constraints: [{ value: null, matchMode: FilterMatchMode.STARTS_WITH }] },
                 'quantity_persons': { operator: FilterOperator.AND, constraints: [{ value: null, matchMode: FilterMatchMode.STARTS_WITH }] },
             },
-            url_base: 'http://localhost:8086/',
+            url_base:import.meta.env.DEV ? import.meta.env.VITE_RUTA_IMG_LOCAL : import.meta.env.VITE_RUTA_IMG,
             showDialogImg: false,
             previewImg: null,
             imgRoute: null,
@@ -431,8 +431,6 @@ export default {
             const basePath = this.url_base;
             //OJO ESTO
             if (image) {
-                console.log("🚀 ~ displayedImage ~ basePath + image:", basePath + image)
-
                 return basePath + image;
             } else {
                 return basePath;
@@ -482,7 +480,7 @@ export default {
                         packages: route.packages,
                         includes: this.includesRoute?.length > 0 ? this.includesRoute : [],
                         preview_description: route.preview_description ? route.preview_description.replace(/\n/g, '<br>') : null,
-                        prebook: this.preBook ? this.preBook : false,
+                        prebook: route.prebook ? route.prebook: false,
                         percentage_prebook: route.percentage_prebook,
                         category: route.category,
                         images: route.images
@@ -518,8 +516,6 @@ export default {
         },
         validateRoute(route) {
             try {
-                console.log("🚀 ~ validateRoute ~ route:", route)
-
                 let errors = [];
                 if (route.dates?.length <= 0) {
                     errors.push('fechas');
@@ -690,8 +686,6 @@ export default {
                     this.$toast.add({ severity: 'success', summary: 'Exitoso', detail: 'Generando archivo, por favor espere', life: 2000 });
                     let data = [];
                     let xlsRows = [];
-                    console.log("descargarAsistentes ~ assistants:", assistants)
-
                     assistants.map(a => {
                         data.push({
                             'Titulo': route.title,
@@ -883,7 +877,6 @@ export default {
         openEdit(route) {
             try {
                 this.route_edit = route
-                console.log("🚀 ~ openEdit ~ route:", route)
                 this.dialogEdit = true
 
             } catch (error) {

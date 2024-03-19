@@ -20,11 +20,12 @@
                         <template #body="slotProps">
                             <div class="text-center">
                                 <Button icon="pi pi-pencil" class="p-button-rounded p-button-text"
-                                    @click="openEdit(slotProps.data)" v-tooltip.top="'Editar'" style="color: #2D5F93;" />
+                                    @click="openEdit(slotProps.data)" v-tooltip.top="'Editar'"
+                                    style="color: #2D5F93;" />
                                 <Button icon="pi pi-eye" class="p-button-rounded  p-button-text"
                                     v-tooltip.top="'Ver comentario'" @click="seeComment(slotProps.data)"
-                                    style="color: #2D5F93" /> 
-                                    <Button icon="pi pi-trash" class="p-button-rounded  p-button-text"
+                                    style="color: #2D5F93" />
+                                <Button icon="pi pi-trash" class="p-button-rounded  p-button-text"
                                     v-tooltip.top="'Eliminar comentario'" @click="deleteClient(slotProps.data)"
                                     style="color: #2D5F93" />
                             </div>
@@ -33,17 +34,33 @@
                 </DataTable>
             </div>
         </div>
-        <Dialog v-if="dialogEdit === true && clientEdit !== null" v-model:visible="dialogEdit" modal header="Editar cliente"
-            :style="{ width: '50vw' }">
+        <Dialog v-if="dialogEdit === true && clientEdit !== null" v-model:visible="dialogEdit" modal
+            header="Editar cliente" :style="{ width: '50vw' }">
             <div class="p-fluid">
                 <div class="field">
                     <label>Nombre</label>
                     <InputText v-model="clientEdit.name" :required="true" autofocus placeholder="Escriba el nombre" />
                 </div>
-                
+
                 <div class="field">
                     <label>Comentario</label>
                     <Textarea v-model="clientEdit.comment" rows="5" cols="30" />
+                </div>
+                <div class="field">
+                    <label>Imagen</label>
+                    <v-row justify="center">
+                        <v-col v-if="clientEdit.image_url" cols="6">
+                            <div class="cont">
+                                <img :src="displayedImage(clientEdit.image_url)" class="img"
+                                    style="object-fit: cover;object-position: center center;height: 47.5vh; width: 45.5vh;">
+                            </div>
+                            <div>
+                                <Button style="background-color: #BF5E40; color: white;" label="Editar"
+                                    icon="pi pi-trash" class="ms:w-full p-button-outlined mr-2 buttonDtResponsive"
+                                    @click="showDialogImg = true" v-tooltip.top="'Editar'" />
+                            </div>
+                        </v-col>
+                    </v-row>
                 </div>
             </div>
             <div v-if="!see" style="display: flex; justify-content: center;">
@@ -52,6 +69,32 @@
                     v-tooltip.top="'Editar comentario'" />
             </div>
         </Dialog>
+        <v-dialog v-model="showDialogImg" width="600" style="border-radius: 15px">
+            <v-card class="dialog-container-profile">
+                <div>
+                    <div class="d-flex justify-space-between">
+                        <div></div>
+                        <h4 style="text-align: center;">Añadir imagen</h4>
+                        <div>
+                            <v-btn small icon color="#BF5E40" @click="hideModalAddImg()">
+                                <v-icon>pi pi-times</v-icon>
+                            </v-btn>
+                        </div>
+                    </div>
+
+                    <div class="mt-3 inner-container">
+
+                        <v-file-input @change="Preview_image(imgRoute)" label="Escoge tu foto" v-model="imgRoute"
+                            variant="filled" color="purple" prepend-icon="mdi-camera" />
+                        <v-img :src="previewImg" cover class="profile-picture"></v-img>
+                        <div v-if="imgRoute !== null" style="text-align: center;">
+                            <Button label="Confirmar" class="mt-2 ml-2 mr-2" @click="updateImg(clientEdit)"
+                                style="background-color: #BF5E40; color: white; border: 0px;" />
+                        </div>
+                    </div>
+                </div>
+            </v-card>
+        </v-dialog>
     </div>
 </template>
 
@@ -75,7 +118,12 @@ export default {
             filtersClients: {
                 'global': { value: null, matchMode: FilterMatchMode.CONTAINS },
                 'name': { operator: FilterOperator.AND, constraints: [{ value: null, matchMode: FilterMatchMode.STARTS_WITH }] },
-            }
+            },
+            url_base: import.meta.env.DEV ? import.meta.env.VITE_RUTA_IMG_LOCAL : import.meta.env.VITE_RUTA_IMG,
+            showDialogImg: false,
+            previewImg: null,
+            imgRoute: null,
+
         }
     },
     mounted() {
@@ -83,7 +131,45 @@ export default {
         // this.getrouteprebook()
     },
     methods: {
-        
+        async updateImg(comment) {
+            try {
+                let all_images = new FormData();
+                all_images.append('image', this.imgRoute[0])
+                all_images.append('_id', comment._id)
+                const result = await this.httpService.postRequestFormDataA('users/imgComment', all_images);
+                if (result.data && !result.error) {
+                    this.$toast.add({ severity: 'success', summary: 'Exitoso', detail: 'Imagen actualizada!', life: 4000 });
+                }else{
+                    this.$toast.add({ severity: 'info', summary: 'Info', detail: 'No se pudo actualizar la foto', life: 4000 });
+
+                }
+                this.getComments();
+                this.imgRoute = null
+                this.showDialogImg = false
+                this.dialogEdit = false
+            } catch (error) {
+                console.log("🚀 ~ updateImg ~ error:", error);
+            }
+        },
+        Preview_image(image) {
+            if (image == null) {
+                this.previewImg = null
+            } else {
+                this.previewImg = URL.createObjectURL(image[0]);
+            }
+        },
+        hideModalAddImg() {
+            this.showDialogImg = false
+        },
+        displayedImage(image) {
+            const basePath = this.url_base;
+            //OJO ESTO
+            if (image) {
+                return basePath + image;
+            } else {
+                return basePath;
+            }
+        },
         async getComments() {
             try {
                 const get_comments = await this.httpService.getRequestA('users/comments')
@@ -106,7 +192,7 @@ export default {
                 console.log("openEdit ~ error:", error)
             }
         },
-        seeComment(comment){
+        seeComment(comment) {
             try {
                 this.dialogEdit = true
                 this.see = true
@@ -117,17 +203,17 @@ export default {
         },
         async editClient(client) {
             try {
-                    const update_client = await this.httpService.postRequestA('users/commentUpdate', client)
-                    if (update_client.error) {
-                        this.$toast.add({ severity: 'error', summary: 'Error', detail: update_client.message, life: 4000 });
-                    } else if (!update_client.error && !update_client.data) {
-                        this.$toast.add({ severity: 'info', summary: 'Info', detail: update_client.message, life: 4000 });
-                    } else {
-                        this.dialogEdit = false
-                        this.clientEdit = null
-                        this.$toast.add({ severity: 'success', summary: 'Exitoso', detail: update_client.message, life: 4000 });
-                        await this.getComments();
-                    }
+                const update_client = await this.httpService.postRequestA('users/commentUpdate', client)
+                if (update_client.error) {
+                    this.$toast.add({ severity: 'error', summary: 'Error', detail: update_client.message, life: 4000 });
+                } else if (!update_client.error && !update_client.data) {
+                    this.$toast.add({ severity: 'info', summary: 'Info', detail: update_client.message, life: 4000 });
+                } else {
+                    this.dialogEdit = false
+                    this.clientEdit = null
+                    this.$toast.add({ severity: 'success', summary: 'Exitoso', detail: update_client.message, life: 4000 });
+                    await this.getComments();
+                }
             } catch (error) {
                 console.log("editClient ~ error:", error);
             }

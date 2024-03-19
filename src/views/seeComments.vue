@@ -60,6 +60,13 @@
                                     @click="showDialogImg = true" v-tooltip.top="'Editar'" />
                             </div>
                         </v-col>
+                        <v-col v-else>
+                            <div>
+                                <Button style="background-color: #BF5E40; color: white;" label="Agregar imagen"
+                                    icon="pi pi-trash" class="ms:w-full p-button-outlined mr-2 buttonDtResponsive"
+                                    @click="showDialogImg = true" v-tooltip.top="'Añadir imagen'" />
+                            </div>
+                        </v-col>
                     </v-row>
                 </div>
             </div>

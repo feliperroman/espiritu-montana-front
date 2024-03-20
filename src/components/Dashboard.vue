@@ -192,7 +192,7 @@
                                         </h3>
                                         <img v-if="$vuetify.display.xs || $vuetify.display.sm"
                                             :class="$vuetify.display.lg ? 'mt-1' : 'mb-4'" alt="user header"
-                                            :src="grupales"
+                                            :src="displayedImage(all_img_exp.grupales)"
                                             style="object-fit: cover; width: 100%; height: auto; border-radius: 20px;" />
                                         <p
                                             style=" color: #231F20;  font-family: 'acumin', sans-serif;font-style: normal; ">
@@ -216,7 +216,7 @@
                             <v-col v-if="!$vuetify.display.xs && !$vuetify.display.sm" cols="12" xl="6" lg="6" md="6"
                                 sm="12" xs="12">
                                 <div>
-                                    <img v-if="all_img_exp"  :class="$vuetify.display.lg ? 'mt-1' : ''" alt="user header" :src="displayedImage(all_img_exp.empresas)"
+                                    <img v-if="all_img_exp"  :class="$vuetify.display.lg ? 'mt-1' : ''" alt="user header" :src="displayedImage(all_img_exp.grupales)"
                                         style="object-fit: cover; max-width: 89vh;border-radius: 20px;" />
                                 </div>
                             </v-col>
@@ -230,7 +230,7 @@
                                 sm="12" xs="12">
                                 <div>
                                     <img v-if="all_img_exp" :class="$vuetify.display.lg ? 'mt-1' : ''" alt="user header"
-                                    :src="displayedImage(all_img_exp.grupales)"
+                                    :src="displayedImage(all_img_exp.empresas)"
                                         style="object-fit: cover; max-width: 89vh;border-radius: 20px;" />
                                 </div>
                             </v-col>
@@ -248,7 +248,7 @@
                                             Ciclomontañismo para Empresas</h3>
                                         <img v-if="$vuetify.display.xs || $vuetify.display.sm"
                                             :class="$vuetify.display.lg ? 'mt-1' : 'mb-4'" alt="user header"
-                                            :src="corporativos"
+                                            :src="displayedImage(all_img_exp.empresas)"
                                             style="object-fit: cover; width: 100%; height: auto; border-radius: 20px;" />
                                         <p class="mt-2 mb-0"
                                             style=" color: #231F20;  font-family: 'acumin', sans-serif;font-style: normal; ">
@@ -290,7 +290,7 @@
                                             Internacionales</h3>
                                         <img v-if="$vuetify.display.xs || $vuetify.display.sm"
                                             :class="$vuetify.display.lg ? 'mt-1' : 'mb-4'" alt="user header"
-                                            :src="extranjeros"
+                                            :src="displayedImage(all_img_exp.extranjeros)"
                                             style="object-fit: cover; width: 100%; height: auto; border-radius: 20px;" />
                                         <p class="mt-2 text-center"
                                             style=" color: #231F20;  font-family: 'acumin', sans-serif;font-style: normal; ">

@@ -181,7 +181,7 @@
                                     <div class="" :style="$vuetify.display.xs ? 'padding: 0.2rem;' : 'padding: 1rem;'">
                                         <h3
                                             style="text-transform: uppercase; color: #231F20;  font-family: 'nexarust', sans-serif;font-style: normal; font-weight: bold;">
-                                            Grupales</h3>
+                                            Salidas Grupales</h3>
                                         <h4 class="mt-0 mb-0"
                                             style=" color: #231F20;  font-family: 'acumin', sans-serif;font-style: normal; ">
                                             La magia de nuestras montañas en Bicicleta:

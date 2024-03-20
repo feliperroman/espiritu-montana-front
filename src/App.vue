@@ -14,7 +14,7 @@
       <AppMenu :model="menu" @menuitem-click="onMenuItemClick" />
     </div>
     <div v-if="$route.path == '/'">
-      <v-carousel class="carousel-image" cycle interval="4000" hide-delimiters :show-arrows="false" height="100vh">
+      <v-carousel class="carousel-image" cycle interval="2000" hide-delimiters :show-arrows="false" height="100vh">
         <!-- <template v-slot:prev="{ props }">
           <v-btn variant="elevated" @click="props.onClick" icon="pi pi-angle-left"></v-btn>
         </template>
@@ -38,10 +38,10 @@
   text-align: center;
   /* Centra el texto horizontalmente */">
         <h1 class="mt-0 mb-0"
-          :style="$vuetify.display.xl ? 'font-size: 14vh;' : $vuetify.display.lg ? 'font-size: 12vh;' : $vuetify.display.md ? 'font-size: 10vh;' : $vuetify.display.sm ? 'font-size: 8vh;' : $vuetify.display.xs ? 'font-size: 6vh;' : ''"
+          :style="$vuetify.display.xl ? 'font-size: 14vh;' : $vuetify.display.lg ? 'font-size: 12vh;' : $vuetify.display.md ? 'font-size: 10vh;' : $vuetify.display.sm ? 'font-size: 8vh;' : $vuetify.display.xs ? 'font-size: 5vh;' : ''"
           style=" font-family: 'nexarust', sans-serif;font-style: normal; font-weight: bold; ">SOMOS</h1>
         <h2 class="mt-0 mb-0"
-          :style="$vuetify.display.xl ? 'font-size: 14vh;' : $vuetify.display.lg ? 'font-size: 14vh;' : $vuetify.display.md ? 'font-size: 12vh;' : $vuetify.display.sm ? 'font-size: 10vh;' : $vuetify.display.xs ? 'font-size: 8vh;' : ''"
+          :style="$vuetify.display.xl ? 'font-size: 14vh;' : $vuetify.display.lg ? 'font-size: 14vh;' : $vuetify.display.md ? 'font-size: 12vh;' : $vuetify.display.sm ? 'font-size: 10vh;' : $vuetify.display.xs ? 'font-size: 6vh;' : ''"
           style="font-family: 'nexarust', sans-serif !important; font-weight: normal; ">ESPIRITU</h2>
 
 
@@ -86,6 +86,7 @@ export default {
       url_base: import.meta.env.DEV ? import.meta.env.VITE_RUTA_IMG_LOCAL : import.meta.env.VITE_RUTA_IMG,
       carousel3: carousel3,
       carousel4: carousel4,
+      arrayImages: [carousel4,carousel3,carousel2],
       staticMenuInactive: true,
       overlayMenuActive: true,
       mobileMenuActive: true,

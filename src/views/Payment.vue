@@ -227,7 +227,8 @@
                                     style="font-family: 'acumin', sans-serif;font-style: normal; font-weight: normal;">
                                     <p v-if="!route.is_prebook" class="mb-0 font-bold"
                                         style="color: #231F20;font-size: 3.5vh; margin-top: 30vh; ">
-                                    ¡Pago completado con éxito! Tú relájate, ¡nosotros nos encargamos de todo!.</p>
+                                        Pago completado con éxito!
+Bienvenido a coleccionar kilómetros con Espíritu de Montaña!</p>
                                 </div>
                                 <div  class="mx-auto mt-7 d-flex justify-center">
                                   <Button label="Finalizar" class="m-1" @click="this.$router.push('/')"

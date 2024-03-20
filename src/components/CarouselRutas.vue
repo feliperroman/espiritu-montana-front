@@ -5,7 +5,7 @@
             style="text-align: center; text-transform: uppercase; color: #231F20; font-family: 'nexarust', sans-serif;font-style: normal; font-weight: bold;">
             RUTAS POR EXPLORAR</h3>
         <Carousel :value="recent_routes" :numVisible="4" :numScroll="3" :responsiveOptions="responsiveOptions"
-            style="margin-bottom: 20px;   overflow: hidden;pointer-events: none !important;" >
+            style="margin-bottom: 20px;   overflow: hidden;" :style="$vuetify.display.xs ? 'pointer-events: none !important;' :  $vuetify.display.sm ? 'pointer-events: none !important;' : ''" >
             <template #item="slotProps" class="mb-0" style="margin-bottom: 20px;"  >
                 <div class="border-1 surface-border border-round m-2 text-center  h-100"
                     style="position: relative; border-radius: 20px !important; background-color: #231F20; border: 0px solid #5d7800 !important; padding-bottom: 30px; color: #EEE9D7;">
@@ -45,7 +45,7 @@
                                 slotProps.data.test ? '' : slotProps.data.km ? slotProps.data.km + 'KM' : 'Sin km' }}</h6>
 
                     </div>
-                    <div class="py-1 px-4 text-left ml-1 mt-0 mb-5">
+                    <div class="py-1 px-4 text-left ml-1 mt-0 mb-5" :style="$vuetify.display.xs ? '' :  $vuetify.display.sm ? '' : 'height: 200px; overflow-y: auto;'">
                         <!-- <p class="mb-4" style="font-family: 'acumin', sans-serif;font-style: normal;">{{
                             slotProps.data.preview_description ? slotProps.data.preview_description : 'Sin descripción' }}
                         </p> -->

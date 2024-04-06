@@ -9,15 +9,13 @@
                     </div>
                     <h3 class="mb-8 mt-0"
                         style="text-align: center; text-transform: uppercase; color: #231F20; font-family: 'nexarust', sans-serif;font-style: normal; font-weight: bold;">
-                        Descubre la libertad sobre ruedas </h3>
+                        {{ $store.state.cms_dashboard ? $store.state.cms_dashboard.title_section_one : '' }} </h3>
                     <v-row class="mt-10 mb-5">
                         <v-col cols="12" xl="3" lg="4" md="4" sm="12" xs="12">
                             <div class="mt-0 container card mb-0 cards-dash " style="">
                                 <!-- <h4>Construyendo Momentos Inolvidables Juntos</h4> -->
                                 <p class="mb-5" style="font-family: 'acumin', sans-serif;font-style: normal;">
-                                    Somos un equipo que trabaja al máximo para brindarte una experiencia que recordaras
-                                    por
-                                    siempre.
+                                    {{ $store.state.cms_dashboard ? $store.state.cms_dashboard.card1_section_one : '' }}
                                 </p>
 
                             </div>
@@ -27,11 +25,8 @@
                             <div class="mt-0 container card mb-0 cards-dash1">
                                 <!-- <h4>Ciclomontañismo y Desarrollo Económico Local Responsable</h4> -->
                                 <p class="mb-0" style="font-family: 'acumin', sans-serif;font-style: normal;">
-                                    Una experiencia significativa:
-                                    <br>
-                                    Te invitamos a explorar las regiones de una manera diferente, brindándote una
-                                    experiencia más profunda e íntima con la montaña. La felicidad traducida en
-                                    movimiento y bicicleta.
+                                    {{ $store.state.cms_dashboard ? $store.state.cms_dashboard.card2_section_one : '' }}
+
                                 </p>
                             </div>
 
@@ -40,11 +35,8 @@
                             <div class="mt-0 container card mb-0 cards-dash2">
                                 <!-- <h4>Viaje de Experiencias, Aventura y Naturaleza en Cada Ruta</h4> -->
                                 <p style="font-family: 'acumin', sans-serif;font-style: normal;">
-                                    La bici es un gran instrumento de crecimiento. En nuestros destinos, trabajamos en
-                                    conjunto con las comunidades locales. El ciclomontañismo fomenta la conservación y
-                                    el intercambio cultural, también crea un ciclo virtuoso de crecimiento y respeto
-                                    mutuo entre viajeros y residentes, fortaleciendo la conexión entre turismo, economía
-                                    local y sostenibilidad.
+                                    {{ $store.state.cms_dashboard ? $store.state.cms_dashboard.card3_section_one : '' }}
+
                                 </p>
                             </div>
 
@@ -59,8 +51,7 @@
                 <div>
                     <h3 class="mb-2 mt-0"
                         style="text-align: left; text-transform: uppercase; color: #231F20; font-family: 'nexarust', sans-serif;font-style: normal; font-weight: bold;">
-                        Encuentra tu
-                        ruta ideal</h3>
+                        {{ $store.state.cms_dashboard ? $store.state.cms_dashboard.title_section_two : '' }}</h3>
                     <v-row class="mt-0 mb-0">
                         <v-col cols="12" xl="3" lg="3" md="3" sm="12" xs="12">
                             <div class="ml-2 mr-2">
@@ -107,7 +98,7 @@
                     <div>
                         <h3 class="mb-1"
                             style="text-align: center; color: #231F20;  font-family: 'selfie', sans-serif;font-style: normal; font-weight: bold; font-size: 60px;">
-                            ¡Somos Espíritu, Somos Movimiento!
+                            {{ $store.state.cms_dashboard ? $store.state.cms_dashboard.title_social_media : '' }}
                         </h3>
                         <div class="mt-0 mb-2" style="color: #231f2099; display: flex; justify-content: center;">
                             <v-icon @click="openWindow('https://www.instagram.com/espiritu.montana')"
@@ -171,7 +162,7 @@
             </div>
             <h3
                 style="text-align: center;  color: #231F20;  font-family: 'nexarust', sans-serif;font-style: normal; font-weight: bold; text-transform: uppercase;">
-                Experiencias</h3>
+                {{ $store.state.cms_dashboard ? $store.state.cms_dashboard.title_experiencess : '' }}</h3>
             <v-row class="mt-4  mb-0 " no-gutters>
                 <v-col cols="12">
                     <div class="card " style="background-color:  #EEE9D7;border: 0px; box-shadow: none !important; ">
@@ -181,14 +172,14 @@
                                     <div class="" :style="$vuetify.display.xs ? 'padding: 0.2rem;' : 'padding: 1rem;'">
                                         <h3
                                             style="text-transform: uppercase; color: #231F20;  font-family: 'nexarust', sans-serif;font-style: normal; font-weight: bold;">
-                                            Salidas Grupales</h3>
+                                            {{ $store.state.cms_dashboard ? $store.state.cms_dashboard.section_groups.title : '' }}</h3>
                                         <h4 class="mt-0 mb-0"
                                             style=" color: #231F20;  font-family: 'acumin', sans-serif;font-style: normal; ">
-                                            La magia de nuestras montañas en Bicicleta:
+                                            {{ $store.state.cms_dashboard ? $store.state.cms_dashboard.section_groups.title_two : '' }}
                                         </h4>
                                         <h3 class="mt-0 mb-0"
                                             style=" color: #231F20;  font-family: 'selfie', sans-serif;font-style: normal; ">
-                                            Aventuras Grupales Inolvidables
+                                            {{ $store.state.cms_dashboard ? $store.state.cms_dashboard.section_groups.subtitle : '' }}
                                         </h3>
                                         <img v-if="$vuetify.display.xs || $vuetify.display.sm"
                                             :class="$vuetify.display.lg ? 'mt-1' : 'mb-4'" alt="user header"
@@ -196,19 +187,8 @@
                                             style="object-fit: cover; width: 100%; height: auto; border-radius: 20px;" />
                                         <p
                                             style=" color: #231F20;  font-family: 'acumin', sans-serif;font-style: normal; ">
-                                            En Espíritu de Montaña, ofrecemos experiencias grupales únicas para todos
-                                            aquellos que deseen explorar y disfrutar de las majestuosas montañas de
-                                            Antioquia, Colombia y destinos internacionales en bicicleta de Montaña.
-                                            Nuestras
-                                            salidas están diseñadas para grupos de entusiastas del ciclismo, sin
-                                            importar tu
-                                            nivel de experiencia, buscamos compartir la emoción de descubrir nuevos
-                                            paisajes
-                                            en bici. Unimos a personas con el mismo espíritu aventurero para vivir
-                                            jornadas
-                                            llenas de desafíos, belleza natural y compañerismo. ¡Únete a sumar
-                                            kilómetros de
-                                            aventura y vive una experiencia de ciclomontañismo que recordarás siempre!
+                                            {{ $store.state.cms_dashboard ? $store.state.cms_dashboard.section_groups.text : '' }}
+
                                         </p>
                                     </div>
                                 </div>
@@ -216,7 +196,8 @@
                             <v-col v-if="!$vuetify.display.xs && !$vuetify.display.sm" cols="12" xl="6" lg="6" md="6"
                                 sm="12" xs="12">
                                 <div>
-                                    <img v-if="all_img_exp"  :class="$vuetify.display.lg ? 'mt-1' : ''" alt="user header" :src="displayedImage(all_img_exp.grupales)"
+                                    <img v-if="all_img_exp" :class="$vuetify.display.lg ? 'mt-1' : ''" alt="user header"
+                                        :src="displayedImage(all_img_exp.grupales)"
                                         style="object-fit: cover; max-width: 89vh;border-radius: 20px;" />
                                 </div>
                             </v-col>
@@ -230,7 +211,7 @@
                                 sm="12" xs="12">
                                 <div>
                                     <img v-if="all_img_exp" :class="$vuetify.display.lg ? 'mt-1' : ''" alt="user header"
-                                    :src="displayedImage(all_img_exp.empresas)"
+                                        :src="displayedImage(all_img_exp.empresas)"
                                         style="object-fit: cover; max-width: 89vh;border-radius: 20px;" />
                                 </div>
                             </v-col>
@@ -239,31 +220,20 @@
                                     <div class="" :style="$vuetify.display.xs ? 'padding: 0.2rem;' : 'padding: 1rem;'">
                                         <h3
                                             style="text-transform: uppercase; color: #231F20;  font-family: 'nexarust', sans-serif;font-style: normal; font-weight: bold;">
-                                            Empresariales</h3>
+                                            {{ $store.state.cms_dashboard ? $store.state.cms_dashboard.section_company.title : '' }}</h3>
                                         <h4 class="mt-0 mb-0"
                                             style=" color: #231F20;  font-family: 'acumin', sans-serif;font-style: normal; ">
-                                            Team Building y Aventuras Corporativas: </h4>
+                                            {{ $store.state.cms_dashboard ? $store.state.cms_dashboard.section_company.title_two : '' }} </h4>
                                         <h3 class="mt-0 mb-0"
                                             style=" color: #231F20;  font-family: 'selfie', sans-serif;font-style: normal; ">
-                                            Ciclomontañismo para Empresas</h3>
+                                            {{ $store.state.cms_dashboard ? $store.state.cms_dashboard.section_company.subtitle : '' }}</h3>
                                         <img v-if="$vuetify.display.xs || $vuetify.display.sm"
                                             :class="$vuetify.display.lg ? 'mt-1' : 'mb-4'" alt="user header"
                                             :src="displayedImage(all_img_exp.empresas)"
                                             style="object-fit: cover; width: 100%; height: auto; border-radius: 20px;" />
                                         <p class="mt-2 mb-0"
                                             style=" color: #231F20;  font-family: 'acumin', sans-serif;font-style: normal; ">
-                                            En Espíritu de Montaña, entendemos la importancia de fortalecer los lazos de
-                                            equipo y ofrecemos experiencias empresariales a través del ciclomontañismo.
-                                            Nuestras actividades están especialmente diseñadas para empresas que buscan
-                                            ofrecer a sus colaboradores una experiencia única fuera del ambiente
-                                            laboral.
-                                            Mediante nuestras salidas, fomentamos el trabajo en equipo, la comunicación
-                                            y el
-                                            liderazgo, todo mientras disfrutamos de la naturaleza y el deporte. Estas
-                                            experiencias no solo son una oportunidad para desconectar del trabajo
-                                            diario,
-                                            sino también para construir relaciones más fuertes y un espíritu de equipo
-                                            renovado.
+                                            {{ $store.state.cms_dashboard ? $store.state.cms_dashboard.section_company.text : '' }}
                                         </p>
                                     </div>
                                 </div>
@@ -280,31 +250,20 @@
                                         :style="$vuetify.display.xs ? 'padding: 0.2rem;' : 'padding: 1rem;'">
                                         <h3 class="text-center"
                                             style="text-transform: uppercase; color: #231F20;  font-family: 'nexarust', sans-serif;font-style: normal; font-weight: bold;">
-                                            Riders Extranjeros</h3>
+                                            {{ $store.state.cms_dashboard ? $store.state.cms_dashboard.section_ext.title : '' }}</h3>
                                         <h4 class="mt-0 mb-0 text-center"
                                             style=" color: #231F20;  font-family: 'acumin', sans-serif;font-style: normal;  ">
-                                            Explora Medellín y Colombia:</h4>
+                                            {{ $store.state.cms_dashboard ? $store.state.cms_dashboard.section_ext.title_two : '' }}</h4>
                                         <h3 class="mt-0 mb-0 text-center"
                                             style=" color: #231F20;  font-family: 'selfie', sans-serif;font-style: normal;  ">
-                                            Tours de Ciclomontañismo para Viajeros
-                                            Internacionales</h3>
+                                            {{ $store.state.cms_dashboard ? $store.state.cms_dashboard.section_ext.subtitle : '' }}</h3>
                                         <img v-if="$vuetify.display.xs || $vuetify.display.sm"
                                             :class="$vuetify.display.lg ? 'mt-1' : 'mb-4'" alt="user header"
                                             :src="displayedImage(all_img_exp.extranjeros)"
                                             style="object-fit: cover; width: 100%; height: auto; border-radius: 20px;" />
                                         <p class="mt-2 text-center"
                                             style=" color: #231F20;  font-family: 'acumin', sans-serif;font-style: normal; ">
-                                            Para los viajeros internacionales en Medellín que buscan una experiencia
-                                            extraordinaria, Espíritu de Montaña ofrece tours de ciclomontañismo por las
-                                            espectaculares montañas de Antioquia y Colombia. Estas aventuras están
-                                            diseñadas
-                                            para mostrar la belleza y la cultura únicas de nuestra región desde una
-                                            perspectiva diferente. Nuestros guías expertos conducen a los ciclistas a
-                                            través
-                                            de rutas impresionantes, compartiendo conocimientos locales y asegurando una
-                                            experiencia segura y memorable. Estos tours son la oportunidad perfecta para
-                                            aquellos que desean combinar el amor por el ciclismo con la exploración de
-                                            nuevos y emocionantes destinos.
+                                            {{ $store.state.cms_dashboard ? $store.state.cms_dashboard.section_ext.text : '' }}
                                         </p>
                                     </div>
                                 </div>
@@ -312,7 +271,8 @@
                             <v-col v-if="!$vuetify.display.xs && !$vuetify.display.sm" cols="12" xl="6" lg="6" md="6"
                                 sm="12" xs="12">
                                 <div>
-                                    <img v-if="all_img_exp"  :class="$vuetify.display.lg ? 'mt-1' : ''" alt="user header" :src="displayedImage(all_img_exp.extranjeros)"
+                                    <img v-if="all_img_exp" :class="$vuetify.display.lg ? 'mt-1' : ''" alt="user header"
+                                        :src="displayedImage(all_img_exp.extranjeros)"
                                         style="object-fit: cover; width: 89vh;border-radius: 20px;" />
                                 </div>
                             </v-col>
@@ -406,6 +366,7 @@ export default {
         }
     },
     mounted() {
+        this.getCms();
         this.getImgExp();
         this.getFeedIg();
         this.getAllRoutes();
@@ -461,6 +422,23 @@ export default {
         }
     },
     methods: {
+        async getCms() {
+            try {
+                if (!this.$store.state.cms_dashboard) {
+                    const get_cms = await this.httpService.getRequest('dashboard/cms')
+                    if (get_cms.data && !get_cms.error) {
+                        this.cms = get_cms.data
+                        this.$store.dispatch('setCms', get_cms.data)
+                    }
+                } else {
+                    this.cms = this.$store.state.cms_dashboard
+
+                }
+
+            } catch (error) {
+                console.log("getCms error", error)
+            }
+        },
         displayedImage(image) {
             const basePath = this.url_base;
             //OJO ESTO

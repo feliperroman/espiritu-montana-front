@@ -9,9 +9,17 @@ export default createStore({
     current_plan: null,
     paymentNequi: null,
     operations: [],
-    filterCategory: null
+    filterCategory: null,
+    cms_dashboard: null
   },
   mutations: {
+    setDataCms(state, cms){
+      try {
+        state.cms_dashboard = cms
+      } catch (error) {
+        console.log("setDataCms ~ error:", error);
+      }
+    },
     pushCreditCard(state, new_card) {
       try {
         if (new_card !== null) {
@@ -103,6 +111,9 @@ export default createStore({
     addNequi({ commit }, payload) {
       commit("pushPaymentNequi", payload);
     },
+    setCms({ commit }, payload) {
+      commit("setDataCms", payload);
+    }
   },
   modules: {
   }

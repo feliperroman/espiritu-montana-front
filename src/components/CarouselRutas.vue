@@ -3,7 +3,7 @@
         :style="$vuetify.display.xs ? 'padding: 0; background-color: #EEE9D7;border: 0px; box-shadow: none !important;' : 'background-color: #EEE9D7;border: 0px; box-shadow: none !important;'">
         <h3
             style="text-align: center; text-transform: uppercase; color: #231F20; font-family: 'nexarust', sans-serif;font-style: normal; font-weight: bold;">
-            RUTAS POR EXPLORAR</h3>
+            {{ $store.state.cms_dashboard ? $store.state.cms_dashboard.title_carousel_routes : 'Carrusel Rutas' }}</h3>
         <Carousel :value="recent_routes" :numVisible="4" :numScroll="3" :responsiveOptions="responsiveOptions"
             style="margin-bottom: 20px;   overflow: hidden;" :style="$vuetify.display.xs ? 'pointer-events: none !important;' :  $vuetify.display.sm ? 'pointer-events: none !important;' : ''" >
             <template #item="slotProps" class="mb-0" style="margin-bottom: 20px;"  >

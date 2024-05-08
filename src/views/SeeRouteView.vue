@@ -1,5 +1,5 @@
 <template>
-    <div>
+    <div v-if="route">
         <div id="seccion1"></div>
         <div class="card mt-0" style="margin: 0.5rem; background-color: #231F20; color: #eee9d7">
             <Button v-if="!$vuetify.display.xs && !$vuetify.display.sm" icon="pi pi-arrow-circle-left"
@@ -377,6 +377,10 @@
 
 
     </div>
+    <div v-else style="text-align:center; padding-top: 20%;" class="loader">
+                            <h3>Cargando...</h3>
+                            <v-progress-circular indeterminate></v-progress-circular>
+                        </div>
 </template>
 
 <script>
@@ -419,22 +423,44 @@ export default {
     },
     created() {
         if (!this.route || this.route === undefined) {
-            this.$router.push('/');
+            if(!this.$route.params.id){
+                this.$router.push('/');
+            }else{
+                this.getRoute(this.$route.params.id)
+            }
         }
     },
     mounted() {
         try {
             this.scrollToSection('seccion1')
-            this.route = this.marcarEventosFinalizados(this.route)
+            if(this.route){
+
+                this.route = this.marcarEventosFinalizados(this.route)
+
+            }
         } catch (error) {
 
         }
 
     },
     methods: {
+        async getRoute(id_route){
+            try {
+                const get_route = await this.httpService.postRequest('routes/get', {route: id_route});
+                if(get_route.error){
+                    this.$toast.add({ severity: 'error', summary: 'Error', detail: `No fue posible ver la ruta, contacta con el equipo de soporte`, life: 4000 });
+
+                }else{
+                this.route = this.marcarEventosFinalizados(get_route.data)
+                this.$store.dispatch('setViewRoute', get_route.data);
+                }
+                
+            } catch (error) {
+                console.log("getRoute ~ error:", error);
+            }
+        },
         scrollToSection(sectionId) {
             const element = document.getElementById(sectionId);
-            console.log(element)
             if (element) {
                 element.scrollIntoView({ behavior: 'smooth' });
             }

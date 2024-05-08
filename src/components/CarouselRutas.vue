@@ -838,11 +838,9 @@ export default {
         viewRoute(ruta) {
             try {
                 this.$store.dispatch('setViewRoute', ruta);
-                this.$router.push('/verRuta');
-
+                this.$router.push('/verRuta/' + ruta._id);
             } catch (error) {
                 console.log("viewRoute ~ error:", error)
-
             }
         }
     }

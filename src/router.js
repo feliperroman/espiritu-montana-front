@@ -38,7 +38,7 @@ const routes = [
                 component: () => import('./views/Gallery.vue')
             },
             {
-                path: '/verRuta',
+                path: '/verRuta/:id',
                 name: 'verRuta',
                 component: () => import('./views/SeeRouteView.vue')
             },

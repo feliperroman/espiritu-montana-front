@@ -470,7 +470,7 @@ export default {
                 const all_routes = this.routes
                 let route = all_routes.filter(route => route._id === ruta)
                 this.$store.dispatch('setViewRoute', route[0]);
-                this.$router.push('/verRuta');
+                this.$router.push('/verRuta' + ruta._id);
             } catch (error) {
                 console.log("viewRoute ~ error:", error)
             }

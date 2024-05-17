@@ -27,7 +27,7 @@
                                     ? 'Desde $' + route.price.toLocaleString('es-CO') : route.packages?.length ? 'Desde $' + route.packages[0].price.toLocaleString('es-CO') : 'Sin precio' }}</h7>
                             </template>
                             <template #content class="mt-0">
-                        <p style="text-align: center;font-family: 'acumin', sans-serif;font-style: normal; font-weight: bold;" class="text-center mt-2 mb-4"><strong>{{route?.finalizada ? 'Sin cupos' : 'Cupos disponibles'}}</strong></p>
+                        <p style="text-align: center;font-family: 'acumin', sans-serif;font-style: normal; font-weight: bold;" class="text-center mt-2 mb-4"><strong>{{route?.finalizada ? 'Sin cupos' : 'Ocupación del evento'}}</strong></p>
 
                                 <v-progress-linear v-if="!route.test"
                                     :model-value="valueProgress(route.quantity_persons, route.assistants?.length)"

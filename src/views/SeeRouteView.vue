@@ -33,7 +33,7 @@
                             Ruta finalizada</h4>
                     </div>
                     <div class="mt-0 mb-4">
-                        <p style="text-align: center;font-family: 'acumin', sans-serif;font-style: normal; font-weight: bold;" class="text-center mt-2 mb-4"><strong>{{route?.finalizada ? 'Sin cupos' : 'Cupos disponibles'}}</strong></p>
+                        <p style="text-align: center;font-family: 'acumin', sans-serif;font-style: normal; font-weight: bold;" class="text-center mt-2 mb-4"><strong>{{route?.finalizada ? 'Sin cupos' : 'Ocupación del evento'}}</strong></p>
 
                         <v-progress-linear :model-value="valueProgress(route.quantity_persons, route.assistants?.length)"
                             color="#203A33" height="15" striped class="mt-0">

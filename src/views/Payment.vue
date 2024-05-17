@@ -518,7 +518,11 @@ export default {
                     } else {
                         let ref = this.generarReferenciaPago()
                         let data_fields_pse = this.dataPay
-                        let cantidadEnCentavos = this.paquete.price * 100;
+                        let price_prebook
+                        if(this.route.is_prebook){
+                             price_prebook = this.calculatePrebook()
+                        }
+                        let cantidadEnCentavos = this.route.is_prebook ? price_prebook * 100 : this.paquete.price * 100;
                         let data_pse = {
                             "client_id": this.current_client._id,
                             "document": this.current_client.document,

@@ -3,7 +3,7 @@
         <div id="seccion1"></div>
         <div class="card mt-0" style="margin: 0.5rem; background-color: #231F20; color: #eee9d7">
             <Button v-if="!$vuetify.display.xs && !$vuetify.display.sm" icon="pi pi-arrow-circle-left"
-                class="p-button-rounded  p-button-text" v-tooltip.top="'Regresar'" @click="$router.push('/rutas')"
+                class="p-button-rounded  p-button-text" v-tooltip.top="'Regresar'" @click="$router.push('/explorar-rutas')"
                 style="color: #BF5E40; float: right;" />
             <v-row no-gutters>
                 <v-col cols="12" sm="12" md="6" lg="6" xl="6">
@@ -597,7 +597,7 @@ export default {
 
                         } else {
                             this.$store.dispatch('setRouteBuy', data_to_send);
-                            this.$router.push('/payment');
+                            this.$router.push('/proceso-pago');
                         }
 
                     }

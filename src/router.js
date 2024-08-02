@@ -3,142 +3,136 @@ import App from './App.vue';
 
 const routes = [
     {
-        path: '/',
-        name: 'app',
-        component: App,
-        children: [
-            {
-                path: '/',
-                name: 'dashboard',
-                component: () => import('./views/DashboardView.vue'),
-                // meta: {
-                //     requiresAuth: false,
-                //     isTradeUser: true,
-
-                // }
-            },
-            {
-                path: '/verprereserva',
-                name: 'verprereserva',
-                component: () => import('./views/seePrebook.vue')
-            },
-            {
-                path: '/rutas',
-                name: 'rutas',
-                component: () => import('./views/RoutesView.vue')
-            },
-            {
-                path: '/media',
-                name: 'media',
-                component: () => import('./views/MediaAdmin.vue')
-            },
-            {
-                path: '/gallery',
-                name: 'gallery',
-                component: () => import('./views/Gallery.vue')
-            },
-            {
-                path: '/verRuta/:id',
-                name: 'verRuta',
-                component: () => import('./views/SeeRouteView.vue')
-            },
-            {
-                path: '/quienesSomos',
-                name: 'quienesSomos',
-                component: () => import('./views/QuieneSomosView.vue')
-            },
-            {
-                path: '/dashboardAdmin',
-                name: 'dashboardAdmin',
-                component: () => import('./views/DashboardAdmin.vue'),
-                meta: {
-                    requiresAuth: true,
-                }
-            },
-            {
-                path: '/rutasAdmin',
-                name: 'rutasAdmin',
-                component: () => import('./views/RoutesAdmin.vue'),
-                meta: {
-                    requiresAuth: true,
-                }
-            },
-            {
-                path: '/crearRuta',
-                name: 'crearRuta',
-                component: () => import('./views/CreateRoute.vue'),
-                meta: {
-                    requiresAuth: true,
-                }
-            },
-            {
-                path: '/verRutas',
-                name: 'verRutas',
-                component: () => import('./views/AllRoutesAdmin.vue'),
-                meta: {
-                    requiresAuth: true,
-                }
-            },
-            {
-                path: '/crearCliente',
-                name: 'crearCliente',
-                component: () => import('./views/CreateClientAdmin.vue'),
-                meta: {
-                    requiresAuth: true,
-                }
-            },
-            {
-                path: '/verClientes',
-                name: 'verClientes',
-                component: () => import('./views/AllClientsAdmin.vue'),
-                meta: {
-                    requiresAuth: true,
-                }
-            },
-            {
-                path: '/verComentarios',
-                name: 'verComentarios',
-                component: () => import('./views/seeComments.vue'),
-                meta: {
-                    requiresAuth: true,
-                }
-            },
-            {
-                path: '/verImagenes',
-                name: 'verImagenes',
-                component: () => import('./views/seeImages.vue'),
-                meta: {
-                    requiresAuth: true,
-                }
-            },
-            {
-                path: '/verVideos',
-                name: 'verVideos',
-                component: () => import('./views/seeVideos.vue'),
-                meta: {
-                    requiresAuth: true,
-                }
-            },
-            {
-                path: '/payment',
-                name: 'payment',
-                component: () => import('./views/Payment.vue')
-            },
-        ]
+      path: '/',
+      name: 'app',
+      component: App,
+      children: [
+        {
+          path: '/',
+          name: 'dashboard',
+          component: () => import('./views/DashboardView.vue'),
+          // meta: {
+          //     requiresAuth: false,
+          //     isTradeUser: true,
+  
+          // }
+        },
+        {
+          path: '/verprereserva',
+          name: 'verprereserva',
+          component: () => import('./views/seePrebook.vue')
+        },
+        {
+          path: '/explorar-rutas',
+          name: 'explorar-rutas', // Cambiado de '/rutas'
+          component: () => import('./views/RoutesView.vue')
+        },
+        {
+          path: '/galeria-fotos',
+          name: 'galeria-fotos', // Cambiado de '/gallery'
+          component: () => import('./views/Gallery.vue')
+        },
+        {
+          path: '/detalles-ruta/:id', // Cambiado de '/verRuta/:id'
+          name: 'detalles-ruta', 
+          component: () => import('./views/SeeRouteView.vue'),
+          props: route => ({ nombreRuta: route.params.nombreRuta }) // Para pasar el nombre de la ruta
+        },
+        {
+          path: '/quienesSomos',
+          name: 'quienesSomos',
+          component: () => import('./views/QuieneSomosView.vue')
+        },
+        {
+          path: '/dashboardAdmin',
+          name: 'dashboardAdmin',
+          component: () => import('./views/DashboardAdmin.vue'),
+          meta: {
+            requiresAuth: true,
+          }
+        },
+        {
+          path: '/admin/gestionar-rutas', // Cambiado de '/rutasAdmin'
+          name: 'gestionar-rutas',
+          component: () => import('./views/RoutesAdmin.vue'),
+          meta: {
+            requiresAuth: true,
+          }
+        },
+        {
+          path: '/admin/nueva-ruta', // Cambiado de '/crearRuta'
+          name: 'crearRuta',
+          component: () => import('./views/CreateRoute.vue'),
+          meta: {
+            requiresAuth: true,
+          }
+        },
+        {
+          path: '/admin/gestionar-clientes', // Cambiado de '/verClientes'
+          name: 'gestionar-clientes',
+          component: () => import('./views/AllClientsAdmin.vue'),
+          meta: {
+            requiresAuth: true,
+          }
+        },
+        {
+          path: '/admin/nuevo-cliente', // Cambiado de '/crearCliente'
+          name: 'crearCliente',
+          component: () => import('./views/CreateClientAdmin.vue'),
+          meta: {
+            requiresAuth: true,
+          }
+        },
+        {
+          path: '/admin/moderar-comentarios', // Cambiado de '/verComentarios'
+          name: 'moderar-comentarios',
+          component: () => import('./views/seeComments.vue'),
+          meta: {
+            requiresAuth: true,
+          }
+        },
+        {
+          path: '/admin/gestionar-imagenes', // Cambiado de '/verImagenes'
+          name: 'gestionar-imagenes',
+          component: () => import('./views/seeImages.vue'),
+          meta: {
+            requiresAuth: true,
+          }
+        },
+        {
+          path: '/admin/gestionar-videos', // Cambiado de '/verVideos'
+          name: 'gestionar-videos',
+          component: () => import('./views/seeVideos.vue'),
+          meta: {
+            requiresAuth: true,
+          }
+        },
+        {
+          path: '/admin/gestionar-media', // Cambiado de '/media'
+          name: 'gestionar-media',
+          component: () => import('./views/MediaAdmin.vue'),
+          meta: {
+            requiresAuth: true,
+          }
+        },
+        {
+          path: '/proceso-pago', // Cambiado de '/payment'
+          name: 'proceso-pago',
+          component: () => import('./views/Payment.vue')
+        },
+      ]
     },
     {
-        path: '/loginAdmin',
-        name: 'loginAdmin',
-        component: () => import('./views/Login.vue')
+      path: '/loginAdmin', // Cambiado de '/loginAdmin'
+      name: 'loginAdmin',
+      component: () => import('./views/Login.vue')
     },
-    
-  
     // {
     //     path: '/login',
     //     name: 'login',
     //     component: () => import('./pages/Login.vue')
     // }
-];
+  ];
 
 const router = createRouter({
     history: createWebHashHistory(),

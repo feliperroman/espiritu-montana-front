@@ -309,7 +309,7 @@ export default {
             try {
                 this.$store.dispatch('setViewRoute', ruta);
                 // this.$router.push('/verRuta');
-                this.$router.push('/verRuta/' + ruta._id);
+                this.$router.push('/detalles-ruta/' + ruta._id);
             } catch (error) {
                 console.log("🚀 ~ file: RoutesView.vue:66 ~ viewRoute ~ error:", error)
 

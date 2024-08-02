@@ -14,19 +14,13 @@
       <AppMenu :model="menu" @menuitem-click="onMenuItemClick" />
     </div>
     <div v-if="$route.path == '/'">
-      <v-carousel class="carousel-image" cycle interval="5000" hide-delimiters :show-arrows="false" height="100vh">
-        <!-- <template v-slot:prev="{ props }">
-          <v-btn variant="elevated" @click="props.onClick" icon="pi pi-angle-left"></v-btn>
-        </template>
-<template v-slot:next="{ props }">
-          <v-btn variant="elevated" icon="pi pi-angle-right" @click="props.onClick"></v-btn>
-        </template> -->
-        <v-carousel-item v-for="(img, ix) of all_img_carousel" :show-arrows="false" :src="displayedImage(img.image_url)" cover>
-
-        </v-carousel-item>
-        <!-- <v-carousel-item :show-arrows="false" :src="carousel2" cover></v-carousel-item>
-        <v-carousel-item :show-arrows="false" :src="carousel3" cover></v-carousel-item>
-        <v-carousel-item :show-arrows="false" :src="carousel4" cover></v-carousel-item> -->
+      <v-carousel class="carousel-image" cycle interval="4000" hide-delimiters :show-arrows="false" height="100vh">
+        <v-carousel-item :show-arrows="false" :src="carousel01" cover />
+        <v-carousel-item :show-arrows="false" :src="carousel02" cover />
+        <v-carousel-item :show-arrows="false" :src="carousel03" cover />
+        <v-carousel-item :show-arrows="false" :src="carousel04" cover />
+        <v-carousel-item :show-arrows="false" :src="carousel05" cover />
+        <v-carousel-item :show-arrows="false" :src="carousel06" cover />
       </v-carousel>
       <div style="position: absolute;
       z-index: 2;
@@ -39,10 +33,12 @@
   /* Centra el texto horizontalmente */">
         <h1 class="mt-0 mb-0"
           :style="$vuetify.display.xl ? 'font-size: 14vh;' : $vuetify.display.lg ? 'font-size: 12vh;' : $vuetify.display.md ? 'font-size: 10vh;' : $vuetify.display.sm ? 'font-size: 8vh;' : $vuetify.display.xs ? 'font-size: 5vh;' : ''"
-          style=" font-family: 'nexarust', sans-serif;font-style: normal; font-weight: bold; ">{{ $store.state.cms_dashboard ? $store.state.cms_dashboard.header_title_one : '' }}</h1>
+          style=" font-family: 'nexarust', sans-serif;font-style: normal; font-weight: bold; ">{{
+            $store.state.cms_dashboard ? $store.state.cms_dashboard.header_title_one : '' }}</h1>
         <h2 class="mt-0 mb-0"
           :style="$vuetify.display.xl ? 'font-size: 14vh;' : $vuetify.display.lg ? 'font-size: 14vh;' : $vuetify.display.md ? 'font-size: 12vh;' : $vuetify.display.sm ? 'font-size: 10vh;' : $vuetify.display.xs ? 'font-size: 6vh;' : ''"
-          style="font-family: 'nexarust', sans-serif !important; font-weight: normal; ">{{ $store.state.cms_dashboard ? $store.state.cms_dashboard.header_title_two : '' }}</h2>
+          style="font-family: 'nexarust', sans-serif !important; font-weight: normal; ">{{ $store.state.cms_dashboard ?
+            $store.state.cms_dashboard.header_title_two : '' }}</h2>
 
 
       </div>
@@ -64,7 +60,12 @@
 
 <script>
 import HttpService from './services/httpServices'
-
+import carousel01 from './assets/imgs/carousel01.webp'
+import carousel02 from './assets/imgs/carousel02.webp'
+import carousel03 from './assets/imgs/carousel03.webp'
+import carousel04 from './assets/imgs/carousel04.webp'
+import carousel05 from './assets/imgs/carousel05.jpg'
+import carousel06 from './assets/imgs/carousel06.webp'
 import carousel4 from '../public/images/Slider1.jpg';
 import carousel2 from '../public/images/Slider2.jpg';
 import carousel3 from '../public/images/Slider3.jpg';
@@ -79,14 +80,27 @@ export default {
     return {
       layoutMode: 'static',
       showMenu: false,
-      all_img_carousel: [],
+      all_img_carousel: [
+        carousel01,
+        carousel02,
+        carousel03,
+        carousel04,
+        carousel05,
+        carousel06
+      ],
       httpService: new HttpService(),
       carousel1: carousel1,
       carousel2: carousel2,
+      carousel01: carousel01,
+      carousel02: carousel02,
+      carousel03: carousel03,
+      carousel04: carousel04,
+      carousel05: carousel05,
+      carousel06: carousel06,
       url_base: import.meta.env.DEV ? import.meta.env.VITE_RUTA_IMG_LOCAL : import.meta.env.VITE_RUTA_IMG,
       carousel3: carousel3,
       carousel4: carousel4,
-      arrayImages: [carousel4,carousel3,carousel2],
+      arrayImages: [carousel4, carousel3, carousel2],
       staticMenuInactive: true,
       overlayMenuActive: true,
       mobileMenuActive: true,
@@ -99,17 +113,17 @@ export default {
         {
           items: [
             {
-              label: 'Rutas y eventos', icon: 'pi pi-fw pi-chart-line', to: '/rutas'
+              label: 'Rutas y eventos', icon: 'pi pi-fw pi-chart-line', to: '/explorar-rutas'
             },
             {
-              label: 'Galería', icon: 'pi pi-fw pi-camera', to: '/gallery'
+              label: 'Galería', icon: 'pi pi-fw pi-camera', to: '/galeria-fotos'
 
             },
             {
               label: 'Rutas Admin', icon: 'pi pi-fw pi-chart-line', visible: () => this.isAdmin(),
               items: [
                 {
-                  label: 'Crear ruta', icon: 'pi pi-fw pi-globe', to: '/crearRuta',
+                  label: 'Crear ruta', icon: 'pi pi-fw pi-globe', to: '/admin/nueva-ruta',
                 },
                 {
                   label: 'Ver todas', icon: 'pi pi-fw pi-book', to: '/verRutas',
@@ -120,10 +134,10 @@ export default {
               label: 'Clientes Admin', icon: 'pi pi-fw pi-user', visible: () => this.isAdmin(),
               items: [
                 {
-                  label: 'Crear cliente', icon: 'pi pi-fw pi-plus', to: '/crearCliente',
+                  label: 'Crear cliente', icon: 'pi pi-fw pi-plus', to: '/admin/nuevo-cliente',
                 },
                 {
-                  label: 'Ver clientes', icon: 'pi pi-fw pi-book', to: '/verClientes',
+                  label: 'Ver clientes', icon: 'pi pi-fw pi-book', to: '/admin/gestionar-clientes',
                 }
               ]
             },
@@ -131,16 +145,16 @@ export default {
               label: 'Gestión Media', icon: 'pi pi-fw pi-camera', visible: () => this.isAdmin(),
               items: [
                 {
-                  label: 'Agregar Media', icon: 'pi pi-fw pi-plus', to: '/media',
+                  label: 'Agregar Media', icon: 'pi pi-fw pi-plus', to: '/admin/gestionar-media',
                 },
                 {
-                  label: 'Ver comentarios', icon: 'pi pi-fw pi-star-fill', to: '/verComentarios',
+                  label: 'Ver comentarios', icon: 'pi pi-fw pi-star-fill', to: '/admin/moderar-comentarios',
                 },
                 {
-                  label: 'Ver imagenes', icon: 'pi pi-fw pi-images', to: '/verImagenes',
+                  label: 'Ver imagenes', icon: 'pi pi-fw pi-images', to: '/admin/gestionar-imagenes',
                 },
                 {
-                  label: 'Ver videos', icon: 'pi pi-fw pi-youtube', to: '/verVideos',
+                  label: 'Ver videos', icon: 'pi pi-fw pi-youtube', to: '/admin/gestionar-videos',
                 }
               ]
             },
@@ -155,8 +169,9 @@ export default {
       this.$toast.removeAllGroups();
     }
   },
-  created(){
-    this.getGallery()
+  created() {
+    // this.getGallery()
+    this.all_img_carousel = [carousel01]
   },
   methods: {
     displayedImage(image) {

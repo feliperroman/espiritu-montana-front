@@ -121,7 +121,7 @@ export default {
                         if(token){
                             localStorage.setItem('tkn', token);
                             localStorage.setItem('rol', rol);
-                            this.$router.push('/crearRuta')
+                            this.$router.push('/admin/nueva-ruta')
                         }
                     }
                 }

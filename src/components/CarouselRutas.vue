@@ -115,7 +115,7 @@
 
 
         <div class="mt-0" style="text-align: center;">
-            <Button class="p-button-outlined" label="Ver todas las rutas" @click="$router.push('/rutas')"
+            <Button class="p-button-outlined" label="Ver todas las rutas" @click="$router.push('/explorar-rutas')"
                 style="background-color: #BF5E40; color: #EEE9D7;border: 1px solid #BF5E40 !important;" />
         </div>
 
@@ -656,7 +656,7 @@ export default {
                         this.reserva = null
                         this.client_exist = null
                         this.showRuta = null
-                        this.$router.push('/payment')
+                        this.$router.push('/proceso-pago')
                     }
                 }
             } catch (error) {
@@ -838,7 +838,7 @@ export default {
         viewRoute(ruta) {
             try {
                 this.$store.dispatch('setViewRoute', ruta);
-                this.$router.push('/verRuta/' + ruta._id);
+                this.$router.push('/detalles-ruta/' + ruta._id);
             } catch (error) {
                 console.log("viewRoute ~ error:", error)
             }

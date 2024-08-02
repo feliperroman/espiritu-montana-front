@@ -470,7 +470,7 @@ export default {
                 const all_routes = this.routes
                 let route = all_routes.filter(route => route._id === ruta)
                 this.$store.dispatch('setViewRoute', route[0]);
-                this.$router.push('/verRuta' + ruta._id);
+                this.$router.push('/detalles-ruta/' + ruta._id);
             } catch (error) {
                 console.log("viewRoute ~ error:", error)
             }
@@ -535,7 +535,7 @@ export default {
                     this.$toast.add({ severity: 'info', summary: 'Info', detail: get_videos.message, life: 4000 });
                 } else {
                     // this.$toast.add({ severity: 'success', summary: 'Exitoso', detail: get_videos.message, life: 4000 });
-                    this.videos = get_videos.data
+                    this.videos = get_videos.data.reverse()
                 }
             } catch (error) {
                 console.log("🚀 ~ file: Dashboard.vue:469 ~ getVideos ~ error:", error);

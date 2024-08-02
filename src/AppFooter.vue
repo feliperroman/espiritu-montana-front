@@ -91,7 +91,7 @@ export default {
 	methods: {
 		seeRoutes(category){
 			this.$store.dispatch('setFilterCategory', category)
-			this.$router.push('/rutas')
+			this.$router.push('/explorar-rutas')
 			setTimeout(()=>{ }, 1000)
 
 		},

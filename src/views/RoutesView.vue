@@ -1,33 +1,37 @@
 <template>
-    <div id="seccion1" >
+    <div id="seccion1">
         <div class="container">
-            <div  class="card mt-0" style="background-color: #EEE9D7; border: 0px; box-shadow: none !important;">
-                <h2 class="text-center mt-0" style="text-align: center; text-transform: uppercase; color: #231F20; font-family: 'nexarust', sans-serif;font-style: normal; font-weight: bold;">TODAS LAS RUTAS</h2>
+            <div class="card mt-0" style="background-color: #EEE9D7; border: 0px; box-shadow: none !important;">
+                <h2 class="text-center mt-0"
+                    style="text-align: center; text-transform: uppercase; color: #231F20; font-family: 'nexarust', sans-serif;font-style: normal; font-weight: bold;">
+                    TODAS LAS RUTAS</h2>
                 <v-row no-gutters>
-                    <v-col v-if="routes?.length > 0" cols="12" xl="3" lg="3" md="3" sm="12" xs="12" v-for="(route, index) of routes"
-                        class=" d-flex justify-content-around">
+                    <v-col v-if="routes?.length > 0" cols="12" xl="3" lg="3" md="3" sm="12" xs="12"
+                        v-for="(route, index) of routes" class=" d-flex justify-content-around">
                         <Card class="w-100 ml-2 mr-2 mb-5 mt-3"
                             style="border-radius: 20px !important; color: #EEE9D7; position: relative; padding-bottom: 30px; background-color: #231F20;">
                             <template #header>
-                                <v-img height="290px"  :src="displayedImage(route.images[0])" cover
-                                style="object-fit: cover; border-top-left-radius: 20px !important; border-top-right-radius: 20px !important;"></v-img>
+                                <v-img height="290px" :src="displayedImage(route.images[0])" cover
+                                    style="object-fit: cover; border-top-left-radius: 20px !important; border-top-right-radius: 20px !important;"></v-img>
                             </template>
                             <template #title>
                                 <div class="mt-0 mb-0  d-flex justify-content-start text-left">
                                     <Tag class="mr-2 ml-0" :value="route.quota_status"
                                         :severity="getSeverity(route.quota_status)" style="height: 50%;" />
-                                    <h6 class="mb-1 mt-0">{{ route?.title ? route.title.toUpperCase() : 'Sin título' }} {{
-                                      route.test ? '' :  route?.km ? route.km + 'K' : 'Sin km' }} </h6>
+                                    <h6 class="mb-1 mt-0">{{ route?.title ? route.title.toUpperCase() : 'Sin título' }}
+                                        {{
+                                            route.test ? '' : route?.km ? route.km + 'K' : 'Sin km' }} </h6>
                                 </div>
                             </template>
                             <template #subtitle class="mb-0" style="color:#EEE9D7">
-                                <h7 style="color:#EEE9D7" class="text-center">{{ route.test ? '' :  route?.location ? route.location : 'Sin ubicación' }} </h7>
+                                <h7 style="color:#EEE9D7" class="text-center">{{ route.test ? '' : route?.location ?
+                                    route.location : 'Sin ubicación' }} </h7>
                                 <br>
-                                <h7 style="color:#EEE9D7" class="text-center">{{ route.test ? '' :  route?.price
-                                    ? 'Desde $' + route.price.toLocaleString('es-CO') : route.packages?.length ? 'Desde $' + route.packages[0].price.toLocaleString('es-CO') : 'Sin precio' }}</h7>
+                                <h7 style="color:#EEE9D7" class="text-center">{{ route.test ? '' : route?.price ? 'Desde $' + route.price.toLocaleString('es-CO') : route.packages?.length ? 'Desde $' + route.packages[0].price.toLocaleString('es-CO') : 'Sin precio' }}</h7>
                             </template>
                             <template #content class="mt-0">
-                        <p style="text-align: center;font-family: 'acumin', sans-serif;font-style: normal; font-weight: bold;" class="text-center mt-2 mb-4"><strong>{{route?.finalizada ? 'Sin cupos' : 'Ocupación del evento'}}</strong></p>
+                                <p style="text-align: center;font-family: 'acumin', sans-serif;font-style: normal; font-weight: bold;"
+                                    class="text-center mt-2 mb-4"><strong>{{ route?.finalizada ? 'Sin cupos' : 'Ocupación del evento'}}</strong></p>
 
                                 <v-progress-linear v-if="!route.test"
                                     :model-value="valueProgress(route.quantity_persons, route.assistants?.length)"
@@ -36,12 +40,13 @@
                                         <strong>{{ Math.ceil(value) }}%</strong>
                                     </template>
                                 </v-progress-linear>
-                                <Tag v-if="route.date?.length" class="mr-1 mb-1 mt-2" v-for="(date, index) in route.dates" :value="date"
-                                    severity="success" style="background-color: #203a33" />
+                                <Tag v-if="route.date?.length" class="mr-1 mb-1 mt-2"
+                                    v-for="(date, index) in route.dates" :value="date" severity="success"
+                                    style="background-color: #203a33" />
                                 <div class="mt-4">
-                                    <h6 class="text-left bold mt-0 mb-1">{{ route.test ? '' :  route?.level
+                                    <h6 class="text-left bold mt-0 mb-1">{{ route.test ? '' : route?.level
                                         ? 'Nivel de ruta ' + route.level : 'Sin nivel' }}</h6>
-                                    <h6 class="text-left bold mt-0 mb-1">{{ route.test ? '' :  route?.category
+                                    <h6 class="text-left bold mt-0 mb-1">{{ route.test ? '' : route?.category
                                         ? 'Categoría ' + toCapitalize(route.category) : 'Sin categoría' }}</h6>
                                     <p>
                                     <h6>Descripción </h6>
@@ -49,35 +54,37 @@
                                     <p v-html="route.preview_description"></p>
 
                                 </div>
-                                <div v-if="marcarEventosFinalizados(route)" class="flex align-items-center justify-content-center ">
+                                <div v-if="marcarEventosFinalizados(route)"
+                                    class="flex align-items-center justify-content-center ">
                                     <Button rounded @click="viewRoute(route, index)" class="mb-3" icon="pi pi-eye"
                                         label="Ver más"
                                         style="color:#231F20; background-color: white;position: absolute; bottom: 0; border: 1px solid #231F20;" />
                                 </div>
                                 <div v-else class="flex align-items-center justify-content-center ">
-                                    <h4 v-if="!route.test "
-                            style="position: absolute; bottom: 0;text-align: center; text-transform: uppercase; color: #BF5E40; font-family: 'acumin', sans-serif;font-style: normal; font-weight: bold;">
-                            Ruta finalizada</h4>
+                                    <h4 v-if="!route.test"
+                                        style="position: absolute; bottom: 0;text-align: center; text-transform: uppercase; color: #BF5E40; font-family: 'acumin', sans-serif;font-style: normal; font-weight: bold;">
+                                        Ruta finalizada</h4>
                                 </div>
                             </template>
                         </Card>
                     </v-col>
-                    <v-col v-if="routes?.length === 0"  cols="12" xl="3" lg="3" md="4" sm="12" xs="12" v-for="(route, index) of 8"> 
+                    <v-col v-if="routes?.length === 0" cols="12" xl="3" lg="3" md="4" sm="12" xs="12"
+                        v-for="(route, index) of 8">
                         <div class="border-round border-1 surface-border p-4 surface-card ml-2 mr-2 mt-2 mb-2">
-    <div class="flex mb-3">
-        <Skeleton shape="circle" size="4rem" class="mr-2"></Skeleton>
-        <div>
-            <Skeleton width="10rem" class="mb-2"></Skeleton>
-            <Skeleton width="5rem" class="mb-2"></Skeleton>
-            <Skeleton height=".5rem"></Skeleton>
-        </div>
-    </div>
-    <Skeleton width="100%" height="150px"></Skeleton>
-    <div class="flex justify-content-between mt-3">
-        <Skeleton width="4rem" height="2rem"></Skeleton>
-        <Skeleton width="4rem" height="2rem"></Skeleton>
-    </div>
-</div>
+                            <div class="flex mb-3">
+                                <Skeleton shape="circle" size="4rem" class="mr-2"></Skeleton>
+                                <div>
+                                    <Skeleton width="10rem" class="mb-2"></Skeleton>
+                                    <Skeleton width="5rem" class="mb-2"></Skeleton>
+                                    <Skeleton height=".5rem"></Skeleton>
+                                </div>
+                            </div>
+                            <Skeleton width="100%" height="150px"></Skeleton>
+                            <div class="flex justify-content-between mt-3">
+                                <Skeleton width="4rem" height="2rem"></Skeleton>
+                                <Skeleton width="4rem" height="2rem"></Skeleton>
+                            </div>
+                        </div>
                     </v-col>
                 </v-row>
             </div>
@@ -104,10 +111,10 @@ export default {
     mounted() {
         this.getAllRoutes()
         this.scrollToSection('seccion1')
-  
+
     },
     methods: {
-       
+
         marcarEventosFinalizados(evento) {
             const fechaActual = new Date();
 
@@ -120,7 +127,7 @@ export default {
 
             if (fechaProxima < fechaActual) {
                 return false;
-            }else{
+            } else {
                 return true;
 
             }
@@ -138,22 +145,22 @@ export default {
                 let fechaProxima = obtenerFechaProxima(evento.dates); // Utiliza tu lógica para obtener la fecha más próxima
 
                 if (fechaProxima > fechaActual) {
-                     evento.finalizado = false;
+                    evento.finalizado = false;
                 } else {
                     console.log('true')
-                     evento.finalizado = true;
+                    evento.finalizado = true;
 
                 }
             }
             rutas.sort((a, b) => {
-        if (a.finalizado && !b.finalizado) {
-            return 1; // a viene después de b
-        } else if (!a.finalizado && b.finalizado) {
-            return -1; // a viene antes de b
-        } else {
-            return 0; // no se cambia el orden
-        }
-    });
+                if (a.finalizado && !b.finalizado) {
+                    return 1; // a viene después de b
+                } else if (!a.finalizado && b.finalizado) {
+                    return -1; // a viene antes de b
+                } else {
+                    return 0; // no se cambia el orden
+                }
+            });
             return rutas
 
         },
@@ -214,15 +221,15 @@ export default {
         },
         valueProgress(cupos_disponibles, cupos_reservados) {
             try {
-        if (cupos_reservados === 0) {
-            return 100; // Si no hay asistentes, marcamos un 100% de disponibilidad
-        } else {
-            const porcentaje = (cupos_reservados / cupos_disponibles) * 100;
-            return Math.round(porcentaje);
-        }
-    } catch (error) {
-        console.log("valueProgress ~ error:", error)
-    }
+                if (cupos_reservados === 0) {
+                    return 100; // Si no hay asistentes, marcamos un 100% de disponibilidad
+                } else {
+                    const porcentaje = (cupos_reservados / cupos_disponibles) * 100;
+                    return Math.round(porcentaje);
+                }
+            } catch (error) {
+                console.log("valueProgress ~ error:", error)
+            }
         },
         displayedImage(image) {
             const basePath = this.url_base;
@@ -266,7 +273,7 @@ export default {
                 } else if (!get_routes.error && !get_routes.data) {
                     this.$toast.add({ severity: 'info', summary: 'Info', detail: get_routes.message, life: 4000 });
                     let add = this.completarArrayConObjetos([])
-                                this.routes = add
+                    this.routes = add
                 } else {
                     let sort = this.ordenarEventosPorFechaProxima(get_routes.data)
                     if (this.$store.state.filterCategory !== null) {
@@ -294,8 +301,8 @@ export default {
                             let add = this.completarArrayConObjetos(sort)
                             this.routes = add
                         } else {
-                            let sortFinish =this.marcarEventosFinalizados2(sort)
-                            this.routes =  sortFinish
+                            let sortFinish = this.marcarEventosFinalizados2(sort)
+                            this.routes = sortFinish
 
                         }
                     }
@@ -309,7 +316,11 @@ export default {
             try {
                 this.$store.dispatch('setViewRoute', ruta);
                 // this.$router.push('/verRuta');
-                this.$router.push('/detalles-ruta/' + ruta._id);
+                const formattedTitle = ruta.title.replace(/\s+/g, '-').toLowerCase();
+                this.$router.push({
+                    path: '/detalles-ruta/' + formattedTitle, // Cambia la ruta para que use el nombre
+                    query: { id: ruta._id }, // Agrega el id en la query
+                });
             } catch (error) {
                 console.log("🚀 ~ file: RoutesView.vue:66 ~ viewRoute ~ error:", error)
 

@@ -53,9 +53,7 @@
                                 @click="seePackage(pack)" />
                         </div>
                     </div>
-                    <div class=" mb-4" :style="route.finalizada ? $vuetify.display.xl ? 'min-height: 25vh' : $vuetify.display.lg ? 'min-height: 15vh' : 'min-height: 5vh' : ''">
-                        <p :style="$vuetify.display.xs ? 'text-align: center;' : ''" style="font-family: 'acumin', sans-serif;font-style: normal; font-weight: bold;" class="mt-7" v-html="route.description"></p>
-                    </div>
+                    
                     <v-row class="mt-3 mb-0">
                         <v-col cols="12" xl="4" lg="2" md="4" sm="4" style="display: flex;">
                             <p><strong>Nivel: </strong>{{ route.level }}</p>
@@ -111,8 +109,13 @@
                             style="color: rgb(0 86 147); background-color: white;" />
                         <Button @click="viewRoute(route, index)" icon="pi pi-eye" label="Reservar" style="color: white" />
                     </div>
+
+                    
                 </v-col>
             </v-row>
+            <div class=" mb-4" :style="route.finalizada ? $vuetify.display.xl ? 'min-height: 25vh' : $vuetify.display.lg ? 'min-height: 15vh' : 'min-height: 5vh' : ''">
+                        <p :style="$vuetify.display.xs ? 'text-align: center;' : ''" style="font-family: 'acumin', sans-serif;font-style: normal; font-weight: bold;" class="mt-7" v-html="route.description"></p>
+                    </div>
         </div>
 
         <Dialog v-if="showPaquete" v-model:visible="showPaquete" modal :header="'Detalle del paquete'" :closable="false"
@@ -423,10 +426,10 @@ export default {
     },
     created() {
         if (!this.route || this.route === undefined) {
-            if(!this.$route.params.id){
+            if(!this.$route.query.id){
                 this.$router.push('/');
             }else{
-                this.getRoute(this.$route.params.id)
+                this.getRoute(this.$route.query.id)
             }
         }
     },

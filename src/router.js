@@ -33,7 +33,7 @@ const routes = [
           component: () => import('./views/Gallery.vue')
         },
         {
-          path: '/detalles-ruta/:id', // Cambiado de '/verRuta/:id'
+          path: '/detalles-ruta/:name', // Cambiado de '/verRuta/:id'
           name: 'detalles-ruta', 
           component: () => import('./views/SeeRouteView.vue'),
           props: route => ({ nombreRuta: route.params.nombreRuta }) // Para pasar el nombre de la ruta

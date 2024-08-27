@@ -129,12 +129,17 @@
                     <v-col cols="12" xl="6" lg="6" md="6" sm="12" xs="12">
                         <Carousel :circular="true" :autoplayInterval="3000" class="mt-5" :value="imagesIg"
                             :numVisible="2" :numScroll="2" :responsiveOptions="responsiveOptions"
-                            style="margin-bottom: 20px; padding: 0; overflow: hidden; pointer-events: none !important;">
+                            :style="$vuetify.display.md || $vuetify.display.xs ? 'margin-bottom: 20px; padding: 0; ' : ''">
                             <template #item="slotProps" class="mb-0 ml-1 mr-1" style="margin-bottom: 20px;">
                                 <div class="">
-                                    <img :src="slotProps.data.media_url" alt=""
-                                        @click="openWindow(slotProps.data.permalink)"
+                                    <img v-if="slotProps.data.media_type !== 'VIDEO'" :src="slotProps.data.media_url"
+                                        alt="" @click="openWindow(slotProps.data.permalink)" style="overflow: hidden; pointer-events: none !important;"
                                         :style="$vuetify.display.md ? 'object-fit: cover;object-position: center center;width: 100%;height: 38.5vh;' : $vuetify.display.xs ? 'object-fit: cover;object-position: center center;width: 100%;height: 38.5vh;' : $vuetify.display.sm ? 'object-fit: cover;object-position: center center;width: 100%;height: 38.5vh;' : 'object-fit: cover;object-position: center center;width: 38.5vh;height: 38.5vh;'">
+                                    <iframe v-else :src="slotProps.data.media_url"
+                                        :style="$vuetify.display.md ? 'object-fit: cover;object-position: center center;width: 100%;height: 38.5vh;' : $vuetify.display.xs ? 'object-fit: cover;object-position: center center;width: 100%;height: 38.5vh;' : $vuetify.display.sm ? 'object-fit: cover;object-position: center center;width: 100%;height: 38.5vh;' : 'object-fit: cover;object-position: center center;width: 38.5vh;height: 38.5vh;'"
+                                        frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+                                        allowfullscreen></iframe>
+
                                 </div>
                             </template>
                         </Carousel>
@@ -172,14 +177,20 @@
                                     <div class="" :style="$vuetify.display.xs ? 'padding: 0.2rem;' : 'padding: 1rem;'">
                                         <h3
                                             style="text-transform: uppercase; color: #231F20;  font-family: 'nexarust', sans-serif;font-style: normal; font-weight: bold;">
-                                            {{ $store.state.cms_dashboard ? $store.state.cms_dashboard.section_groups.title : '' }}</h3>
+                                            {{ $store.state.cms_dashboard ?
+                                                $store.state.cms_dashboard.section_groups.title : '' }}
+                                        </h3>
                                         <h4 class="mt-0 mb-0"
                                             style=" color: #231F20;  font-family: 'acumin', sans-serif;font-style: normal; ">
-                                            {{ $store.state.cms_dashboard ? $store.state.cms_dashboard.section_groups.title_two : '' }}
+                                            {{ $store.state.cms_dashboard ?
+                                                $store.state.cms_dashboard.section_groups.title_two : ''
+                                            }}
                                         </h4>
                                         <h3 class="mt-0 mb-0"
                                             style=" color: #231F20;  font-family: 'selfie', sans-serif;font-style: normal; ">
-                                            {{ $store.state.cms_dashboard ? $store.state.cms_dashboard.section_groups.subtitle : '' }}
+                                            {{ $store.state.cms_dashboard ?
+                                                $store.state.cms_dashboard.section_groups.subtitle : ''
+                                            }}
                                         </h3>
                                         <img v-if="$vuetify.display.xs || $vuetify.display.sm"
                                             :class="$vuetify.display.lg ? 'mt-1' : 'mb-4'" alt="user header"
@@ -187,7 +198,8 @@
                                             style="object-fit: cover; width: 100%; height: auto; border-radius: 20px;" />
                                         <p
                                             style=" color: #231F20;  font-family: 'acumin', sans-serif;font-style: normal; ">
-                                            {{ $store.state.cms_dashboard ? $store.state.cms_dashboard.section_groups.text : '' }}
+                                            {{ $store.state.cms_dashboard ?
+                                                $store.state.cms_dashboard.section_groups.text : '' }}
 
                                         </p>
                                     </div>
@@ -220,20 +232,27 @@
                                     <div class="" :style="$vuetify.display.xs ? 'padding: 0.2rem;' : 'padding: 1rem;'">
                                         <h3
                                             style="text-transform: uppercase; color: #231F20;  font-family: 'nexarust', sans-serif;font-style: normal; font-weight: bold;">
-                                            {{ $store.state.cms_dashboard ? $store.state.cms_dashboard.section_company.title : '' }}</h3>
+                                            {{ $store.state.cms_dashboard ?
+                                                $store.state.cms_dashboard.section_company.title : '' }}
+                                        </h3>
                                         <h4 class="mt-0 mb-0"
                                             style=" color: #231F20;  font-family: 'acumin', sans-serif;font-style: normal; ">
-                                            {{ $store.state.cms_dashboard ? $store.state.cms_dashboard.section_company.title_two : '' }} </h4>
+                                            {{ $store.state.cms_dashboard ?
+                                                $store.state.cms_dashboard.section_company.title_two :
+                                            '' }} </h4>
                                         <h3 class="mt-0 mb-0"
                                             style=" color: #231F20;  font-family: 'selfie', sans-serif;font-style: normal; ">
-                                            {{ $store.state.cms_dashboard ? $store.state.cms_dashboard.section_company.subtitle : '' }}</h3>
+                                            {{ $store.state.cms_dashboard ?
+                                                $store.state.cms_dashboard.section_company.subtitle : ''
+                                            }}</h3>
                                         <img v-if="$vuetify.display.xs || $vuetify.display.sm"
                                             :class="$vuetify.display.lg ? 'mt-1' : 'mb-4'" alt="user header"
                                             :src="displayedImage(all_img_exp.empresas)"
                                             style="object-fit: cover; width: 100%; height: auto; border-radius: 20px;" />
                                         <p class="mt-2 mb-0"
                                             style=" color: #231F20;  font-family: 'acumin', sans-serif;font-style: normal; ">
-                                            {{ $store.state.cms_dashboard ? $store.state.cms_dashboard.section_company.text : '' }}
+                                            {{ $store.state.cms_dashboard ?
+                                                $store.state.cms_dashboard.section_company.text : '' }}
                                         </p>
                                     </div>
                                 </div>
@@ -250,20 +269,27 @@
                                         :style="$vuetify.display.xs ? 'padding: 0.2rem;' : 'padding: 1rem;'">
                                         <h3 class="text-center"
                                             style="text-transform: uppercase; color: #231F20;  font-family: 'nexarust', sans-serif;font-style: normal; font-weight: bold;">
-                                            {{ $store.state.cms_dashboard ? $store.state.cms_dashboard.section_ext.title : '' }}</h3>
+                                            {{ $store.state.cms_dashboard ? $store.state.cms_dashboard.section_ext.title
+                                            : '' }}
+                                        </h3>
                                         <h4 class="mt-0 mb-0 text-center"
                                             style=" color: #231F20;  font-family: 'acumin', sans-serif;font-style: normal;  ">
-                                            {{ $store.state.cms_dashboard ? $store.state.cms_dashboard.section_ext.title_two : '' }}</h4>
+                                            {{ $store.state.cms_dashboard ?
+                                                $store.state.cms_dashboard.section_ext.title_two : '' }}
+                                        </h4>
                                         <h3 class="mt-0 mb-0 text-center"
                                             style=" color: #231F20;  font-family: 'selfie', sans-serif;font-style: normal;  ">
-                                            {{ $store.state.cms_dashboard ? $store.state.cms_dashboard.section_ext.subtitle : '' }}</h3>
+                                            {{ $store.state.cms_dashboard ?
+                                                $store.state.cms_dashboard.section_ext.subtitle : '' }}
+                                        </h3>
                                         <img v-if="$vuetify.display.xs || $vuetify.display.sm"
                                             :class="$vuetify.display.lg ? 'mt-1' : 'mb-4'" alt="user header"
                                             :src="displayedImage(all_img_exp.extranjeros)"
                                             style="object-fit: cover; width: 100%; height: auto; border-radius: 20px;" />
                                         <p class="mt-2 text-center"
                                             style=" color: #231F20;  font-family: 'acumin', sans-serif;font-style: normal; ">
-                                            {{ $store.state.cms_dashboard ? $store.state.cms_dashboard.section_ext.text : '' }}
+                                            {{ $store.state.cms_dashboard ? $store.state.cms_dashboard.section_ext.text
+                                            : '' }}
                                         </p>
                                     </div>
                                 </div>
@@ -471,6 +497,11 @@ export default {
                 let route = all_routes.filter(route => route._id === ruta)
                 this.$store.dispatch('setViewRoute', route[0]);
                 this.$router.push('/detalles-ruta/' + ruta._id);
+                const formattedTitle = route.title.replace(/\s+/g, '-').toLowerCase(); 
+                this.$router.push({
+      path: '/detalles-ruta/' + formattedTitle, // Cambia la ruta para que use el nombre
+      query: { id: route._id }, // Agrega el id en la query
+    });
             } catch (error) {
                 console.log("viewRoute ~ error:", error)
             }
@@ -513,8 +544,9 @@ export default {
             try {
                 let url = this.url_ig + this.url_fields + this.tkn_ig
                 let result = await this.httpService.getRequest(url)
-                let new_img = (result.data).filter(img => img.media_type !== 'VIDEO')
-                this.imagesIg = new_img
+                console.log("🚀 ~ getFeedIg ~ result:", result)
+                // let new_img = (result.data).filter(img => img.media_type !== 'VIDEO')
+                this.imagesIg = result.data
             } catch (error) {
                 console.log("getFeedIg ~ error:", error)
             }

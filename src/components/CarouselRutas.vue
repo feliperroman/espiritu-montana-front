@@ -837,8 +837,14 @@ export default {
         },
         viewRoute(ruta) {
             try {
+            console.log("🚀 ~ viewRoute ~ ruta:", ruta)
+             // Formatea el nombre de la ruta para el título
+    const formattedTitle = ruta.title.replace(/\s+/g, '-').toLowerCase(); 
                 this.$store.dispatch('setViewRoute', ruta);
-                this.$router.push('/detalles-ruta/' + ruta._id);
+                this.$router.push({
+      path: '/detalles-ruta/' + formattedTitle, // Cambia la ruta para que use el nombre
+      query: { id: ruta._id }, // Agrega el id en la query
+    });
             } catch (error) {
                 console.log("viewRoute ~ error:", error)
             }

@@ -11,11 +11,15 @@
             <template #item="slotProps">
                 <div class="border-1 surface-border border-round m-2 text-center py-5 px-3 h-100"
                     style="position: relative; color: white;border-radius: 20px !important;background-color: #203a33;border: 0px solid #203a33 !important;">
-                    <div class="mb-3">
-                        <img :src="displayedImage(slotProps.data.image_url)" :alt="slotProps.data.name"
-                            class="rounded-full shadow-2"
-                            style="border-radius: 48%; object-fit: cover; max-height: 8rem !important; min-height: 8rem !important; max-width: 8rem !important; min-width: 8rem !important;" />
-                    </div>
+                    <div 
+    >
+      <img 
+        :src="displayedImage(slotProps.data.image_url)" 
+        :alt="slotProps.data.name"
+        class="rounded-full shadow-2"
+        style="border-radius: 48%; object-fit: contain; width: 160px; height: 160px; background-color: white;" 
+      />
+    </div>
                     <div class="mb-3">
 
                         <h4 class="mb-3 mt-2"

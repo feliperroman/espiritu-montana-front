@@ -104,7 +104,25 @@
                     </v-col>
                     <v-col cols="12" xl="6" lg="6" md="6" sm="12"
                         :style="$vuetify.display.xs ? 'background-color: #EEE9D7; margin-top: 4%' : 'background-color: #EEE9D7; border-top-right-radius: 20px;'">
-                        <div v-if="!declinedPay && !errorPay && !approvedPay" class="h-100 px-8 py-3"
+                        <div v-if="!typePayment" class="h-100 px-8 py-3"
+                            style="font-family: 'acumin', sans-serif;font-style: normal; font-weight: normal; color: #231F20"
+                            :style="$vuetify.display.xs ? 'background-color: white; border-top-right-radius: 20px; border-top-left-radius: 20px;' : 'background-color: white; border-top-right-radius: 20px; border-bottom-right-radius: 20px;'">
+                            <div class="mt-3" style="display: flex; justify-content: space-around; margin-top: 0vh;">
+                                <Button label="Pagar con PSE" @click="typePayment = 'pse'"
+                                    style="background-color: #ffffff; color: #BF5E40; border: 1px solid #BF5E40;" />
+
+                            </div>
+                            <div class="mt-3" style="display: flex; justify-content: space-around; margin-top: 0vh;">
+
+                                <Button label="Pagar con Sistecrédito" @click="typePayment = 'sistecredito'"
+                                    style="background-color: #ffffff; color: #BF5E40; border: 1px solid #BF5E40;" />
+                            </div>
+
+                        </div>
+
+
+                        <div v-if="!declinedPay && !errorPay && !approvedPay && typePayment === 'pse'"
+                            class="h-100 px-8 py-3"
                             style="font-family: 'acumin', sans-serif;font-style: normal; font-weight: normal; color: #231F20"
                             :style="$vuetify.display.xs ? 'background-color: white; border-top-right-radius: 20px; border-top-left-radius: 20px;' : 'background-color: white; border-top-right-radius: 20px; border-bottom-right-radius: 20px;'">
                             <div class="container px-5 py-0"
@@ -179,14 +197,120 @@
                                             target="_blank" style="color: blue">términos y condiciones y la política de
                                             privacidad</a> para hacer esta compra.</p>
                                     <Checkbox v-model="checkbox2" :binary="true" class="mr-2 mt-3" />
-                                    <p>Acepto las <a href="#" @click.prevent="showPdfImg" style="color: blue">políticas de
-                                            tratamiento de imagen</a> y <a href="#" @click.prevent="showPdf" style="color: blue"> exoneración de responsabilidad </a>
-                                            </p>
+                                    <p>Acepto las <a href="#" @click.prevent="showPdfImg" style="color: blue">políticas
+                                            de
+                                            tratamiento de imagen</a> y <a href="#" @click.prevent="showPdf"
+                                            style="color: blue"> exoneración de responsabilidad </a>
+                                    </p>
                                 </div>
                                 <div v-if="checkbox && checkbox2 && !loading"
                                     class="mx-auto mt-7 d-flex justify-center">
 
                                     <Button label="Pagar" class="m-1" @click="validarCampos(reserva, route)"
+                                        style="color: white; background-color: #BF5E40 ; border: 1px solid #BF5E40" />
+                                    <Button class="m-1" label="Regresar" @click="$router.go(-1)"
+                                        style="color: #203A33; background-color: white ; border: 1px solid #203A33" />
+                                </div>
+                                <div v-if="loading === true">
+                                    <v-progress-linear indeterminate color="#203a33" height="15" striped class="mt-2">
+
+                                    </v-progress-linear>
+                                </div>
+                            </div>
+                        </div>
+                        <div v-if="!declinedPay && !errorPay && !approvedPay && typePayment === 'sistecredito'"
+                            class="h-100 px-8 py-3"
+                            style="font-family: 'acumin', sans-serif;font-style: normal; font-weight: normal; color: #231F20"
+                            :style="$vuetify.display.xs ? 'background-color: white; border-top-right-radius: 20px; border-top-left-radius: 20px;' : 'background-color: white; border-top-right-radius: 20px; border-bottom-right-radius: 20px;'">
+                            <div class="container px-5 py-0"
+                                style="font-family: 'acumin', sans-serif;font-style: normal; font-weight: normal;">
+                                <p v-if="!route.is_prebook" class="mb-0 font-bold"
+                                    style="color: #231F20;font-size: 3.5vh; ">
+                                    Pagar con Sistecrédito</p>
+                                <p v-else class="mb-0 font-bold" style="color: #231F20;font-size: 3.5vh; ">Ingresa tus
+                                    datos
+                                </p>
+
+                            </div>
+                            <div class="px-5 p-fluid mt-5">
+                                <v-row>
+                                    <v-col cols="6">
+                                        <div class="field mb-1">
+                                            <label for="name" class="">Nombre</label>
+                                            <InputText ref="name" id="name" v-model="dataSis.name" :required="true"
+                                                autofocus placeholder="" />
+                                        </div>
+                                    </v-col>
+                                    <v-col cols="6">
+                                        <div class="field mb-1">
+                                            <label for="name" class="">Apellido</label>
+                                            <InputText ref="name" id="name" v-model="dataSis.lastName" :required="true"
+                                                autofocus placeholder="" />
+                                        </div>
+                                    </v-col>
+                                </v-row>
+
+
+                                <div class="field mb-1">
+                                    <label for="email" class="">Correo</label>
+                                    <InputText ref="email" id="email" v-model="dataSis.email" :required="true" autofocus
+                                        placeholder="" />
+                                </div>
+                                <div class="field mb-1">
+                                    <label for="phone" class="">Celular</label>
+                                    <InputText ref="phone" id="phone" v-model="dataSis.phone" :required="true" autofocus
+                                        placeholder="" />
+                                </div>
+                                <v-row>
+                                    <v-col cols="6">
+                                        <div class="field mb-1">
+                                            <label for="typeDoc" class="">Tipo Doc</label>
+
+                                            <Dropdown v-model="dataSis.docType" :required="true" autofocus
+                                                :options="['CC', 'NIT']" placeholder="Seleccione un tipo doc" />
+                                        </div>
+                                    </v-col>
+                                    <v-col cols="6">
+                                        <div class="field mb-1">
+                                            <label for="document" class="">Documento</label>
+                                            <InputText ref="document" id="document" v-model="dataSis.document"
+                                                :required="true" autofocus placeholder="" />
+                                        </div>
+                                    </v-col>
+                                </v-row>
+                                <v-row class="mt-0">
+                                    <v-col cols="6">
+                                        <div class="field mb-1">
+                                            <label for="city" class="">Cuidad</label>
+                                            <InputText ref="city" id="city" v-model="dataSis.city" :required="true"
+                                                autofocus placeholder="" />
+                                        </div>
+                                    </v-col>
+                                    <v-col cols="6">
+                                        <div class="field mb-1">
+                                            <label for="address" class="">Dirección</label>
+                                            <InputText ref="address" id="address" v-model="dataSis.address" :required="true"
+                                                autofocus placeholder="" />
+                                        </div>
+                                    </v-col>
+                                </v-row>
+                                <div class="mx-auto mt-7 d-flex justify-center">
+                                    <Checkbox v-model="checkbox" :binary="true" class="mr-2 mt-3" />
+                                    <p>Acepto haber leído los <a
+                                            href="https://wompi.com/assets/downloadble/reglamento-Usuarios-Colombia.pdf"
+                                            target="_blank" style="color: blue">términos y condiciones y la política de
+                                            privacidad</a> para hacer esta compra.</p>
+                                    <Checkbox v-model="checkbox2" :binary="true" class="mr-2 mt-3" />
+                                    <p>Acepto las <a href="#" @click.prevent="showPdfImg" style="color: blue">políticas
+                                            de
+                                            tratamiento de imagen</a> y <a href="#" @click.prevent="showPdf"
+                                            style="color: blue"> exoneración de responsabilidad </a>
+                                    </p>
+                                </div>
+                                <div v-if="checkbox && checkbox2 && !loading"
+                                    class="mx-auto mt-7 d-flex justify-center">
+
+                                    <Button label="Pagar" class="m-1" @click="createPaymentSis"
                                         style="color: white; background-color: #BF5E40 ; border: 1px solid #BF5E40" />
                                     <Button class="m-1" label="Regresar" @click="$router.go(-1)"
                                         style="color: #203A33; background-color: white ; border: 1px solid #203A33" />
@@ -374,7 +498,9 @@ export default {
             errorPay: false,
             declinedPay: false,
             approvedPay: false,
-            invoice: null
+            invoice: null,
+            typePayment: null,
+            dataSis: {}
 
         };
     },
@@ -431,7 +557,7 @@ export default {
     },
 
     methods: {
-        showPdfImg(){
+        showPdfImg() {
             try {
                 const pdfPath = 'uso-imagen.pdf'; // Reemplaza 'tu_archivo.pdf' con la ruta real
                 let pdfUrl = new URL(`../assets/${pdfPath}`, import.meta.url);
@@ -542,6 +668,20 @@ export default {
                 referencia += caracteres.charAt(indice);
             }
             return referencia;
+        },
+        async createPaymentSis(){
+            try {
+                const create_invoice = await this.httpService.postRequest('sistecredito/createpay', this.dataSis);
+                if(create_invoice.error){
+
+                }else{
+                    window.open(create_invoice.paymentRedirectUrl, '_blank'); 
+
+                }
+            } catch (error) {
+                console.log("🚀 ~ createPaymentSis ~ error:", error)
+                
+            }
         },
         async validarCampos() {
             try {

@@ -524,12 +524,12 @@ export default {
     },
     async created() {
         try {
-            // if (this.$store.state.route_to_buy === null) {
-            //     this.$router.push('/')
-            // } else {
-            //     this.setData(this.$store.state.route_to_buy)
-            //     await this.getTokenAcceptance()
-            // }
+            if (this.$store.state.route_to_buy === null) {
+                this.$router.push('/')
+            } else {
+                this.setData(this.$store.state.route_to_buy)
+                await this.getTokenAcceptance()
+            }
         } catch (error) {
             console.log("payment created ~ error:", error);
         }

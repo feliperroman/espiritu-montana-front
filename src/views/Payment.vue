@@ -1,6 +1,7 @@
 <template>
     <!-- <div class="mt-0" v-if="$store.state.route_to_buy !== null"> -->
     <div class="mt-0">
+   
         <div class="mx-auto"
             :style="$vuetify.display.xs ? 'margin: 1vh !important; margin-top: 0px !important;' : 'margin: 6vh !important; margin-top: 0px !important;'">
             <div>
@@ -107,16 +108,21 @@
                         <div v-if="!typePayment" class="h-100 px-8 py-3"
                             style="font-family: 'acumin', sans-serif;font-style: normal; font-weight: normal; color: #231F20"
                             :style="$vuetify.display.xs ? 'background-color: white; border-top-right-radius: 20px; border-top-left-radius: 20px;' : 'background-color: white; border-top-right-radius: 20px; border-bottom-right-radius: 20px;'">
-                            <div class="mt-3" style="display: flex; justify-content: space-around; margin-top: 0vh;">
-                                <Button label="Pagar con PSE" @click="typePayment = 'pse'"
-                                    style="background-color: #ffffff; color: #BF5E40; border: 1px solid #BF5E40;" />
+                            <p class="mb-0 font-bold mt-5"
+                                style="color: #231F20;font-size: 3.5vh; text-align: center; ">
+                                Selecciona un método de pago</p>
+                            <div class="mt-10"
+                                :style="$vuetify.display.xs ? 'justify-content: center; text-align: center' : 'display: flex; justify-content: space-around; margin-top: 0vh;'">
 
-                            </div>
-                            <div class="mt-3" style="display: flex; justify-content: space-around; margin-top: 0vh;">
+                                <Button label="Pagar con PSE" @click="typePayment = 'pse'"
+                                    :class="$vuetify.display.xs ? 'mb-3' : 'mt-2 '"
+                                    style="color: white; background-color: #BF5E40; border: 1px solid #BF5E40;" />
 
                                 <Button label="Pagar con Sistecrédito" @click="typePayment = 'sistecredito'"
-                                    style="background-color: #ffffff; color: #BF5E40; border: 1px solid #BF5E40;" />
+                                    :class="$vuetify.display.xs ? '' : 'mt-2 '"
+                                    style="color: white; background-color: #BF5E40; border: 1px solid #BF5E40;" />
                             </div>
+
 
                         </div>
 
@@ -129,7 +135,11 @@
                                 style="font-family: 'acumin', sans-serif;font-style: normal; font-weight: normal;">
                                 <p v-if="!route.is_prebook" class="mb-0 font-bold"
                                     style="color: #231F20;font-size: 3.5vh; ">
-                                    Pagar con PSE</p>
+                                    Pagar con PSE
+                                    <Button @click="typePayment = null" size="small" icon="pi pi-chevron-left"
+                                        severity="danger" rounded aria-label="Cancel" style="float: right;" />
+
+                                </p>
                                 <p v-else class="mb-0 font-bold" style="color: #231F20;font-size: 3.5vh; ">Ingresa tus
                                     datos
                                 </p>
@@ -190,7 +200,7 @@
                                         </div>
                                     </v-col>
                                 </v-row>
-                                <div class="mx-auto mt-7 d-flex justify-center">
+                                <div :class="$vuetify.display.xs ? '' : 'mx-auto mt-7 d-flex justify-center'" >
                                     <Checkbox v-model="checkbox" :binary="true" class="mr-2 mt-3" />
                                     <p>Acepto haber leído los <a
                                             href="https://wompi.com/assets/downloadble/reglamento-Usuarios-Colombia.pdf"
@@ -226,9 +236,17 @@
                                 style="font-family: 'acumin', sans-serif;font-style: normal; font-weight: normal;">
                                 <p v-if="!route.is_prebook" class="mb-0 font-bold"
                                     style="color: #231F20;font-size: 3.5vh; ">
-                                    Pagar con Sistecrédito</p>
+
+                                    Pagar con Sistecrédito
+                                    <Button @click="typePayment = null" size="small" icon="pi pi-chevron-left"
+                                        severity="danger" rounded aria-label="Cancel" style="float: right;" />
+
+                                </p>
+
                                 <p v-else class="mb-0 font-bold" style="color: #231F20;font-size: 3.5vh; ">Ingresa tus
                                     datos
+
+
                                 </p>
 
                             </div>
@@ -289,12 +307,12 @@
                                     <v-col cols="6">
                                         <div class="field mb-1">
                                             <label for="address" class="">Dirección</label>
-                                            <InputText ref="address" id="address" v-model="dataSis.address" :required="true"
-                                                autofocus placeholder="" />
+                                            <InputText ref="address" id="address" v-model="dataSis.address"
+                                                :required="true" autofocus placeholder="" />
                                         </div>
                                     </v-col>
                                 </v-row>
-                                <div class="mx-auto mt-7 d-flex justify-center">
+                                <div :class="$vuetify.display.xs ? '' : 'mx-auto mt-7 d-flex justify-center'">
                                     <Checkbox v-model="checkbox" :binary="true" class="mr-2 mt-3" />
                                     <p>Acepto haber leído los <a
                                             href="https://wompi.com/assets/downloadble/reglamento-Usuarios-Colombia.pdf"
@@ -506,12 +524,12 @@ export default {
     },
     async created() {
         try {
-            if (this.$store.state.route_to_buy === null) {
-                this.$router.push('/')
-            } else {
-                this.setData(this.$store.state.route_to_buy)
-                await this.getTokenAcceptance()
-            }
+            // if (this.$store.state.route_to_buy === null) {
+            //     this.$router.push('/')
+            // } else {
+            //     this.setData(this.$store.state.route_to_buy)
+            //     await this.getTokenAcceptance()
+            // }
         } catch (error) {
             console.log("payment created ~ error:", error);
         }
@@ -669,18 +687,20 @@ export default {
             }
             return referencia;
         },
-        async createPaymentSis(){
+        async createPaymentSis() {
             try {
+                this.loading = true
                 const create_invoice = await this.httpService.postRequest('sistecredito/createpay', this.dataSis);
-                if(create_invoice.error){
-
-                }else{
-                    window.open(create_invoice.paymentRedirectUrl, '_blank'); 
+                if (create_invoice.error) {
+                    this.loading = false
+                } else {
+                    this.loading = false
+                    window.open(create_invoice.paymentRedirectUrl, '_blank');
 
                 }
             } catch (error) {
                 console.log("🚀 ~ createPaymentSis ~ error:", error)
-                
+
             }
         },
         async validarCampos() {

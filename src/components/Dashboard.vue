@@ -127,7 +127,7 @@
                 <div class="line-1  mb-9" style=" height: 1px; background: #231F20;"></div>
                 <v-row no-gutters class="mt-5">
                     <v-col cols="12" xl="6" lg="6" md="6" sm="12" xs="12">
-                        <Carousel :circular="true" :autoplayInterval="3000" class="mt-5" :value="imagesIg"
+                        <Carousel :circular="true" :autoplayInterval="8000" class="mt-5" :value="imagesIg"
                             :numVisible="2" :numScroll="2" :responsiveOptions="responsiveOptions"
                             :style="$vuetify.display.md || $vuetify.display.xs ? 'margin-bottom: 20px; padding: 0; ' : ''">
                             <template #item="slotProps" class="mb-0 ml-1 mr-1" style="margin-bottom: 20px;">
@@ -137,7 +137,7 @@
                                         :style="$vuetify.display.md ? 'object-fit: cover;object-position: center center;width: 100%;height: 38.5vh;' : $vuetify.display.xs ? 'object-fit: cover;object-position: center center;width: 100%;height: 38.5vh;' : $vuetify.display.sm ? 'object-fit: cover;object-position: center center;width: 100%;height: 38.5vh;' : 'object-fit: cover;object-position: center center;width: 38.5vh;height: 38.5vh;'">
                                     <iframe v-else :src="slotProps.data.media_url"
                                         :style="$vuetify.display.md ? 'object-fit: cover;object-position: center center;width: 100%;height: 38.5vh;' : $vuetify.display.xs ? 'object-fit: cover;object-position: center center;width: 100%;height: 38.5vh;' : $vuetify.display.sm ? 'object-fit: cover;object-position: center center;width: 100%;height: 38.5vh;' : 'object-fit: cover;object-position: center center;width: 38.5vh;height: 38.5vh;'"
-                                        frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+                                        frameborder="0" allow="accelerometer; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
                                         allowfullscreen></iframe>
 
                                 </div>
@@ -544,7 +544,6 @@ export default {
             try {
                 let url = this.url_ig + this.url_fields + this.tkn_ig
                 let result = await this.httpService.getRequest(url)
-                console.log("🚀 ~ getFeedIg ~ result:", result)
                 // let new_img = (result.data).filter(img => img.media_type !== 'VIDEO')
                 this.imagesIg = result.data
             } catch (error) {

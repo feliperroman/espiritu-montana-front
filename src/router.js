@@ -54,7 +54,7 @@ const routes = [
         {
           path: '/admin/gestionar-rutas', // Cambiado de '/rutasAdmin'
           name: 'gestionar-rutas',
-          component: () => import('./views/RoutesAdmin.vue'),
+          component: () => import('./views/AllRoutesAdmin.vue'),
           meta: {
             requiresAuth: true,
           }

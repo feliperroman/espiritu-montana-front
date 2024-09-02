@@ -49,6 +49,7 @@ export default {
         async getGallery() {
             try {
                 const get_gallery = await this.httpService.getRequest('clients/getGallery')
+                console.log("🚀 ~ getGallery ~ get_gallery:", get_gallery)
                 if (get_gallery.error) {
                     this.$toast.add({ severity: 'error', summary: 'Error', detail: 'Ha ocurrido un error al mostrar la galería', life: 4000 });
                     this.loader = false

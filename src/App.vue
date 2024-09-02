@@ -126,7 +126,7 @@ export default {
                   label: 'Crear ruta', icon: 'pi pi-fw pi-globe', to: '/admin/nueva-ruta',
                 },
                 {
-                  label: 'Ver todas', icon: 'pi pi-fw pi-book', to: '/verRutas',
+                  label: 'Ver todas', icon: 'pi pi-fw pi-book', to: '/admin/gestionar-rutas',
                 },
               ]
             },

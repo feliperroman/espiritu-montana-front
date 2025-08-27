@@ -15,14 +15,23 @@ Este repositorio contiene la aplicación web desarrollada con Vue 2 + Vite, cone
 ## 📂 Estructura del proyecto
 
 ├── public/             # Archivos estáticos
+
 ├── src/                # Código fuente
+
 │   ├── components/     # Componentes reutilizables
+
 │   ├── views/          # Vistas principales
+
 │   ├── services/       # Servicios (ej: httpServices.js)
+
 │   └── assets/         # Recursos (imágenes, estilos, etc.)
+
 ├── .gitignore
+
 ├── vite.config.js
+
 ├── package.json
+
 └── README.md
 
 ## 👨‍💻 Autor
